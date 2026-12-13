@@ -11,6 +11,8 @@ module.exports = defineConfig([
       'dist-*/**',
       'test-results-*/**',
       '.cache/**',
+      // Carpeta local fuera del proyecto.
+      'New Folder/**',
       '.expo/*',
       'node_modules/*',
       'test-results/*',
