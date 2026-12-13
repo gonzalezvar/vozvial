@@ -58,7 +58,7 @@ export interface OpcionesSolicitud {
   descripcionInfraccion?: string;
   /**
    * Desfase horario en minutos respecto a UTC para mostrar la hora de las
-   * evidencias. Colombia usa UTC-5 todo el año, por eso -300 por defecto.
+   * evidencias. Colombia usa UTC-5 todo el año, por eso DESFASE_COLOMBIA_MINUTOS por defecto.
    */
   desfaseMinutos?: number;
 }
@@ -112,9 +112,48 @@ const NOMBRE_TIPO_EVIDENCIA: Readonly<Record<TipoEvidencia, string>> = {
 
 const DESTINATARIO_GENERICO = 'Organismo de tránsito que impuso el comparendo';
 
+/** Cédula de ciudadanía: de 3 a 10 dígitos, una vez quitados espacios y puntos. */
+const PATRON_CEDULA = /^\d{3,10}$/;
+const SEPARADORES_CEDULA = /[\s.]/g;
+/** Celular colombiano: 10 dígitos que empiezan por 3, sin espacios ni guiones. */
+const PATRON_CELULAR = /^3\d{9}$/;
+const SEPARADORES_CELULAR = /[\s-]/g;
+const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** Colombia usa UTC-5 todo el año (sin horario de verano). */
+export const DESFASE_COLOMBIA_MINUTOS = -300;
+const MS_POR_MINUTO = 60_000;
+
+type DatosComparendoSolicitud = DatosSolicitud['comparendo'];
+type AgregarFaltante = (campo: CampoSolicitud, mensaje?: string) => void;
+
 function vacio(valor: string | null | undefined): boolean {
   return valor == null || valor.trim() === '';
 }
+
+/** Agrega el faltante si el campo está vacío, o el mensaje de formato si no pasa la validación. */
+function revisarCampo(
+  campo: CampoSolicitud,
+  valor: string | null | undefined,
+  agregar: AgregarFaltante,
+  formato?: { esValido: (valor: string) => boolean; mensaje: string },
+): void {
+  if (vacio(valor)) agregar(campo);
+  else if (formato && !formato.esValido(valor ?? '')) agregar(campo, formato.mensaje);
+}
+
+const FORMATO_CEDULA = {
+  esValido: (v: string) => PATRON_CEDULA.test(v.replace(SEPARADORES_CEDULA, '')),
+  mensaje: MENSAJE_CEDULA_FORMATO,
+};
+const FORMATO_CELULAR = {
+  esValido: (v: string) => PATRON_CELULAR.test(v.replace(SEPARADORES_CELULAR, '')),
+  mensaje: MENSAJE_CELULAR_FORMATO,
+};
+const FORMATO_CODIGO = {
+  esValido: (v: string) => CatalogoInfracciones.normalizarCodigo(v) !== null,
+  mensaje: MENSAJE_CODIGO_FORMATO,
+};
 
 /** Arma el contenido de la solicitud de audiencia pública de impugnación. El PDF lo dibuja otro servicio. */
 export class GeneradorSolicitud {
@@ -122,38 +161,30 @@ export class GeneradorSolicitud {
   faltantes(datos: Caso | DatosSolicitud): Faltante[] {
     const { conductor, comparendo } = datos instanceof Caso ? GeneradorSolicitud.desdeCaso(datos) : datos;
     const salida: Faltante[] = [];
-    const agregar = (campo: CampoSolicitud, mensaje = MENSAJES_FALTANTE[campo]) => salida.push({ campo, mensaje });
+    const agregar: AgregarFaltante = (campo, mensaje = MENSAJES_FALTANTE[campo]) => {
+      salida.push({ campo, mensaje });
+    };
+    GeneradorSolicitud.revisarConductor(conductor, agregar);
+    GeneradorSolicitud.revisarComparendo(comparendo, agregar);
+    return salida;
+  }
 
-    if (vacio(conductor.nombre)) agregar('nombre');
+  private static revisarConductor(conductor: DatosConductor, agregar: AgregarFaltante): void {
+    revisarCampo('nombre', conductor.nombre, agregar);
+    revisarCampo('cedula', conductor.cedula, agregar, FORMATO_CEDULA);
+    revisarCampo('celular', conductor.celular, agregar, FORMATO_CELULAR);
+    revisarCampo('direccion', conductor.direccion, agregar);
+    // El correo es opcional: solo se revisa si el conductor lo escribió.
+    if (!vacio(conductor.correo) && !PATRON_CORREO.test((conductor.correo ?? '').trim())) agregar('correo');
+  }
 
-    if (vacio(conductor.cedula)) agregar('cedula');
-    else if (!/^\d{3,10}$/.test((conductor.cedula ?? '').replace(/[\s.]/g, ''))) {
-      agregar('cedula', MENSAJE_CEDULA_FORMATO);
-    }
-
-    if (vacio(conductor.celular)) agregar('celular');
-    else if (!/^3\d{9}$/.test((conductor.celular ?? '').replace(/[\s-]/g, ''))) {
-      agregar('celular', MENSAJE_CELULAR_FORMATO);
-    }
-
-    if (vacio(conductor.direccion)) agregar('direccion');
-
-    if (!vacio(conductor.correo) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((conductor.correo ?? '').trim())) {
-      agregar('correo');
-    }
-
-    if (vacio(comparendo?.numero)) agregar('numeroComparendo');
+  private static revisarComparendo(comparendo: DatosComparendoSolicitud, agregar: AgregarFaltante): void {
+    revisarCampo('numeroComparendo', comparendo?.numero, agregar);
     if (!(comparendo?.fecha instanceof FechaCivil)) agregar('fechaComparendo');
-
-    if (vacio(comparendo?.codigoInfraccion)) agregar('codigoInfraccion');
-    else if (CatalogoInfracciones.normalizarCodigo(comparendo?.codigoInfraccion ?? '') === null) {
-      agregar('codigoInfraccion', MENSAJE_CODIGO_FORMATO);
-    }
-
+    revisarCampo('codigoInfraccion', comparendo?.codigoInfraccion, agregar, FORMATO_CODIGO);
     if (comparendo?.tipo === 'fotodeteccion' && !(comparendo.fechaNotificacion instanceof FechaCivil)) {
       agregar('fechaNotificacion');
     }
-    return salida;
   }
 
   /**
@@ -167,7 +198,7 @@ export class GeneradorSolicitud {
       throw new ErrorSolicitudIncompleta(faltantes);
     }
     const c = caso.conductor;
-    const desfase = opciones.desfaseMinutos ?? -300;
+    const desfase = opciones.desfaseMinutos ?? DESFASE_COLOMBIA_MINUTOS;
 
     const evidencias = caso.evidenciasOrdenadas().map((e) => GeneradorSolicitud.describirEvidencia(e, desfase));
     const normasCitadas = opciones.normasCitadas.map((n) => ({ norma: n.norma, articulo: n.articulo, url: n.urlFuente }));
@@ -238,8 +269,8 @@ export class GeneradorSolicitud {
   }
 
   /** "Audio del viernes 13 de noviembre de 2026 a las 3:45 p. m." */
-  static describirEvidencia(evidencia: Evidencia, desfaseMinutos = -300): string {
-    const local = new Date(evidencia.instante() + desfaseMinutos * 60_000);
+  static describirEvidencia(evidencia: Evidencia, desfaseMinutos = DESFASE_COLOMBIA_MINUTOS): string {
+    const local = new Date(evidencia.instante() + desfaseMinutos * MS_POR_MINUTO);
     // Se leen los campos UTC del instante ya desplazado: así no influye el huso del dispositivo.
     const fecha = FechaCivil.de(local.getUTCFullYear(), local.getUTCMonth() + 1, local.getUTCDate());
     const h24 = local.getUTCHours();
