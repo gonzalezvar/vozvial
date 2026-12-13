@@ -31,6 +31,9 @@ import { AyudaPantalla } from '../../src/ui/guia/AyudaPantalla';
 
 const cliente = new ClienteAsistente();
 
+/** Tiempo máximo que el micrófono escucha una pregunta antes de detenerse solo. */
+const TIEMPO_MAXIMO_ESCUCHA_MS = 15_000;
+
 interface RespuestaMostrada {
   /** Cambia en cada respuesta para volver a leerla aunque el texto se repita. */
   numero: number;
@@ -113,7 +116,7 @@ export default function Asistente() {
     setParcial('');
     setEscuchando(true);
     try {
-      const texto = await proveedor.escuchar({ idioma: 'es-CO', tiempoMaximoMs: 15_000, alParcial: setParcial });
+      const texto = await proveedor.escuchar({ idioma: 'es-CO', tiempoMaximoMs: TIEMPO_MAXIMO_ESCUCHA_MS, alParcial: setParcial });
       setTranscrita(texto.slice(0, MAX_CARACTERES_PREGUNTA));
     } catch (e) {
       if (e instanceof ErrorVoz && (e.causa === 'permiso_negado' || e.causa === 'no_disponible')) {
