@@ -1,5 +1,5 @@
-import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import type { Caso } from '../../../src/core/Caso';
@@ -26,18 +26,23 @@ export default function DetalleCaso() {
   const carga: Carga = cargaDe && cargaDe.id === String(id) ? cargaDe : { estado: 'cargando' };
   const [confirmarBorrado, setConfirmarBorrado] = useState(false);
   const [borrando, setBorrando] = useState(false);
+  const [errorBorrado, setErrorBorrado] = useState(false);
 
-  useEffect(() => {
-    let vigente = true;
-    const pedido = String(id);
-    obtenerRepositorioCasos()
-      .obtener(pedido)
-      .then((caso) => vigente && setCargaDe(caso ? { id: pedido, estado: 'listo', caso } : { id: pedido, estado: 'no_existe' }))
-      .catch(() => vigente && setCargaDe({ id: pedido, estado: 'error' }));
-    return () => {
-      vigente = false;
-    };
-  }, [id]);
+  // Se vuelve a leer cada vez que la pantalla recibe el foco: al volver de registrar el comparendo,
+  // el caso guardado ya lo trae. Sin esto, la siguiente evidencia se guardaba sobre el caso viejo y lo borraba.
+  useFocusEffect(
+    useCallback(() => {
+      let vigente = true;
+      const pedido = String(id);
+      obtenerRepositorioCasos()
+        .obtener(pedido)
+        .then((caso) => vigente && setCargaDe(caso ? { id: pedido, estado: 'listo', caso } : { id: pedido, estado: 'no_existe' }))
+        .catch(() => vigente && setCargaDe({ id: pedido, estado: 'error' }));
+      return () => {
+        vigente = false;
+      };
+    }, [id]),
+  );
 
   // Las secciones guardan el caso y avisan aqui para refrescar la pantalla y la lista.
   const alCambiar = useCallback(
@@ -50,7 +55,14 @@ export default function DetalleCaso() {
 
   const borrar = async (caso: Caso) => {
     setBorrando(true);
-    await obtenerRepositorioCasos().borrar(caso.id);
+    setErrorBorrado(false);
+    try {
+      await obtenerRepositorioCasos().borrar(caso.id);
+    } catch {
+      setBorrando(false);
+      setErrorBorrado(true);
+      return;
+    }
     quitarDeLista(caso.id);
     router.replace('/casos');
   };
@@ -96,6 +108,7 @@ export default function DetalleCaso() {
           {confirmarBorrado ? (
             <Alerta titulo="¿Borrar este caso?" tono="peligro" anunciar>
               <Texto>Se borra para siempre, con todas sus evidencias. No se puede deshacer.</Texto>
+              {errorBorrado ? <Texto color="peligroTexto">No pudimos borrar el caso. Intenta de nuevo.</Texto> : null}
               <View style={{ gap: espacio.s }}>
                 <Boton
                   etiqueta="Sí, borrar"
