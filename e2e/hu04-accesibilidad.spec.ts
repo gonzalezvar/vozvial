@@ -89,7 +89,7 @@ interface RegistroLectura {
 
 /**
  * SIMULACION: reemplaza speechSynthesis.speak y cancel. speak guarda texto e idioma y deja la lectura
- * "en curso" hasta que se cancela o se llama window.__terminarLectura(), que dispara el evento end.
+ * "en curso" hasta que se cancela o se llama window.terminarLecturaPrueba(), que dispara el evento end.
  */
 async function simularLecturaVoz(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -102,7 +102,7 @@ async function simularLecturaVoz(page: Page): Promise<void> {
       actual = null;
       if (enCurso) setTimeout(() => enCurso.dispatchEvent(new Event('end')), 0);
     };
-    w.__terminarLectura = terminar;
+    w.terminarLecturaPrueba = terminar;
     const sintesis = window.speechSynthesis;
     Object.defineProperty(sintesis, 'speak', {
       configurable: true,
@@ -160,7 +160,7 @@ test('CA-04.2 "Escuchar" lee la pantalla en español (es-CO) y el botón cambia 
 
   // Cuando la lectura termina sola, el botón también vuelve a "Escuchar".
   await probarEscuchar(page, titulo);
-  await page.evaluate(() => (window as unknown as { __terminarLectura: () => void }).__terminarLectura());
+  await page.evaluate(() => (window as unknown as { terminarLecturaPrueba: () => void }).terminarLecturaPrueba());
   await expect(page.getByRole('button', { name: NOMBRE_ESCUCHAR, exact: true })).toBeVisible();
 
   // Otra pantalla principal: Ajustes.
