@@ -1,12 +1,12 @@
 // Sirve dist/ como SPA, /api/asistente y la API de cuentas y datos cifrados (src/servidor/rutas.ts) en el mismo origen.
 // Lo usan Playwright y el despliegue en Railway.
-import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
 import serveHandler from 'serve-handler';
 
 import handler from '../api/asistente';
+import { CabecerasSeguridad } from '../src/servidor/CabecerasSeguridad';
 import { crearManejadorDatos } from '../src/servidor/rutas';
 import { ejecutarHandlerVercel, rutaDe } from './adaptador-vercel';
 
@@ -14,12 +14,8 @@ const PUERTO = Number(process.env.PORT ?? 4173);
 const RAIZ = path.resolve(__dirname, '..');
 const DIST = path.join(RAIZ, process.env.E2E_DIST ?? 'dist');
 
-// Reutiliza las cabeceras de seguridad de vercel.json para que e2e detecte problemas de CSP.
-interface ConfigVercel {
-  headers?: { source: string; headers: { key: string; value: string }[] }[];
-}
-const configVercel = JSON.parse(readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8')) as ConfigVercel;
-const cabeceras = configVercel.headers?.find((h) => h.source === '/(.*)')?.headers ?? [];
+// Las mismas cabeceras de seguridad en producción y en e2e, para que e2e detecte problemas de CSP.
+const cabeceras = new CabecerasSeguridad();
 
 // Postgres si hay DATABASE_URL (Railway); si no, PGlite en memoria (o en PGLITE_DIR). Migra al arrancar.
 const apiDatos = crearManejadorDatos();
@@ -30,7 +26,7 @@ void apiDatos.listo.then((api) => {
 });
 
 const servidor = createServer((req, res) => {
-  for (const { key, value } of cabeceras) res.setHeader(key, value);
+  cabeceras.aplicar(res);
 
   const ruta = rutaDe(req);
   if (ruta === '/api/asistente') {
