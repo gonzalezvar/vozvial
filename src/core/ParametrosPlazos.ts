@@ -23,7 +23,10 @@ export interface ParametroJSON {
   notas?: string;
 }
 
-/** Forma de parametros.json. Solo se lee la lista de parámetros; unidad_multa la usa otra clase. */
+/**
+ * Forma de parametros.json. Solo se lee la lista de parámetros (aquí y en OpcionesPagoMulta).
+ * Ninguna clase lee unidad_multa: está en verificado:false y la app no muestra valores en pesos.
+ */
 export interface ParametrosJSON {
   parametros: ParametroJSON[];
   unidad_multa?: unknown;
