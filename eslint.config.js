@@ -13,6 +13,8 @@ module.exports = defineConfig([
       '.cache/**',
       // Carpeta local fuera del proyecto.
       'New Folder/**',
+      // Worktrees y ajustes locales de las herramientas de desarrollo (no se versionan).
+      '.claude/**',
       '.expo/*',
       'node_modules/*',
       'test-results/*',
