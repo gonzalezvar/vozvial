@@ -21,7 +21,7 @@ El código es el mismo para los dos (`src/servidor/bd/conexion.ts` elige `pg` o 
 |---|---|---|
 | `cuentas` | `id` (uuid), `celular` (único), `sal_auth`, `iteraciones_auth`, `verificador_pin`, `verificador_codigo`, `clave_envuelta_pin`, `clave_envuelta_codigo`, `perfil_cifrado`, `creada_en`, `intentos_fallidos`, `bloqueada_hasta` | Solo el celular (para entrar), sales, iteraciones, contadores y fechas. Los verificadores están protegidos con scrypt; las claves y el perfil (nombre) van cifrados con AES-GCM. |
 | `sesiones` | `token_hash`, `cuenta_id`, `creada_en`, `expira_en` | El SHA-256 del token, nunca el token. |
-| `casos` | `cuenta_id`, `id`, `iv`, `datos`, `actualizado_en`, `borrado` | Nada del caso: `datos` es el JSON del `Caso` cifrado con AES-GCM (el mismo formato que IndexedDB). |
+| `casos` | `cuenta_id`, `id`, `iv`, `datos`, `actualizado_en`, `borrado` | Nada del caso: `datos` es el JSON del `Caso` cifrado con AES-GCM (el mismo formato que IndexedDB). Ahí van también la cédula, la dirección y los hechos de la solicitud de audiencia (ver abajo). |
 | `evidencias` | `cuenta_id`, `id`, `caso_id`, `iv`, `datos` (bytea), `mime`, `tamano`, `actualizado_en` | El tipo de archivo (`audio/…` o `image/…`) y su tamaño; el contenido va cifrado. |
 
 Todas las consultas de casos y evidencias filtran por `cuenta_id` (es parte de la llave primaria), así que una
@@ -30,6 +30,26 @@ cuenta no puede leer ni pisar datos de otra aunque conozca un id.
 Límites: 8 MB por evidencia (`MAX_BYTES_EVIDENCIA`), 1 MB por petición JSON, 100 MB por cuenta
 (`CUOTA_CUENTA_BYTES`) y 30 peticiones por minuto por IP en registro, sesión, recuperación y parámetros
 (`LIMITE_PETICIONES_MINUTO`).
+
+### Datos de la solicitud de audiencia (HU-13)
+
+La solicitud pide datos personales que la cuenta no tenía. No se agregó ninguna tabla ni columna: viven dentro del
+JSON del `Caso`, que se cifra en el celular antes de guardarse en IndexedDB y antes de subir al servidor.
+
+| Dato | Dónde queda en el `Caso` | Quién lo puede leer |
+|---|---|---|
+| Cédula, dirección para notificaciones, ciudad y correo (opcional) | `conductor.cedula`, `conductor.direccion`, `conductor.ciudad`, `conductor.correo` | Solo el celular con el PIN. En el servidor es parte de `casos.datos` (AES-GCM). |
+| Nombre y celular de la solicitud | `conductor.nombre`, `conductor.celular` (se llenan con el perfil) | Igual. El celular de la cuenta sigue en claro en `cuentas.celular`, como antes. |
+| Hechos (lo que pasó, texto libre de hasta 4000 caracteres) | `hechos` | Igual. |
+| Organismo de tránsito al que va dirigida | `comparendo.organismo` | Igual. |
+
+- El PDF se arma en el navegador con `pdf-lib` (`ServicioPDFSolicitud`) y **no se sube** al servidor. Solo existe en
+  la memoria de la pestaña (una dirección `blob:`) y en el archivo que el conductor descarga.
+- La huella SHA-256 de cada evidencia se calcula con `crypto.subtle.digest` al generar la solicitud, sobre los bytes
+  descifrados en el celular (o sobre el texto, si es una nota). No se guarda.
+- Si el conductor ya escribió su cédula, dirección y ciudad en otro caso, la pantalla las propone de nuevo leyéndolas
+  de ese caso descifrado en el celular. No hay copia aparte.
+- Los casos guardados antes de HU-13 no tienen `hechos`; `Caso.desdeJSON` los lee con `hechos: null`.
 
 ## Dos secretos distintos salen del PIN
 

@@ -198,3 +198,41 @@ Las preguntas nuevas las redactó un agente. `construida_por` y `calificada_por`
 - Las cantidades de SMDLV de cada infracción coinciden con el encabezado de su literal: A = 4, B = 8, C = 15, D = 30, E = 45, G = 6, y F sin multa propia.
 - Se corrigió la nota general, que decía "unidad vigente (UVT/UVB)". La unidad vigente para las multas de tránsito es la UVB. La UVT queda excluida por el parágrafo 2 del art. 313 solo para lo tributario.
 - Para calcularlo después hace falta el salario mínimo de 2023, que no está en la base. La regla de dividir el salario mensual entre 30 para obtener el diario tampoco tiene sustento en la base.
+
+## 7. Solicitud de audiencia en PDF (HU-13): requiere revisión jurídica
+
+Fecha: 13 de diciembre de 2026. **Todo este apartado requiere revisión jurídica.** La app no afirma en ningún lugar que el documento "cumpla" el art. 136 ni ninguna otra norma: solo lo arma con los datos del caso y cita los artículos verificados (`FundamentoSolicitud`).
+
+### Elementos del art. 136 de la Ley 769 de 2002 que incluye el documento (requiere revisión jurídica)
+
+Texto verificado: `L769-2002-art136` (http://www.secretariasenado.gov.co/senado/basedoc/ley_0769_2002_pr003.html#136, consultado el 2026-11-08).
+
+| Lo que dice el art. 136 (literal) | Cómo aparece en el documento | Estado |
+|---|---|---|
+| "Si el inculpado rechaza Ia comisión de Ia infracción" | Sección "Lo que solicito": "no estoy de acuerdo con el comparendo y pido que se revise" | Requiere revisión jurídica |
+| "deberá comparecer ante el funcionario en audiencia pública" | Solicitud expresa: "Solicito que se fije fecha y hora para la audiencia pública en la que pueda impugnar este comparendo" | Requiere revisión jurídica |
+| "para que éste decrete las pruebas conducentes que le sean solicitadas" | Sección "Pruebas": lista numerada con tipo, fecha, hora y huella SHA-256 de cada evidencia, y "Pido que en la audiencia se tengan en cuenta las pruebas de la lista de este documento" | Requiere revisión jurídica |
+| "dentro de los cinco (5) días hábiles siguientes a Ia notificación del comparendo" | "Fecha límite para presentarme ante la autoridad de tránsito, según el cálculo de VozVial", calculada con `CalculadoraPlazos` y `parametros.json` (con las dudas de conteo de la sección 2, decisiones 2 a 5) | Requiere revisión jurídica |
+| Cita del artículo | Sección "Fundamento normativo": norma, artículo, título, el trozo literal "(...) deberá comparecer ante el funcionario en audiencia pública para que éste decrete las pruebas conducentes que le sean solicitadas y las de oficio que considere útiles.", la URL y la fecha de consulta | Requiere revisión jurídica |
+
+Si el comparendo es por fotodetección, el documento cita además `L1843-2017-art8` con el trozo literal de los once (11) días hábiles "contados a partir del recibo del comparendo", y trae la fecha en que el conductor dice que lo recibió. El trozo del art. 136 empieza a mitad de frase para no copiar la grafía "Ia" de la fuente; una prueba unitaria comprueba que cada trozo aparece tal cual en el texto verificado.
+
+### Elementos del documento que no salen de una norma de la base (decisión de diseño, requiere revisión jurídica)
+
+El art. 136 no fija el contenido de un escrito. Estos elementos se agregaron porque un escrito dirigido a una autoridad suele llevarlos, pero **ninguna norma verificada de la base los exige**. La norma general sobre el contenido de las peticiones (por ejemplo, la Ley 1755 de 2015) no está en la base y no se cita.
+
+- Encabezado "Señores" con el organismo de tránsito que escribe el conductor.
+- Ciudad y fecha de elaboración.
+- Nombre, cédula, celular, dirección para recibir notificaciones y, si lo da, correo.
+- Número, fecha, placa y código del comparendo, y si fue en la vía o por fotodetección.
+- Descripción literal de la infracción tomada de `data/infracciones.json` (art. 131, verificado).
+- Hechos escritos por el conductor, copiados tal cual.
+- Espacio de firma con nombre y C.C.
+- Aviso "VozVial informa y organiza. No reemplaza a un abogado."
+
+### Qué debe revisar un abogado
+
+1. Si un escrito así sirve para pedir la audiencia ante cualquier organismo de tránsito, o si algunos exigen formato propio o radicación en línea.
+2. Si conviene citar otras normas (por ejemplo, la Ley 1755 de 2015 o el CPACA). Solo se agregarían después de copiarlas a `data/normativa/` con `verificado: true`.
+3. Si la huella SHA-256 tiene algún valor como prueba ante la autoridad o es solo un dato de control para el conductor.
+4. Si la frase "Impugnar quiere decir que no estoy de acuerdo con el comparendo y pido que se revise" conviene dentro del escrito o solo en la pantalla.
