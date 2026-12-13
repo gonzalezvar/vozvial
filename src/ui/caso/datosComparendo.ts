@@ -1,9 +1,20 @@
 import infraccionesJSON from '../../../data/infracciones.json';
+import parametrosJSON from '../../../data/normativa/parametros.json';
+import { obtenerBaseNormativa } from '../../core/cargarDatos';
+import { OpcionesPagoMulta } from '../../core/OpcionesPagoMulta';
+import type { ParametrosJSON } from '../../core/ParametrosPlazos';
 import { CatalogoInfracciones, type CatalogoInfraccionesJSON, type Infraccion } from '../../core/CatalogoInfracciones';
 import type { TipoComparendo } from '../../core/Comparendo';
 import { FechaCivil } from '../../core/FechaCivil';
 
 let catalogo: CatalogoInfracciones | null = null;
+let opcionesPago: OpcionesPagoMulta | null = null;
+
+/** Opciones de pago del art. 136 con solo los parámetros verificados de data/normativa/parametros.json. */
+export function obtenerOpcionesPago(): OpcionesPagoMulta {
+  opcionesPago ??= OpcionesPagoMulta.desdeJSON(parametrosJSON as unknown as ParametrosJSON, obtenerBaseNormativa());
+  return opcionesPago;
+}
 
 /** Catálogo con solo las infracciones verificadas de data/infracciones.json. */
 export function obtenerCatalogo(): CatalogoInfracciones {

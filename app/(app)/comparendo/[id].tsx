@@ -11,7 +11,15 @@ import { ACCION_PLAZO, obtenerServicioPlazos, type EstadoPlazo } from '../../../
 import { obtenerRepositorioCasos } from '../../../src/state/servicios';
 import { Alerta, Boton, Cargando, EstadoVacio, Pantalla, Tarjeta, TarjetaCita, Texto, useTema } from '../../../src/ui';
 import { DatoEnLinea } from '../../../src/ui/caso/DatoEnLinea';
-import { ETIQUETA_TIPO, fechaCorta, obtenerCatalogo, sancionLegible, ubicacionEnArticulo } from '../../../src/ui/caso/datosComparendo';
+import type { UnidadPlazoPago } from '../../../src/core/OpcionesPagoMulta';
+import {
+  ETIQUETA_TIPO,
+  fechaCorta,
+  obtenerCatalogo,
+  obtenerOpcionesPago,
+  sancionLegible,
+  ubicacionEnArticulo,
+} from '../../../src/ui/caso/datosComparendo';
 import { AyudaPantalla } from '../../../src/ui/guia/AyudaPantalla';
 
 type Carga = { estado: 'cargando' } | { estado: 'listo'; caso: Caso } | { estado: 'no_existe' } | { estado: 'error' };
@@ -156,7 +164,50 @@ export default function DetalleComparendo() {
           Revisa el código o pregunta en el organismo de tránsito.
         </Alerta>
       )}
+
+      <PagoConDescuento />
     </Pantalla>
+  );
+}
+
+const NOMBRE_UNIDAD_PLAZO: Readonly<Record<UnidadPlazoPago, string>> = {
+  dias_habiles: 'días hábiles',
+  dias_calendario: 'días calendario',
+};
+
+/**
+ * Pago reducido del art. 136 de la Ley 769: solo porcentajes verificados en parametros.json, con su cita.
+ * Sin valor en pesos (no está verificado) y sin fechas si el plazo no está verificado.
+ */
+function PagoConDescuento() {
+  const { espacio } = useTema();
+  const opciones = obtenerOpcionesPago();
+  if (!opciones.hayOpciones()) return null;
+  const citas = obtenerBaseNormativa().citas(opciones.sustento());
+  return (
+    <Tarjeta titulo="Si decides pagar" icono="info" testID="pago-descuento">
+      <Texto>Estas opciones son solo si aceptas la infracción. Si no la aceptas, vas a la audiencia.</Texto>
+      {opciones.opciones().map((o) => (
+        <View key={o.id} testID={`pago-${o.id}`} style={{ gap: espacio.xs }}>
+          <Texto negrita>Pagas el {o.porcentaje} % de la multa</Texto>
+          <Texto variante="nota">{o.condicion}</Texto>
+          {o.plazo ? (
+            <Texto variante="nota">
+              Plazo: {o.plazo.dias} {NOMBRE_UNIDAD_PLAZO[o.plazo.unidad]}.
+            </Texto>
+          ) : null}
+        </View>
+      ))}
+      {opciones.hayPlazosSinVerificar() ? (
+        <Texto testID="plazos-pago-sin-calcular">
+          El artículo no dice si los días de estos plazos son hábiles o calendario. Por eso VozVial no calcula esas fechas. Lee
+          los plazos en el texto del artículo y confírmalos en el organismo de tránsito.
+        </Texto>
+      ) : null}
+      {citas.map((c) => (
+        <TarjetaCita key={c.id} cita={c} />
+      ))}
+    </Tarjeta>
   );
 }
 
