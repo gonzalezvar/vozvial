@@ -96,8 +96,9 @@ export const LO_REAL: readonly ElementoAcerca[] = [
   },
   {
     titulo: 'Solicitud de audiencia en PDF',
-    detalle: 'El documento se armará en tu celular con tus datos, los del comparendo y la norma citada.',
-    estado: 'en_construccion',
+    detalle:
+      'El PDF se arma en tu celular con tus datos, los del comparendo, la fecha límite, lo que pasó, la lista de pruebas con su huella SHA-256 y los artículos verificados de la base. Si falta un dato, la app te dice cuál y te lleva a ese campo.',
+    estado: 'listo',
   },
 ];
 
@@ -184,7 +185,7 @@ export const LO_SIMULADO: readonly ElementoAcerca[] = [
   },
   {
     titulo: 'VozVial no radica nada',
-    detalle: 'La app generará la solicitud, pero tú la presentas ante el organismo de tránsito.',
+    detalle: 'La app genera la solicitud, pero tú la firmas y la presentas ante el organismo de tránsito.',
     estado: 'listo',
   },
   {
@@ -194,8 +195,15 @@ export const LO_SIMULADO: readonly ElementoAcerca[] = [
     estado: 'listo',
   },
   {
-    titulo: 'Pantallas de ejemplo',
-    detalle: 'La solicitud de audiencia todavía muestra datos inventados para ver el diseño. Está marcada "Ejemplo".',
+    titulo: 'La solicitud no la revisó un abogado',
+    detalle:
+      'El documento cita el art. 136 de la Ley 769 de 2002 y, si es fotomulta, el art. 8 de la Ley 1843 de 2017, copiados de la fuente oficial. Que el documento traiga todo lo que pide la ley está pendiente de revisión jurídica.',
+    estado: 'listo',
+  },
+  {
+    titulo: 'Vista previa del PDF según el navegador',
+    detalle:
+      'En computador el PDF se ve dentro de la página. Muchos celulares no muestran PDF así: en ellos ves el mismo texto del documento y lo descargas con "Descargar PDF".',
     estado: 'listo',
   },
 ];

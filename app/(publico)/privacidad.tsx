@@ -11,6 +11,7 @@ const SECCIONES: { titulo: string; puntos: string[] }[] = [
     titulo: 'Qué datos pide VozVial',
     puntos: [
       'Tu nombre y tu celular, para la solicitud de audiencia.',
+      'Cuando generas la solicitud de audiencia: tu cédula, tu dirección para recibir notificaciones, tu ciudad, lo que pasó y, si quieres, tu correo. Se guardan dentro del caso.',
       'Un PIN de 6 números. No se guarda el PIN: solo una huella cifrada de él.',
       'Lo que tú agregues a un caso: audios, fotos, notas, el comparendo y, si lo permites, la ubicación.',
     ],
@@ -19,7 +20,7 @@ const SECCIONES: { titulo: string; puntos: string[] }[] = [
     titulo: 'Dónde quedan',
     puntos: [
       'En este celular, dentro del navegador, cifrados con una clave que sale de tu PIN. Así "Me pararon" funciona sin internet.',
-      'También en el servidor de VozVial, para que puedas entrar desde otro celular con tu número y tu PIN. Al servidor tus casos, evidencias, nombre y la clave llegan ya cifrados desde tu celular, y el servidor no los puede leer.',
+      'También en el servidor de VozVial, para que puedas entrar desde otro celular con tu número y tu PIN. Al servidor tus casos (con tu cédula y tu dirección), evidencias, nombre y la clave llegan ya cifrados desde tu celular, y el servidor no los puede leer.',
       'En claro, el servidor solo guarda tu número de celular (para saber de quién es la cuenta), las fechas de cada cambio, el tamaño y el tipo de cada archivo.',
       'Tu PIN y tu código de recuperación nunca viajan. El servidor guarda una huella de ellos que no sirve para abrir tus casos.',
     ],
