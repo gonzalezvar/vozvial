@@ -1,0 +1,47 @@
+# Fecha: 2026-12-13, commit a35bd1f
+
+## 1. Catch vacios: grep -rnE "catch *(\([^)]*\))? *\{ *\}" src app api scripts
+# exit: 1 (1 = sin resultados)
+
+## 2. Bloques catch en total: grep -rnE "\bcatch *(\([^)]*\))? *\{" src app api scripts | wc -l
+90
+
+## 3. Promesas que descartan el error: grep -rnE "\.catch\(\(\) *=> *(undefined|\{ *\})\)" src app api scripts
+src/servidor/bd/conexion.ts:73:      await cliente.query('ROLLBACK').catch(() => undefined);
+src/state/cuenta.ts:45:    .catch(() => undefined);
+src/services/SincronizadorCasos.ts:195:    this.fila = siguiente.catch(() => undefined);
+app/(app)/me-pararon.tsx:117:          .catch(() => undefined);
+app/(app)/comparendo/nuevo.tsx:86:      .catch(() => undefined);
+
+## 4. Clases de error propias: grep -rnE "class \w+ extends (Error|Error\w+)\b" src scripts
+src/servidor/ProveedorClaude.ts:195:class ErrorSalida extends Error {}
+src/servidor/ProveedorClaude.ts:196:class ErrorTiempo extends Error {}
+src/servidor/validacion.ts:7:export class ErrorValidacion extends Error {
+src/services/DescargaNavegador.ts:8:export class ErrorDescarga extends Error {
+src/servidor/rutas.ts:46:class ErrorHttp extends Error {
+src/services/ProveedorVozWeb.ts:6:export class ErrorVoz extends Error {
+src/services/ServicioFotos.ts:11:export class ErrorFoto extends Error {
+src/services/ServicioCuenta.ts:72:export class ErrorCuenta extends Error {
+src/core/Evidencia.ts:8:export class ErrorEvidencia extends Error {
+src/services/DocumentoWeb.ts:5:export class ErrorDocumentoWeb extends Error {
+src/services/GrabadorAudio.ts:17:export class ErrorGrabacion extends Error {
+src/core/HuellaDigital.ts:17:export class ErrorHuella extends Error {
+src/core/Caso.ts:50:export class ErrorCaso extends Error {
+src/core/ParametrosPlazos.ts:43:export class ErrorParametroPlazo extends Error {
+src/core/ParametrosPlazos.ts:54:export class ErrorParametroNoVerificado extends ErrorParametroPlazo {
+src/core/ErrorClave.ts:4:export class ErrorClave extends Error {
+src/core/FechaCivil.ts:11:export class ErrorFechaInvalida extends Error {
+src/services/ServicioExportacion.ts:41:export class ErrorExportacion extends Error {
+src/services/ClienteAsistente.ts:5:export class ErrorAsistente extends Error {
+src/services/RepositorioCasos.ts:13:export class ErrorSinSesion extends Error {
+src/services/ServicioOCR.ts:28:export class ErrorOCR extends Error {
+src/core/Comparendo.ts:28:export class ErrorComparendo extends Error {
+src/core/FestivosColombia.ts:70:export class ErrorAnioNoSoportado extends Error {
+src/services/PeticionApi.ts:22:export class ErrorApiDatos extends Error {
+src/core/OpcionesPagoMulta.ts:69:export class ErrorOpcionesPago extends Error {
+scripts/generar-casos-plazos.ts:82:class ErrorOraculo extends Error {
+src/core/GeneradorSolicitud.ts:129:export class ErrorSolicitudIncompleta extends Error {
+src/servidor/PlanificadorEscenariosDemo.ts:44:export class ErrorEscenarioDemo extends Error {
+scripts/adaptador-vercel.ts:9:class ErrorCuerpo extends Error {
+
+# total: 29

@@ -1,0 +1,21 @@
+# Comprobacion de que @typescript-eslint/naming-convention marca nombres mal formados
+# Fecha: 2026-12-13, commit a35bd1f
+# Comando: printf '%s' "<archivo de abajo>" | npx eslint --stdin --stdin-filename src/core/PruebaNombres.ts
+# Archivo de entrada:
+#   class mala_clase {}
+#   interface datosCaso { id: string }
+#   let MiVariable = 1;
+#   export function Hacer_algo(): void {}
+#   export const x: datosCaso = { id: String(MiVariable) };
+#   export { mala_clase };
+
+
+src/core/PruebaNombres.ts
+  1:7   error  Class name `mala_clase` must match one of the following formats: PascalCase     @typescript-eslint/naming-convention
+  2:11  error  Interface name `datosCaso` must match one of the following formats: PascalCase  @typescript-eslint/naming-convention
+  3:5   error  Variable name `MiVariable` must match one of the following formats: camelCase   @typescript-eslint/naming-convention
+  4:17  error  Function name `Hacer_algo` must match one of the following formats: camelCase   @typescript-eslint/naming-convention
+
+✖ 4 problems (4 errors, 0 warnings)
+
+# exit: 1

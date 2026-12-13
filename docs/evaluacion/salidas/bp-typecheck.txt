@@ -1,0 +1,8 @@
+# Comando: npm run typecheck
+# Fecha: 2026-12-13, commit a35bd1f
+
+
+> vozvial@1.0.0 typecheck
+> tsc --noEmit
+
+# exit: 0

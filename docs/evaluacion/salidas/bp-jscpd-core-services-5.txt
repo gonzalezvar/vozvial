@@ -1,0 +1,22 @@
+# Comando: npx --yes jscpd@4 src/core src/services --min-lines 5 --min-tokens 40 --reporters console
+# Fecha: 2026-12-13, commit a35bd1f
+
+Clone found (typescript):
+ - src/services/ClienteAsistente.ts [62:101 - 68:35] (6 lines, 67 tokens)
+   src/services/PeticionApi.ts [110:63 - 116:37]
+
+Clone found (typescript):
+ - src/services/AlmacenCifrado.ts [222:88 - 227:10] (5 lines, 66 tokens)
+   src/services/SincronizadorCasos.ts [373:9 - 376:12]
+
+┌────────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
+│ Format     │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ typescript │ 60             │ 9227        │ 91749        │ 2            │ 11 (0.12%)       │ 133 (0.14%)       │
+├────────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ Total:     │ 60             │ 9227        │ 91749        │ 2            │ 11 (0.12%)       │ 133 (0.14%)       │
+└────────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
+Found 2 clones.
+time: 502.432ms
+
+# exit: 0

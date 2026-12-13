@@ -1,0 +1,57 @@
+# Fecha: 2026-12-13, commit a35bd1f
+
+## git rev-list --count HEAD
+86
+
+## Commits con tipo convencional: git log --format=%s | grep -cE '^(feat|fix|docs|test|refactor|chore|style|perf|build|ci|revert)(\([^)]+\))?!?: '
+86
+
+## Commits con tipo(alcance): git log --format=%s | grep -cE '^[a-z]+\([^)]+\): '
+47
+
+## Por tipo: git log --format=%s | sed -E 's/^([a-z]+).*/\1/' | sort | uniq -c | sort -rn
+     32 feat
+     21 docs
+      9 test
+      9 chore
+      8 refactor
+      7 fix
+
+## Por fecha: git log --format=%ad --date=short | sort | uniq -c
+     37 2026-11-08
+     49 2026-12-13
+
+## git log --oneline -15
+a35bd1f docs: conteos de calidad del codigo medidos con todas las ramas integradas
+ced4462 docs: tercera iteracion del ciclo de vida con la implementacion final y sus mediciones
+cf8f792 docs: salidas de typecheck, lint, cobertura, e2e y evaluacion del asistente en docs/evaluacion/salidas
+a6c218a test: matriz de criterios, resultados e2e y evidencias de la corrida completa de la entrega final
+ca15534 test(HU-13): axe revisa el detalle del comparendo, el detalle del caso y la solicitud con formulario y vista previa
+037ecc4 fix: la e2e de CSP acepta navegadores sin visor de PDF, donde el blob del iframe se descarga en vez de cargarse
+342b627 docs: refinamiento de HU-04, CA-07.3, descuentos de HU-11, HU-13 y HU-14 en la entrega final
+8ca090e docs: historias de usuario sin criterios pospuestos; HU-04, HU-13 y HU-14 completadas en la entrega final
+76f1aed feat(HU-14): el ZIP exportado incluye solicitud-audiencia.pdf generado con ServicioSolicitud cuando el caso tiene los datos completos
+8338efd fix: jest ignora .claude para no chocar con los package.json de los worktrees
+b71fe9e refactor: nombre camelCase para el gancho global de la e2e de HU-04 (naming-convention)
+0e2f864 fix: lint y typecheck ignoran .claude, donde viven los worktrees locales
+084f994 test(HU-13): e2e de CA-13.1, CA-13.2 y CA-13.3 que descarga el PDF y lo lee con pdf-parse
+5af61c2 docs(HU-13): datos de la solicitud cifrados en bd.md y elementos del art. 136 que requieren revisión jurídica
+f4c30ff feat(HU-13): política de datos y Acerca del prototipo declaran la cédula, la dirección y la solicitud real
+
+## Los 12 commits con mas lineas agregadas (git log --shortstat)
+# lineas_agregadas archivos hash fecha mensaje
+41258 49 4be1b95 2026-11-08 feat(fase-2): base normativa copiada de fuentes oficiales, parametros, preguntas verificadas y banco de evaluacion
+25783 61 cb07c25 2026-11-08 feat(fase-1): base Expo, herramientas de prueba, sistema visual accesible y wireframes navegables
+6667 57 2beda04 2026-11-08 feat(fase-3): dominio orientado a objetos en src/core con pruebas unitarias
+5601 48 bb37d14 2026-11-08 feat(HU-02): cuentas en el servidor con cifrado de extremo a extremo y sincronizacion
+3997 2 f59f664 2026-12-13 chore(seguridad): npm audit fix sin --force y registro de la auditoria antes y despues
+2559 52 24d59b4 2026-11-08 feat(HU-14): rediseno papel y petroleo y Mis casos por urgencia
+1894 23 ba49acf 2026-11-08 feat(HU-06): asistente con Claude limitado a la base verificada
+1811 20 77f7bec 2026-11-08 feat(HU-09): comparendo por OCR autoalojado con revision de datos dudosos y registro manual
+1669 3 b791e67 2026-12-13 test(HU-11): 50 casos de plazos contra un oraculo independiente (date-holidays)
+1417 19 e18eb8d 2026-11-08 feat(infra): almacen cifrado AES-GCM en IndexedDB, sesion en memoria, guarda por inactividad y utilidades e2e
+1396 12 df91d48 2026-11-08 feat(HU-04): guia dentro de la app
+1320 10 a66b9ba 2026-11-08 refactor(HU-06): refinamiento del asistente con raiz ligera, credito por norma citada y calibracion sin el banco
+
+## git tag -l
+# (vacio: v1.0.0 se crea con git tag -a v1.0.0 al cerrar la entrega)

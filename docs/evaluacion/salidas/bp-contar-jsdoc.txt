@@ -1,0 +1,29 @@
+# Comando: npx tsx scripts/contar-jsdoc.ts
+# Fecha: 2026-12-13, commit a35bd1f
+
+Carpeta: src/core
+Clases exportadas con JSDoc: 36/43
+Interfaces exportadas con JSDoc: 69/82
+Sin JSDoc: 20
+- interfaz ResultadoPlazo (src/core/CalculadoraPlazos.ts:17)
+- interfaz DiasRestantes (src/core/CalculadoraPlazos.ts:33)
+- clase CalculadoraPlazos (src/core/CalculadoraPlazos.ts:56)
+- interfaz DerechoClave (src/core/DerechosClave.ts:15)
+- interfaz FestivoEnRevision (src/core/FestivosColombia.ts:31)
+- interfaz OpcionesFestivos (src/core/FestivosColombia.ts:60)
+- clase ErrorAnioNoSoportado (src/core/FestivosColombia.ts:70)
+- clase FestivosColombia (src/core/FestivosColombia.ts:119)
+- interfaz FundamentoNormativo (src/core/FundamentoSolicitud.ts:29)
+- interfaz Faltante (src/core/GeneradorSolicitud.ts:24)
+- interfaz OpcionesSolicitud (src/core/GeneradorSolicitud.ts:63)
+- interfaz SeccionSolicitud (src/core/GeneradorSolicitud.ts:83)
+- interfaz NormaCitadaSolicitud (src/core/GeneradorSolicitud.ts:100)
+- interfaz FirmaSolicitud (src/core/GeneradorSolicitud.ts:107)
+- clase ErrorSolicitudIncompleta (src/core/GeneradorSolicitud.ts:129)
+- clase ErrorHuella (src/core/HuellaDigital.ts:17)
+- clase HuellaDigital (src/core/HuellaDigital.ts:25)
+- interfaz PlazoPago (src/core/OpcionesPagoMulta.ts:16)
+- interfaz OpcionPago (src/core/OpcionesPagoMulta.ts:21)
+- clase OpcionesPagoMulta (src/core/OpcionesPagoMulta.ts:80)
+
+# exit: 0

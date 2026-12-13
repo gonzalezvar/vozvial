@@ -1,0 +1,168 @@
+# Literales numericos de 2 o mas cifras en src/core, src/services y src/servidor (.ts),
+# sin contar comentarios, constantes UPPER_SNAKE_CASE ni cifras dentro de cadenas.
+# Comando (desde la raiz del repositorio):
+#   grep -rnE '(^|[^A-Za-z_0-9.])[0-9][0-9_]*[0-9]([^A-Za-z_0-9]|$)' src/core src/services src/servidor --include=*.ts \
+#    | grep -vE '^[^:]+:[0-9]+:\s*(//|\*|/\*)' \
+#    | grep -vE '(const|readonly)\s+[A-Z][A-Z0-9_]+\s*[:=]' \
+#    | grep -vE '^[^:]+:[0-9]+:\s*[A-Z][A-Z0-9_]+\s*[:=]' \
+#    | grep -vE "^[^:]+:[0-9]+:.*('[^']*[0-9]{2,}[^']*'|\`[^\`]*[0-9]{2,}[^\`]*\`)" 
+# Fecha: 2026-12-13
+
+## Antes y despues del commit 4e38f84 (refactor: constantes con nombre en lugar de numeros magicos)
+# Metodo: git archive <rev> src | tar -x -C <carpeta temporal>, y el mismo grep dentro de esa carpeta.
+4e38f84~1 (antes): 155 lineas
+4e38f84 (despues): 109 lineas
+
+## Por archivo, antes
+     40 src/servidor/rutas.ts
+     21 src/core/FestivosColombia.ts
+     18 src/core/FechaCivil.ts
+     11 src/core/ParserComparendo.ts
+      9 src/servidor/validacion.ts
+      9 src/core/CodificacionBase64.ts
+      7 src/core/ValidadorRedaccion.ts
+      6 src/servidor/configuracion.ts
+      6 src/core/GeneradorSolicitud.ts
+      5 src/servidor/semillaDemo.ts
+      4 src/core/Caso.ts
+      2 src/services/ServicioUbicacion.ts
+      2 src/services/RepositorioCasos.ts
+      2 src/services/ClienteAsistente.ts
+      2 src/core/GestorClaves.ts
+      2 src/core/DerivadorPBKDF2.ts
+      1 src/servidor/cuentas/CriptoServidor.ts
+      1 src/servidor/bd/conexion.ts
+      1 src/servidor/LimitadorPeticiones.ts
+      1 src/services/SincronizadorCasos.ts
+      1 src/services/ServicioCuenta.ts
+      1 src/services/PeticionApi.ts
+      1 src/services/GrabadorAudio.ts
+      1 src/core/ProveedorRespuesta.ts
+      1 src/core/CodigoRecuperacion.ts
+
+## Por archivo, despues
+     37 src/servidor/rutas.ts
+     21 src/core/FestivosColombia.ts
+     18 src/core/FechaCivil.ts
+      9 src/core/CodificacionBase64.ts
+      7 src/core/ValidadorRedaccion.ts
+      6 src/core/GeneradorSolicitud.ts
+      5 src/servidor/semillaDemo.ts
+      4 src/core/ParserComparendo.ts
+      2 src/servidor/validacion.ts
+
+## HEAD a35bd1f: 104 lineas
+     37 src/servidor/rutas.ts
+     21 src/core/FestivosColombia.ts
+     18 src/core/FechaCivil.ts
+      9 src/core/CodificacionBase64.ts
+      7 src/core/ValidadorRedaccion.ts
+      6 src/servidor/semillaDemo.ts
+      4 src/core/ParserComparendo.ts
+      2 src/servidor/validacion.ts
+
+## Listado completo en HEAD
+src/core/FestivosColombia.ts:89:  { mes: 3, dia: 19, nombre: 'San José', trasladable: true },
+src/core/FestivosColombia.ts:91:  { mes: 6, dia: 29, nombre: 'San Pedro y San Pablo', trasladable: true },
+src/core/FestivosColombia.ts:92:  { mes: 7, dia: 20, nombre: 'Día de la Independencia', trasladable: false },
+src/core/FestivosColombia.ts:94:  { mes: 8, dia: 15, nombre: 'Asunción de la Virgen', trasladable: true },
+src/core/FestivosColombia.ts:95:  { mes: 10, dia: 12, nombre: 'Día de la Raza', trasladable: true },
+src/core/FestivosColombia.ts:96:  { mes: 11, dia: 1, nombre: 'Todos los Santos', trasladable: true },
+src/core/FestivosColombia.ts:97:  { mes: 11, dia: 11, nombre: 'Independencia de Cartagena', trasladable: true },
+src/core/FestivosColombia.ts:98:  { mes: 12, dia: 8, nombre: 'Inmaculada Concepción', trasladable: false },
+src/core/FestivosColombia.ts:99:  { mes: 12, dia: 25, nombre: 'Navidad', trasladable: false },
+src/core/FestivosColombia.ts:106:  { desfase: 39, nombre: 'Ascensión del Señor', trasladable: true },
+src/core/FestivosColombia.ts:107:  { desfase: 60, nombre: 'Corpus Christi', trasladable: true },
+src/core/FestivosColombia.ts:108:  { desfase: 68, nombre: 'Sagrado Corazón de Jesús', trasladable: true },
+src/core/FestivosColombia.ts:133:    const a = anio % 19;
+src/core/FestivosColombia.ts:134:    const b = Math.floor(anio / 100);
+src/core/FestivosColombia.ts:135:    const c = anio % 100;
+src/core/FestivosColombia.ts:138:    const f = Math.floor((b + 8) / 25);
+src/core/FestivosColombia.ts:140:    const h = (19 * a + b - d - g + 15) % 30;
+src/core/FestivosColombia.ts:143:    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+src/core/FestivosColombia.ts:144:    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+src/core/FestivosColombia.ts:145:    const mes = Math.floor((h + l - 7 * m + 114) / 31);
+src/core/FestivosColombia.ts:146:    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+src/core/ValidadorRedaccion.ts:45:  dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10,
+src/core/ValidadorRedaccion.ts:46:  once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17,
+src/core/ValidadorRedaccion.ts:47:  dieciocho: 18, diecinueve: 19, veinte: 20, veintiun: 21, veintiuno: 21, veintiuna: 21,
+src/core/ValidadorRedaccion.ts:48:  veintidos: 22, veintitres: 23, veinticuatro: 24, veinticinco: 25, veintiseis: 26,
+src/core/ValidadorRedaccion.ts:49:  veintisiete: 27, veintiocho: 28, veintinueve: 29, treinta: 30, cuarenta: 40,
+src/core/ValidadorRedaccion.ts:50:  cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100,
+src/core/ValidadorRedaccion.ts:76:      const sinCentavos = /[.,]\d+[.,]00$|^\d+[.,]00$/.test(token) ? token.slice(0, -3) : token;
+src/core/CodificacionBase64.ts:19:      const grupo = (b0 << 16) | (b1 << 8) | b2;
+src/core/CodificacionBase64.ts:20:      salida += ALFABETO.charAt((grupo >> 18) & 63);
+src/core/CodificacionBase64.ts:21:      salida += ALFABETO.charAt((grupo >> 12) & 63);
+src/core/CodificacionBase64.ts:22:      salida += i + 1 < bytes.length ? ALFABETO.charAt((grupo >> 6) & 63) : '=';
+src/core/CodificacionBase64.ts:23:      salida += i + 2 < bytes.length ? ALFABETO.charAt(grupo & 63) : '=';
+src/core/CodificacionBase64.ts:43:      const grupo = (c0 << 18) | (c1 << 12) | (c2 << 6) | c3;
+src/core/CodificacionBase64.ts:44:      if (j < largo) bytes[j++] = (grupo >> 16) & 255;
+src/core/CodificacionBase64.ts:45:      if (j < largo) bytes[j++] = (grupo >> 8) & 255;
+src/core/CodificacionBase64.ts:46:      if (j < largo) bytes[j++] = grupo & 255;
+src/core/FechaCivil.ts:46:  return (anio % 4 === 0 && anio % 100 !== 0) || anio % 400 === 0;
+src/core/FechaCivil.ts:50:  if (mes === 2) return esBisiesto(anio) ? 29 : 28;
+src/core/FechaCivil.ts:51:  return [4, 6, 9, 11].includes(mes) ? 30 : 31;
+src/core/FechaCivil.ts:57:  const era = Math.floor(y / 400);
+src/core/FechaCivil.ts:58:  const yoe = y - era * 400;
+src/core/FechaCivil.ts:59:  const doy = Math.floor((153 * (mes + (mes > 2 ? -3 : 9)) + 2) / 5) + dia - 1;
+src/core/FechaCivil.ts:60:  const doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
+src/core/FechaCivil.ts:61:  return era * 146097 + doe - 719468;
+src/core/FechaCivil.ts:65:  const z = dias + 719468;
+src/core/FechaCivil.ts:66:  const era = Math.floor(z / 146097);
+src/core/FechaCivil.ts:67:  const doe = z - era * 146097;
+src/core/FechaCivil.ts:68:  const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+src/core/FechaCivil.ts:69:  const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+src/core/FechaCivil.ts:70:  const mp = Math.floor((5 * doy + 2) / 153);
+src/core/FechaCivil.ts:71:  const dia = doy - Math.floor((153 * mp + 2) / 5) + 1;
+src/core/FechaCivil.ts:72:  const mes = mp < 10 ? mp + 3 : mp - 9;
+src/core/FechaCivil.ts:73:  const anio = yoe + era * 400 + (mes <= 2 ? 1 : 0);
+src/core/FechaCivil.ts:105:    if (mes < 1 || mes > 12) {
+src/core/ParserComparendo.ts:79:  [/^oct/, 10],
+src/core/ParserComparendo.ts:80:  [/^nov/, 11],
+src/core/ParserComparendo.ts:81:  [/^dic/, 12],
+src/core/ParserComparendo.ts:248:  for (const m of todas(/\d{10,}/g, plano)) {
+src/servidor/semillaDemo.ts:211:        const iv = crypto.getRandomValues(new Uint8Array(12));
+src/servidor/semillaDemo.ts:293:  y lo muestra en el aviso de plazos (CA-12.1).
+src/servidor/semillaDemo.ts:296:  la infracción, y la app dice qué fecha usó (CA-11.2 y CA-11.3).
+src/servidor/semillaDemo.ts:308:Ejemplo: si la semilla se corre el lunes 14 de diciembre de 2026, las fechas quedan así (el plazo de fotodetección salta
+src/servidor/semillaDemo.ts:309:el viernes 25 de diciembre, Navidad):
+src/servidor/semillaDemo.ts:320:npx tsx scripts/sembrar-demo.ts --url-bd postgres://usuario:clave@localhost:5432/vozvial
+src/servidor/validacion.ts:89:  if (typeof valor !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(valor)) throw new ErrorValidacion(campo);
+src/servidor/validacion.ts:107:  if (!/^(audio|image)\/[a-z0-9.+-]{1,40}(;[a-z0-9=.+ -]{0,60})?$/.test(limpio)) throw new ErrorValidacion('mime');
+src/servidor/rutas.ts:78:    return Promise.reject(new ErrorHttp(413, 'muy_grande', { maxBytes: maximo }));
+src/servidor/rutas.ts:89:        reject(new ErrorHttp(413, 'muy_grande', { maxBytes: maximo }));
+src/servidor/rutas.ts:110:    throw new ErrorHttp(400, 'json_invalido');
+src/servidor/rutas.ts:121:  const m = /^Bearer ([A-Za-z0-9_-]{20,200})$/.exec(autorizacion.trim());
+src/servidor/rutas.ts:194:      else if (error instanceof v.ErrorValidacion) responderError(res, new ErrorHttp(400, 'datos_invalidos', { campo: error.campo }));
+src/servidor/rutas.ts:195:      else if (!res.headersSent) responderError(res, new ErrorHttp(500, 'error_interno'));
+src/servidor/rutas.ts:205:    if (resto.length > 0) throw new ErrorHttp(404, 'no_encontrado');
+src/servidor/rutas.ts:229:    throw new ErrorHttp(404, 'no_encontrado');
+src/servidor/rutas.ts:236:    if (!resultado.permitido) throw new ErrorHttp(429, 'limite_peticiones', { msRestantes: resultado.msRestantes });
+src/servidor/rutas.ts:249:    responder(res, 200, await this.cuentas.parametros(celular));
+src/servidor/rutas.ts:265:    if (!resultado.ok) throw new ErrorHttp(409, 'ya_existe');
+src/servidor/rutas.ts:266:    responder(res, 201, resultado.sesion);
+src/servidor/rutas.ts:274:      responder(res, 200, { ...resultado.sesion, ...resultado.cuenta });
+src/servidor/rutas.ts:278:    throw new ErrorHttp(401, 'credenciales_invalidas', { intentosRestantes: resultado.intentosRestantes });
+src/servidor/rutas.ts:284:    res.statusCode = 204;
+src/servidor/rutas.ts:295:    if (!resultado.ok) throw new ErrorHttp(401, 'codigo_invalido');
+src/servidor/rutas.ts:296:    responder(res, 200, { claveEnvueltaCodigo: resultado.claveEnvueltaCodigo, perfilCifrado: resultado.perfilCifrado });
+src/servidor/rutas.ts:308:    if (!resultado.ok) throw new ErrorHttp(401, 'codigo_invalido');
+src/servidor/rutas.ts:309:    responder(res, 200, { ...resultado.sesion, ...resultado.cuenta });
+src/servidor/rutas.ts:317:    if (!borrada) throw new ErrorHttp(401, 'credenciales_invalidas');
+src/servidor/rutas.ts:318:    res.statusCode = 204;
+src/servidor/rutas.ts:325:    if (!cuentaId) throw new ErrorHttp(401, 'no_autorizado');
+src/servidor/rutas.ts:338:        responder(res, 200, { casos: await this.datos.listarCasos(cuentaId, desde), ahora: ahora.toISOString() });
+src/servidor/rutas.ts:343:        responder(res, 200, { borrados });
+src/servidor/rutas.ts:346:      throw new ErrorHttp(405, 'metodo_no_permitido');
+src/servidor/rutas.ts:352:      if (!caso) throw new ErrorHttp(404, 'no_encontrado');
+src/servidor/rutas.ts:353:      responder(res, 200, caso);
+src/servidor/rutas.ts:365:      responder(res, 200, resultado);
+src/servidor/rutas.ts:371:      responder(res, 200, resultado);
+src/servidor/rutas.ts:374:    throw new ErrorHttp(405, 'metodo_no_permitido');
+src/servidor/rutas.ts:383:      responder(res, 200, { evidencias: await this.datos.listarEvidencias(cuentaId) });
+src/servidor/rutas.ts:390:      if (!evidencia) throw new ErrorHttp(404, 'no_encontrado');
+src/servidor/rutas.ts:391:      res.statusCode = 200;
+src/servidor/rutas.ts:417:      responder(res, 200, resultado.resultado);
+src/servidor/rutas.ts:422:      responder(res, 200, { borrada });
+src/servidor/rutas.ts:425:    throw new ErrorHttp(405, 'metodo_no_permitido');
+src/servidor/rutas.ts:449:        responderError(res, new ErrorHttp(503, 'bd_no_disponible'));

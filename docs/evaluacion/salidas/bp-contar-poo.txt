@@ -1,0 +1,74 @@
+# Comando: npx tsx scripts/contar-poo.ts
+# Fecha: 2026-12-13, commit a35bd1f
+
+Carpeta: src (134 archivos .ts/.tsx)
+
+| Elemento | Cantidad |
+|---|---|
+| Clases | 101 |
+| Clases abstractas | 1 |
+| Interfaces | 228 |
+| Herencia entre clases (extends) | 29 (27 de errores propios) |
+| Herencia entre interfaces (extends) | 11 |
+| Implementaciones de interfaz (implements) | 8 |
+| Miembros private | 332 |
+| Campos privados #campo | 0 |
+| Miembros protected | 4 |
+| Miembros readonly | 225 |
+| Miembros static | 114 |
+
+Herencia entre clases (29)
+- ErrorCaso extends Error (src/core/Caso.ts:50)
+- ErrorComparendo extends Error (src/core/Comparendo.ts:28)
+- ErrorClave extends Error (src/core/ErrorClave.ts:4)
+- ErrorEvidencia extends Error (src/core/Evidencia.ts:8)
+- ErrorFechaInvalida extends Error (src/core/FechaCivil.ts:11)
+- ErrorAnioNoSoportado extends Error (src/core/FestivosColombia.ts:70)
+- ErrorSolicitudIncompleta extends Error (src/core/GeneradorSolicitud.ts:129)
+- ErrorHuella extends Error (src/core/HuellaDigital.ts:17)
+- ErrorOpcionesPago extends Error (src/core/OpcionesPagoMulta.ts:69)
+- ErrorParametroPlazo extends Error (src/core/ParametrosPlazos.ts:43)
+- ErrorParametroNoVerificado extends ErrorParametroPlazo (src/core/ParametrosPlazos.ts:54)
+- ErrorAsistente extends Error (src/services/ClienteAsistente.ts:5)
+- ClienteCuentas extends ClienteApiBase (src/services/ClienteCuentas.ts:53)
+- ClienteSincronizacion extends ClienteApiBase (src/services/ClienteSincronizacion.ts:52)
+- ErrorDescarga extends Error (src/services/DescargaNavegador.ts:8)
+- ErrorDocumentoWeb extends Error (src/services/DocumentoWeb.ts:5)
+- ErrorGrabacion extends Error (src/services/GrabadorAudio.ts:17)
+- ErrorApiDatos extends Error (src/services/PeticionApi.ts:22)
+- ErrorVoz extends Error (src/services/ProveedorVozWeb.ts:6)
+- ErrorSinSesion extends Error (src/services/RepositorioCasos.ts:13)
+- ErrorCuenta extends Error (src/services/ServicioCuenta.ts:72)
+- ErrorExportacion extends Error (src/services/ServicioExportacion.ts:41)
+- ErrorFoto extends Error (src/services/ServicioFotos.ts:11)
+- ErrorOCR extends Error (src/services/ServicioOCR.ts:28)
+- ErrorEscenarioDemo extends Error (src/servidor/PlanificadorEscenariosDemo.ts:44)
+- ErrorSalida extends Error (src/servidor/ProveedorClaude.ts:195)
+- ErrorTiempo extends Error (src/servidor/ProveedorClaude.ts:196)
+- ErrorHttp extends Error (src/servidor/rutas.ts:46)
+- ErrorValidacion extends Error (src/servidor/validacion.ts:7)
+
+Implementaciones (8)
+- FestivosColombia implements CalendarioFestivos (src/core/FestivosColombia.ts:119)
+- ProveedorLLM implements ProveedorRespuesta (src/core/ProveedorLLM.ts:63)
+- ProveedorVerificado implements ProveedorRespuesta (src/core/ProveedorVerificado.ts:146)
+- ProveedorTexto implements ProveedorVoz (src/services/ProveedorTexto.ts:9)
+- ProveedorVozWeb implements ProveedorVoz (src/services/ProveedorVozWeb.ts:81)
+- ProveedorClaude implements ProveedorRespuesta (src/servidor/ProveedorClaude.ts:198)
+- BaseDatosPg implements BaseDatos (src/servidor/bd/conexion.ts:47)
+- BaseDatosPglite implements BaseDatos (src/servidor/bd/conexion.ts:85)
+
+Herencia entre interfaces (11)
+- VerificadoresRegistro extends ParametrosAutenticacion (src/core/DerivadorVerificador.ts:21)
+- RegistroPendienteServidor extends ParametrosAutenticacion (src/services/AlmacenCifrado.ts:27)
+- RegistroCaso extends DatosCifrados (src/services/AlmacenCifrado.ts:51)
+- EsquemaVozVial extends DBSchema (src/services/AlmacenCifrado.ts:70)
+- CuentaRemota extends SesionRemota (src/services/ClienteCuentas.ts:14)
+- OpcionesClienteCuentas extends OpcionesApi (src/services/ClienteCuentas.ts:44)
+- EvidenciaDescargada extends MetadatosEvidenciaRemota (src/services/ClienteSincronizacion.ts:25)
+- OpcionesClienteSincronizacion extends OpcionesApi (src/services/ClienteSincronizacion.ts:36)
+- EvidenciaRemota extends MetadatosEvidenciaRemota (src/servidor/bd/RepositorioDatosCifrados.ts:25)
+- BaseDatos extends Consultor (src/servidor/bd/conexion.ts:19)
+- DatosRegistroServidor extends MaterialCifradoCuenta (src/servidor/cuentas/ServicioCuentasServidor.ts:23)
+
+# exit: 0

@@ -1,0 +1,59 @@
+# Comando: npx tsx scripts/medir-funciones.ts
+# Fecha: 2026-12-13, commit a35bd1f
+
+Carpetas: src, app
+Archivos analizados: 157. Funciones y métodos: 1440.
+
+Funciones de más de 50 líneas: 38
+| líneas | función | archivo:línea |
+|--------|---------|---------------|
+| 368 | NuevoComparendo | app/(app)/comparendo/nuevo.tsx:49 |
+| 326 | SeccionEvidencias | src/ui/caso/SeccionEvidencias.tsx:52 |
+| 238 | Solicitud | app/(app)/solicitud/[id].tsx:56 |
+| 225 | Asistente | app/(app)/asistente.tsx:55 |
+| 210 | Entrar | app/(publico)/entrar.tsx:23 |
+| 197 | MePararon | app/(app)/me-pararon.tsx:78 |
+| 169 | Recuperar | app/(publico)/recuperar.tsx:37 |
+| 163 | Registro | app/(publico)/registro.tsx:33 |
+| 140 | DetalleCaso | app/(app)/casos/[id].tsx:20 |
+| 139 | DetalleComparendo | app/(app)/comparendo/[id].tsx:33 |
+| 128 | sembrarDemo | src/servidor/semillaDemo.ts:100 |
+| 103 | Guia | app/(publico)/guia.tsx:14 |
+| 101 | CodigoRecuperacion | app/(publico)/codigo-recuperacion.tsx:8 |
+| 99 | CampoTexto | src/ui/CampoTexto.tsx:33 |
+| 99 | ListaItem | src/ui/Lista.tsx:77 |
+| 99 | SeccionBorrarTodo | app/(app)/ajustes.tsx:91 |
+| 97 | Boton | src/ui/Boton.tsx:59 |
+| 92 | VentanaAyuda | src/ui/guia/AyudaPantalla.tsx:45 |
+| 85 | TarjetaCita | src/ui/TarjetaCita.tsx:37 |
+| 74 | AccionExportar | src/ui/caso/AccionExportar.tsx:28 |
+| 74 | MisCasos | app/(app)/casos/index.tsx:27 |
+| 70 | documentoUsuariosDemo | src/servidor/semillaDemo.ts:261 |
+| 68 | guardar | app/(app)/comparendo/nuevo.tsx:135 |
+| 62 | EstadoVacio | src/ui/EstadoVacio.tsx:33 |
+| 60 | (argumento de evidencias.map) | src/ui/caso/SeccionEvidencias.tsx:212 |
+| 59 | FestivosColombia.calcularAnio | src/core/FestivosColombia.ts:170 |
+| 59 | Pantalla | src/ui/Pantalla.tsx:34 |
+| 58 | Marca | src/ui/Marca.tsx:18 |
+| 56 | BotonMePararon | src/ui/BotonMePararon.tsx:10 |
+| 56 | Casilla | src/ui/Casilla.tsx:20 |
+| 56 | Bienvenida | app/(publico)/bienvenida.tsx:6 |
+| 55 | AccesoGrande | src/ui/AccesoGrande.tsx:21 |
+| 54 | Ajustes | app/(app)/ajustes.tsx:191 |
+| 54 | SignificadoInfraccion | app/(app)/comparendo/[id].tsx:261 |
+| 52 | OpcionRadio | src/ui/GrupoOpciones.tsx:40 |
+| 51 | ProveedorClaude.consultar | src/servidor/ProveedorClaude.ts:298 |
+| 51 | Inicio | app/(app)/inicio.tsx:9 |
+| 51 | recuperar | app/(publico)/recuperar.tsx:62 |
+
+Archivos de más de 400 líneas: 6
+| líneas | archivo |
+|--------|---------|
+| 573 | src/services/ServicioCuenta.ts |
+| 459 | src/core/GeneradorSolicitud.ts |
+| 456 | src/servidor/rutas.ts |
+| 440 | src/servidor/ProveedorClaude.ts |
+| 437 | src/services/SincronizadorCasos.ts |
+| 417 | app/(app)/comparendo/nuevo.tsx |
+
+# exit: 0

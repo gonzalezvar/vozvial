@@ -1,0 +1,8 @@
+# Comando: npm run lint
+# Fecha: 2026-12-13, commit a35bd1f
+
+
+> vozvial@1.0.0 lint
+> eslint .
+
+# exit: 0
