@@ -223,7 +223,7 @@ Abre https://vozvial-production.up.railway.app en el celular o en Chrome con vis
 ### 4.5 Comprobar que todo funciona
 
 ```bash
-npm run typecheck && npm run lint && npm test   # tipos, estilo y 643 pruebas unitarias
+npm run typecheck && npm run lint && npm test   # tipos, estilo y 645 pruebas unitarias
 npm run e2e                                     # 67 pruebas e2e; capturas en evidencias/ y matriz en docs/evaluacion/
 ```
 
@@ -478,7 +478,7 @@ Salidas guardadas en `docs/evaluacion/salidas/`.
 |---|---|---|
 | `npm run typecheck` | exit 0 | `typecheck.txt` |
 | `npm run lint` | exit 0 | `lint.txt` |
-| Unitarias | 643 de 643 en 59 suites | `cobertura.txt`, `bp-jest.txt` |
+| Unitarias | 645 de 645 en 59 suites | `cobertura.txt`, `bp-jest.txt` |
 | Cobertura global | sentencias 89,66 %, ramas 78,36 %, funciones 91,86 %, líneas 92,32 % | `cobertura.txt` |
 | Cobertura de `src/core` | 97,28 %, 87,97 %, 98,99 % y 99,25 % | `cobertura-core.txt` |
 | E2E completa | 67 pruebas: 66 pasan y 1 falla | `e2e.txt` |

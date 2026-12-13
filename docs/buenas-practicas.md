@@ -21,7 +21,7 @@ Este documento cubre las prácticas que pidió la docente: nombres, convenciones
 | 7 | Sin números mágicos | Pasé tiempos, límites y tamaños a constantes UPPER_SNAKE_CASE con JSDoc. | Commit `4e38f84`; con el grep de `bp-numeros-magicos.txt`, de 155 a 109 líneas con literales en ese commit, 104 hoy | Parcial |
 | 8 | Manejo de excepciones | 27 clases de error propias en `src`, `catch` que recuperan con un valor seguro y explican por qué, y ningún `catch` vacío. | `bp-excepciones.txt`; `src/core/AsistenteNormativo.ts:52`; commit `dbae4b4` | Parcial |
 | 9 | Comentarios y JSDoc | JSDoc en las clases e interfaces exportadas de `src/core`, y comentarios solo donde explican una razón. | `npx tsx scripts/contar-jsdoc.ts` (`bp-contar-jsdoc.txt`): clases 36/43, interfaces 69/82, 20 sin JSDoc | Parcial |
-| 10 | Pruebas unitarias | Jest con pruebas por clase de dominio y por servicio. | `npx jest --silent` (`bp-jest.txt`): 59 suites, 643 pruebas, todas pasan; cobertura de `src/core`: 97,28 % sentencias, 87,97 % ramas, 98,99 % funciones, 99,25 % líneas (`cobertura-core.txt`) | Cumple |
+| 10 | Pruebas unitarias | Jest con pruebas por clase de dominio y por servicio. | `npx jest --silent` (`bp-jest.txt`): 59 suites, 645 pruebas, todas pasan; cobertura de `src/core`: 97,28 % sentencias, 87,97 % ramas, 98,99 % funciones, 99,25 % líneas (`cobertura-core.txt`) | Cumple |
 | 11 | TDD | No fue TDD estricto: escribí las pruebas junto con el código, por criterio de aceptación. Hoy sí hice un ciclo rojo-verde-refactor completo en `GeneradorSolicitud`. | Commits `f16f85c` (rojo), `e386479` (verde), `3b4d7ff` (refactor); `docs/evaluacion/tdd-rojo.txt` (2 fallan, 9 pasan) | Parcial |
 | 12 | Refactorización | Refactoricé con pruebas en verde antes y después, en commits `refactor:` separados. | `a66b9ba`, `7e3df9c`, `e6c7617`, `c70ac85`, `4e38f84`, `dbae4b4`, `3b4d7ff`, `b71fe9e` | Cumple |
 | 13 | Control de versiones | 86 commits, todos con tipo convencional; 47 llevan además alcance. La historia temprana tiene commits muy grandes. | `git rev-list --count HEAD` y conteos en `bp-git.txt`; etiqueta v1.0.0: se crea con `git tag -a v1.0.0` al cerrar la entrega | Parcial |
@@ -321,7 +321,7 @@ Por eso el estado es **Parcial**.
 ```
 $ npx jest --silent 2>&1 | tail -8
 Test Suites: 59 passed, 59 total
-Tests:       643 passed, 643 total
+Tests:       645 passed, 645 total
 ```
 
 (`bp-jest.txt`. Al empezar esta iteración eran 503 pruebas en 44 suites: `docs/ciclo-vida.md:265`.)
@@ -359,7 +359,7 @@ La salida roja guardada (`docs/evaluacion/tdd-rojo.txt`) muestra que fallaban la
 Tests:       2 failed, 9 passed, 11 total
 ```
 
-Hoy esas pruebas pasan dentro de las 643 de `bp-jest.txt`. No volví a correr la suite aislada en el commit `e386479`: el paso a verde se apoya en que el commit siguiente de pruebas y la suite completa de hoy pasan.
+Hoy esas pruebas pasan dentro de las 645 de `bp-jest.txt`. No volví a correr la suite aislada en el commit `e386479`: el paso a verde se apoya en que el commit siguiente de pruebas y la suite completa de hoy pasan.
 
 Por eso el estado es **Parcial**: hay un ciclo TDD real y verificable, pero no es la forma en que se construyó el resto.
 
