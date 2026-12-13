@@ -8,6 +8,7 @@ export type CampoSolicitud =
   | 'nombre'
   | 'cedula'
   | 'celular'
+  | 'direccion'
   | 'correo'
   | 'numeroComparendo'
   | 'fechaComparendo'
@@ -91,6 +92,7 @@ export const MENSAJES_FALTANTE: Readonly<Record<CampoSolicitud, string>> = {
   nombre: 'Falta tu nombre completo.',
   cedula: 'Falta tu número de cédula.',
   celular: 'Falta tu número de celular.',
+  direccion: 'Falta tu dirección para recibir notificaciones.',
   correo: 'Revisa tu correo. Debe ser como nombre@correo.com.',
   numeroComparendo: 'Falta el número del comparendo.',
   fechaComparendo: 'Falta la fecha del comparendo.',
@@ -133,6 +135,8 @@ export class GeneradorSolicitud {
     else if (!/^3\d{9}$/.test((conductor.celular ?? '').replace(/[\s-]/g, ''))) {
       agregar('celular', MENSAJE_CELULAR_FORMATO);
     }
+
+    if (vacio(conductor.direccion)) agregar('direccion');
 
     if (!vacio(conductor.correo) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((conductor.correo ?? '').trim())) {
       agregar('correo');
