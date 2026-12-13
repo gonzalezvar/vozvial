@@ -226,3 +226,74 @@ Esta iteración volvió a pasar por las seis etapas, a partir de lo que dejó la
    - Producción: 28 de 28 después de redesplegar con la pantalla 404, y otra vez 28 de 28 después de desplegar la sesión activa y la segunda petición a Claude. Los logs de Railway no contienen las preguntas ni registran tiempos agotados.
 4. **Limpieza.** Se retiraron del repositorio y de su historial los documentos de trabajo (ver la nota al inicio). Antes se guardó un respaldo completo del repositorio fuera de la carpeta del proyecto.
 
+
+## 8. Tercera iteración: implementación final
+
+### 2026-12-13 · Implementación final (HU-04, CA-07.3, HU-13, HU-14, plazos, seguridad y calidad del código)
+
+Trabajé en seis frentes en paralelo, cada uno en una rama propia, y después los integré en `main` con historia lineal: seguridad, calidad del código, motor de plazos y semilla de demostración, accesibilidad y descuentos, exportar y borrar un caso (HU-14) y la solicitud de audiencia en PDF (HU-13).
+
+1. **Recolección de requisitos.**
+   - Releí los criterios que el prototipo dejó pospuestos en `docs/historias-usuario.md`: CA-04.1 y CA-04.2 (letra y "Escuchar"), CA-13.1 a CA-13.3 (solicitud) y CA-14.2 y CA-14.3 (exportar y borrar un caso). También CA-07.3, refinado el 2026-11-08, que dejaba pendiente mostrar en "Me pararon" la duda sobre el art. 21 de la Ley 1801 de 2016.
+   - HU-13: revisé `GeneradorSolicitud`, `Caso`, `Comparendo`, `Evidencia` y `CalculadoraPlazos`, y la pantalla, que mostraba datos de ejemplo y decía "Simulación". Confirmé que `L769-2002-art136` y `L1843-2017-art8` están en `verificado: true` y encontré que la app no pedía ni la cédula ni la dirección.
+   - HU-14: definí qué lleva el archivo exportado (datos legibles, archivos originales con su fecha, la solicitud si existe y una explicación sencilla) y revisé dónde vive un caso: IndexedDB (`AlmacenCifrado`) y Postgres (`RepositorioDatosCifrados`).
+   - Plazos: la formulación prometió que el motor "calcula sin error los plazos de 50 casos de prueba con festivos y fines de semana". Para la demostración, la docente necesita ver un caso por vencer, uno vencido y uno de fotodetección el día en que abra la app.
+   - En `data/normativa/parametros.json` encontré verificados los porcentajes de pago del art. 136 de la Ley 769 de 2002 (50, 75 y 100) y sin verificar los plazos de 5 y 20 días y la UVB en pesos. La app no mostraba ninguno.
+   - Seguridad: auditoría de dependencias, cabeceras, límites, validación, cifrado, secretos y una revisión tipo OWASP Top 10 (2021). La vista previa del PDF va en un iframe con una URL `blob:`, así que la CSP tenía que permitirlo sin romper tesseract.js, MediaRecorder ni la ubicación.
+   - Calidad: nombres claros, funciones pequeñas, sin números mágicos, errores propios, JSDoc en las APIs públicas, sin duplicados y POO real.
+
+2. **Diseño rápido.**
+   - Solicitud: un documento con encabezado al organismo, ciudad y fecha, solicitante, comparendo con la fecha límite, hechos, solicitud de audiencia, pruebas con huella SHA-256, fundamento normativo, firma y aviso. En el dominio, `FundamentoSolicitud` (solo normas verificadas) y `HuellaDigital` (SHA-256 con WebCrypto); en servicios, `ServicioPDFSolicitud` (pdf-lib) y `ServicioSolicitud`. Los datos personales nuevos van dentro del `Caso`, que ya se cifra con AES-GCM, sin tablas nuevas.
+   - Exportación: `ServicioExportacion` con dependencias inyectadas (lector de evidencias, una fuente de PDF opcional y un reloj) y la descarga en una clase aparte, `DescargaNavegador`. El botón "Exportar" pide confirmar, con el mismo patrón que "Borrar".
+   - HU-04: medir el tamaño real con `getComputedStyle` y simular `speechSynthesis` registrando idioma y texto, porque el Chromium de prueba no tiene voces.
+   - CA-07.3: reutilizar `EntradaNormativa.advertencia`, que sale de las notas de la base, en vez de escribir el texto otra vez.
+   - Descuentos: una clase de dominio, `OpcionesPagoMulta`, que solo acepta parámetros verificados y con sustento, y una tarjeta "Si decides pagar" sin pesos y sin fechas.
+   - Plazos: un oráculo que no importa nada de `src/core/` (`date-holidays`, solo festivos públicos, y su propio contador de días hábiles) y la clase `PlanificadorEscenariosDemo`, que elige las fechas de la semilla con `CalculadoraPlazos` según el día en que se corre.
+   - Seguridad: las cabeceras salen de `vercel.json` a la clase `CabecerasSeguridad`, única fuente de verdad, con `blob:` solo donde hace falta.
+   - Calidad: medir antes de cambiar, con tres scripts sobre la API del compilador de TypeScript (`medir-funciones`, `contar-jsdoc` y `contar-poo`), la regla `@typescript-eslint/naming-convention` en "error" y jscpd para duplicados.
+
+3. **Construcción.**
+   - HU-13 con TDD en un caso nuevo (exigir la dirección de notificación): prueba roja en `a8d19c7` (salida en `docs/evaluacion/tdd-rojo.txt`), implementación mínima y refactor sin cambio de comportamiento. Después, el contenido completo, el PDF carta con ajuste de líneas y "Página n de m", la pantalla con faltantes, "Ir a: <campo>", vista previa y descarga, la política de datos, "Acerca del prototipo", `docs/bd.md` y la sección 7 de `docs/pendientes-verificacion.md`.
+   - HU-14: `ServicioExportacion`, `DescargaNavegador`, `AccionExportar` y el cableado en el detalle del caso. Al integrar, conecté `ServicioSolicitud` como fuente del PDF en `crearServicioExportacion()` (`src/state/servicios.ts`), así que el ZIP lleva `solicitud-audiencia.pdf` cuando el caso tiene los datos completos.
+   - `e2e/hu04-accesibilidad.spec.ts`; el campo `advertencia` de `DerechoClave` con el recuadro "Ojo: la ley no lo aclara del todo"; `OpcionesPagoMulta` y la tarjeta del detalle del comparendo.
+   - `scripts/generar-casos-plazos.ts`, `tests/fixtures/plazos-50-casos.json` y la prueba parametrizada; `PlanificadorEscenariosDemo` conectado a `semillaDemo.ts` sin cambiar el cifrado de extremo a extremo; `docs/usuarios-demo.md` regenerado con `--solo-doc`, sin tocar ninguna base.
+   - `npm audit fix` sin `--force`, `CabecerasSeguridad` con `frame-src 'self' blob:` y `Cross-Origin-Opener-Policy`, la función `ipCliente` y el informe `docs/seguridad.md`.
+   - `ClienteApiBase` abstracta, la regla de nombres, `ConstructorIndiceVerificado` y otras funciones partidas, dos duplicados quitados, constantes con nombre, la razón de cada `catch` que convierte un error en un valor y 49 JSDoc en `src/core`.
+
+4. **Evaluación.** Medí todo sobre `main` ya integrado; las salidas quedaron en `docs/evaluacion/salidas/`.
+   - `npm run typecheck` y `npm run lint`: 0 errores (`typecheck.txt`, `lint.txt`).
+   - Pruebas unitarias: 643 de 643 en 59 suites (al empezar la iteración eran 503 en 44).
+   - Cobertura de las unitarias (`cobertura.txt`, `cobertura-core.txt`): global 89,66 % de sentencias, 78,36 % de ramas, 91,86 % de funciones y 92,32 % de líneas; `src/core`, 97,28 %, 87,97 %, 98,99 % y 99,25 %. Solo cuentan los archivos que alguna prueba unitaria carga: las pantallas de `app/` se prueban con e2e.
+   - E2E completa (`e2e.txt`): 67 pruebas, 66 pasaron y 1 falló. Falló "seguridad: con la CSP ... el iframe del PDF": la prueba esperaba que el iframe cargara el PDF, y eso solo pasa en navegadores con visor de PDF. En el chromium-headless-shell de las pruebas el blob se descarga y el evento `load` nunca llega. Lo comprobé fuera de la suite, corregí la prueba y la spec pasó 4 de 4 (`e2e-seguridad-reintento.txt`). No era un defecto de la app.
+   - Matriz (`docs/evaluacion/matriz-criterios.md`): 50 criterios, **49 Cumple, 1 Cumple parcialmente (CA-10.2), 0 No cumple y 0 Sin prueba**. Los criterios nuevos (CA-04.1, CA-04.2, CA-07.3, CA-13.1 a CA-13.3, CA-14.2 y CA-14.3) cumplen.
+   - Accesibilidad: agregué a `e2e/axe.spec.ts` el detalle del comparendo, el detalle del caso y la solicitud (formulario y vista previa). axe con `wcag2a` y `wcag2aa` en 16 pantallas: 0 violaciones críticas, serias, moderadas o menores (`e2e-axe.txt`, `docs/evaluacion/axe-reporte.md`).
+   - Plazos: el motor coincidió con el oráculo en los 50 casos (53 de 53 pruebas). Con tres fallas metidas a propósito y deshechas, la prueba las detecta: Reyes sin traslado (13 fallos), sin Jueves Santo (6) y contando el día del evento (38). La semilla deja siempre el caso por vencer con 2 días hábiles exactos en un barrido diario de diciembre de 2026 a abril de 2027.
+   - HU-13: la e2e descarga el PDF y lo lee con pdf-parse; la huella SHA-256 de la foto y de la nota coincide con la calculada en la prueba. HU-14: la e2e abre el ZIP, compara la foto byte a byte, lee el PDF incluido (número, cédula y art. 136) y, al borrar, revisa IndexedDB y el servidor por la API.
+   - Asistente en modo verificado (`eval-verificado.txt`): citas pertinentes 0 de 40 (0 %), abstenciones correctas 10 de 10, fuera de tema 10 de 10; el 100 % de las respuestas lleva cita (respondió 0 de 0); p50 3,98 ms y p95 6,40 ms en local. Son las mismas cifras de precisión del 2026-11-08: el refactor de `ProveedorVerificado` no cambió sus decisiones.
+   - Asistente con Claude (`eval-claude.txt`): no pude medirlo hoy. La llave del `.env` local respondió HTTP 401 y las 60 preguntas cayeron al modo verificado. Conservé el último resultado válido (`docs/evaluacion/asistente-claude.md`, 2026-11-08): 40 de 40 citas pertinentes, 10 de 10 abstenciones correctas, 10 de 10 fuera de tema; p50 2,2 s y p95 7,8 s.
+   - Seguridad: `npm audit --omit=dev` bajó de 24 vulnerabilidades (1 crítica y 1 alta) a 20 moderadas. Encontré un fallo real: la API de datos tomaba la primera entrada de `X-Forwarded-For`, que escribe el cliente, y así se saltaba el límite por IP (la prueba daba 200 donde debía dar 429).
+   - Calidad: funciones de más de 50 líneas, de 41 a 37; clases e interfaces de `src/core` sin JSDoc, de 62 a 13; duplicación (jscpd, 8 líneas) de 0,30 % a 0,29 %; ningún `catch` vacío.
+   - Errores encontrados al construir: pdf-lib no cargaba en el bundle web de Metro (por `tslib`); con el reloj congelado la sincronización perdía evidencias recién agregadas; y el detalle del caso no se volvía a leer al regresar del registro del comparendo, así que la siguiente evidencia guardaba el caso sin comparendo.
+
+5. **Refinamiento.**
+   - `metro.config.js` resuelve `tslib` a `tslib.es6.js` solo para pdf-lib.
+   - El detalle del caso vuelve a leer el caso al recibir el foco (`useFocusEffect`), y borrar un caso muestra un mensaje si falla.
+   - Corregí el límite por IP para usar la última entrada de `X-Forwarded-For`, quité `blob:` de `script-src` y dejé `object-src 'none'`.
+   - Mostré la advertencia del art. 21 en "Me pararon" y los porcentajes de pago reducido en el comparendo, sin los plazos de 5 y 20 días porque siguen en `verificado: false`.
+   - El oráculo de plazos se niega a generar casos que toquen el 9 de julio (Ley 2578 de 2026, en revisión jurídica); el caso "por vencer" de la semilla pasó de "1 o 2 días" a "exactamente 2 días hábiles".
+   - La regla de nombres acepta claves externas (JSON de `data/`, columnas de Postgres, APIs de terceros) solo en propiedades, con la razón documentada.
+   - Al integrar: `eslint`, `tsc` y Jest ignoran `.claude/`, donde viven los worktrees locales; la e2e de CSP acepta navegadores sin visor de PDF; y `LEEME.txt` del ZIP explica qué datos completar si falta la solicitud.
+   - Los cambios a los criterios quedaron en `docs/refinamiento-historias.md` (2026-12-13) y en `docs/historias-usuario.md` ya no hay criterios pospuestos.
+
+6. **Entrega.**
+   - Integré las seis ramas en `main` con `git rebase` y `git merge --ff-only`. Hubo un solo conflicto, en `vercel.json`: me quedé con la CSP de la rama de seguridad, que ya traía `frame-src 'self' blob:` y está sincronizada con `CabecerasSeguridad` por una prueba.
+   - Después de integrar corrí `npm ci`, typecheck, lint, Jest, la e2e completa, axe y la evaluación del asistente, y guardé las salidas en `docs/evaluacion/salidas/`.
+   - "Acerca del prototipo" declara la solicitud en PDF y la exportación como reales, con sus límites.
+   - Despliegue y etiqueta v1.0.0: ver docs/evaluacion/produccion.md.
+
+- **Pendiente:**
+  - Revisión jurídica de `docs/pendientes-verificacion.md` (elementos del art. 136 en la solicitud, conteo de plazos y 9 de julio).
+  - Renovar la llave de Anthropic del `.env` local y volver a medir el banco con Claude.
+  - 20 vulnerabilidades moderadas de herramientas de prueba y build que solo se corrigen con cambios que rompen, y el riesgo de fuerza bruta fuera de línea del PIN si se roba la base (`docs/seguridad.md`).
+  - Si dos guardados del mismo caso llevan la misma `actualizadoEn`, el servidor no acepta la segunda versión y se pueden perder cambios locales. Con el reloj real es muy improbable.
+  - Archivos de más de 400 líneas (`ServicioCuenta`, `rutas`, `ProveedorClaude`, `SincronizadorCasos`) y 13 JSDoc en `src/core`.
