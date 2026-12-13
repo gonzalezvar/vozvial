@@ -4,6 +4,7 @@ import { MAX_CARACTERES_PREGUNTA, type AsistenteNormativo } from '../src/core/As
 import type { FuncionFetch } from '../src/core/ProveedorLLM';
 import { ControlConsumo, type ResultadoCupo } from '../src/servidor/ControlConsumo';
 import { crearAsistenteServidor } from '../src/servidor/crearAsistenteServidor';
+import { ipCliente } from '../src/servidor/IpCliente';
 
 /**
  * Endpoint del asistente: POST { pregunta } -> RespuestaAsistente.
@@ -71,10 +72,7 @@ export function esJson(req: Pick<RequestMinimo, 'headers'>): boolean {
  * Sin proxy (local), la dirección del socket.
  */
 export function ipDe(req: Pick<RequestMinimo, 'headers' | 'socket'>): string {
-  const reenviada = req.headers?.['x-forwarded-for'];
-  const lista = (Array.isArray(reenviada) ? reenviada.join(',') : (reenviada ?? '')).split(',');
-  const ultima = lista[lista.length - 1]?.trim();
-  return ultima || req.socket?.remoteAddress || 'desconocida';
+  return ipCliente(req.headers?.['x-forwarded-for'], req.socket?.remoteAddress);
 }
 
 export interface OpcionesHandler {

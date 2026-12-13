@@ -416,6 +416,21 @@ describe('limites y disponibilidad', () => {
     }
   });
 
+  it('detrás del proxy, cambiar la primera IP de X-Forwarded-For no salta el límite', async () => {
+    const pequeno = await crearEntorno({ peticionesPorMinuto: 2, confiarProxy: true });
+    try {
+      const pedir = (falsa: string): Promise<number> =>
+        fetch(`${pequeno.url}/api/cuentas/parametros?celular=3001231234`, {
+          headers: { 'X-Forwarded-For': `${falsa}, 200.1.1.1` },
+        }).then((r) => r.status);
+      expect(await pedir('5.5.5.5')).toBe(200);
+      expect(await pedir('6.6.6.6')).toBe(200);
+      expect(await pedir('7.7.7.7')).toBe(429);
+    } finally {
+      await pequeno.cerrar();
+    }
+  });
+
   it('si la base no arranca responde 503 y deja pasar las otras rutas', async () => {
     const manejador = crearManejadorDatos(() => Promise.reject(new Error('sin base')));
     const espia = jest.spyOn(console, 'error').mockImplementation(() => undefined);

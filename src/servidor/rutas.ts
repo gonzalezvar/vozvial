@@ -5,6 +5,7 @@ import { migrar } from './bd/migraciones';
 import { configuracionDesdeEntorno, type ConfiguracionDatos } from './configuracion';
 import { CriptoServidor } from './cuentas/CriptoServidor';
 import { ServicioCuentasServidor } from './cuentas/ServicioCuentasServidor';
+import { ipCliente, IP_DESCONOCIDA } from './IpCliente';
 import { LimitadorPeticiones } from './LimitadorPeticiones';
 import { ServicioDatosServidor } from './ServicioDatosServidor';
 import * as v from './validacion';
@@ -229,12 +230,11 @@ export class ApiDatos {
     if (!resultado.permitido) throw new ErrorHttp(429, 'limite_peticiones', { msRestantes: resultado.msRestantes });
   }
 
+  /** Con proxy (Railway) la última entrada de X-Forwarded-For; sin proxy, solo el socket (la cabecera se ignora). */
   private ipDe(req: IncomingMessage): string {
-    if (this.contexto.config.confiarProxy) {
-      const reenviada = cabecera(req, 'x-forwarded-for')?.split(',')[0]?.trim();
-      if (reenviada) return reenviada;
-    }
-    return req.socket.remoteAddress ?? 'desconocida';
+    const socket = req.socket.remoteAddress;
+    if (this.contexto.config.confiarProxy) return ipCliente(req.headers['x-forwarded-for'], socket);
+    return socket ?? IP_DESCONOCIDA;
   }
 
   private async parametros(req: IncomingMessage, res: ServerResponse, url: URL): Promise<void> {
