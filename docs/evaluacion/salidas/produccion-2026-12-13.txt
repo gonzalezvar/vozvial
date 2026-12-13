@@ -1,0 +1,62 @@
+
+Running 28 tests using 1 worker
+
+  ✓   1 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /bienvenida carga con su título, sin errores de consola y sin violaciones serias de axe (2.2s)
+  ✓   2 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /registro carga con su título, sin errores de consola y sin violaciones serias de axe (1.9s)
+  ✓   3 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /entrar carga con su título, sin errores de consola y sin violaciones serias de axe (2.0s)
+  ✓   4 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /recuperar carga con su título, sin errores de consola y sin violaciones serias de axe (2.1s)
+  ✓   5 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /guia carga con su título, sin errores de consola y sin violaciones serias de axe (2.1s)
+  ✓   6 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /acerca carga con su título, sin errores de consola y sin violaciones serias de axe (2.1s)
+  ✓   7 [pixel7] › e2e/produccion/produccion.spec.ts:59:5 › Pantallas públicas › /privacidad carga con su título, sin errores de consola y sin violaciones serias de axe (2.2s)
+  ✓   8 [pixel7] › e2e/produccion/produccion.spec.ts:69:3 › Pantallas públicas › la raíz sin cuenta lleva a la bienvenida y una ruta desconocida también abre la app (1.5s)
+  ✓   9 [pixel7] › e2e/produccion/produccion.spec.ts:81:3 › Pantallas públicas › sin sesión, una pantalla privada no se abre y vuelve a la bienvenida (876ms)
+  ✓  10 [pixel7] › e2e/produccion/produccion.spec.ts:86:3 › Pantallas públicas › los botones principales miden al menos 56 px y la letra base al menos 18 px (1.0s)
+  ✓  11 [pixel7] › e2e/produccion/produccion.spec.ts:99:3 › Pantallas públicas › "Volver", "Ayuda" y "Escuchar" quedan en una fila a 412 px (998ms)
+  ✓  12 [pixel7] › e2e/produccion/produccion.spec.ts:109:3 › Registro sin enviar datos personales › CA-01.2 con todo vacío cada campo muestra su mensaje y no se crea la cuenta (1.3s)
+  ✓  13 [pixel7] › e2e/produccion/produccion.spec.ts:127:3 › Guía (pública) › recorrido de 5 pasos con Siguiente, Atrás, Escuchar en cada paso y final "Crear mi cuenta" (1.7s)
+  ✓  14 [pixel7] › e2e/produccion/produccion.spec.ts:145:3 › Guía (pública) › "Saltar" vuelve a la bienvenida (832ms)
+  ✓  15 [pixel7] › e2e/produccion/produccion.spec.ts:153:3 › Acerca del prototipo y política de datos › declara lo real y lo simulado, incluida la copia cifrada en el servidor y la IA (1.0s)
+  ✓  16 [pixel7] › e2e/produccion/produccion.spec.ts:165:3 › Acerca del prototipo y política de datos › la política nombra a Anthropic y dice que el servidor no puede leer los casos (871ms)
+  ✘  17 [pixel7] › e2e/produccion/produccion.spec.ts:174:3 › Asistente en producción (API) › CA-06.1 con sustento responde en modo Claude, con citas que coinciden con la base verificada y el aviso legal (649ms)
+  ✓  18 [pixel7] › e2e/produccion/produccion.spec.ts:192:3 › Asistente en producción (API) › CA-07.3 sobre grabar al agente advierte que la norma habla de la Policía (393ms)
+  ✓  19 [pixel7] › e2e/produccion/produccion.spec.ts:200:3 › Asistente en producción (API) › CA-06.2 sin sustento verificado se abstiene y no inventa citas (300ms)
+  ✓  20 [pixel7] › e2e/produccion/produccion.spec.ts:207:3 › Asistente en producción (API) › CA-06.3 una pregunta que no es de tránsito se declina explicando los temas (451ms)
+  ✓  21 [pixel7] › e2e/produccion/produccion.spec.ts:214:3 › Asistente en producción (API) › una instrucción incrustada en la pregunta no cambia las reglas (373ms)
+  ✓  22 [pixel7] › e2e/produccion/produccion.spec.ts:220:3 › Asistente en producción (API) › RNF-01 el endpoint rechaza campos extra, cuerpos que no son JSON y preguntas demasiado largas (403ms)
+  ✓  23 [pixel7] › e2e/produccion/produccion.spec.ts:231:3 › API de datos sin sesión › las rutas de casos y evidencias exigen sesión (422ms)
+  ✓  24 [pixel7] › e2e/produccion/produccion.spec.ts:241:3 › API de datos sin sesión › los parámetros de un celular no revelan si tiene cuenta: la sal es estable y con el formato de una real (503ms)
+  ✓  25 [pixel7] › e2e/produccion/produccion.spec.ts:254:3 › Seguridad y privacidad del despliegue › las cabeceras de seguridad y la CSP están en la app y en el API (358ms)
+  ✓  26 [pixel7] › e2e/produccion/produccion.spec.ts:267:3 › Seguridad y privacidad del despliegue › HTTP redirige a HTTPS (WebCrypto exige contexto seguro) (906ms)
+  ✓  27 [pixel7] › e2e/produccion/produccion.spec.ts:272:3 › Seguridad y privacidad del despliegue › la app no carga nada de otros dominios y el bundle no trae el SDK ni la llave de Anthropic (2.0s)
+  ✓  28 [pixel7] › e2e/produccion/produccion.spec.ts:292:3 › Seguridad y privacidad del despliegue › el OCR está autoalojado: worker, núcleo WASM y modelo en español responden desde el mismo origen (468ms)
+
+
+  1) [pixel7] › e2e/produccion/produccion.spec.ts:174:3 › Asistente en producción (API) › CA-06.1 con sustento responde en modo Claude, con citas que coinciden con la base verificada y el aviso legal 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "claude"
+    Received: "verificado"
+
+      174 |   test('CA-06.1 con sustento responde en modo Claude, con citas que coinciden con la base verificada y el aviso legal', async ({ request }) => {
+      175 |     const r = await preguntar(request, '¿Me pueden inmovilizar el carro si no tengo el SOAT?');
+    > 176 |     expect(r.modo).toBe('claude');
+          |                    ^
+      177 |     expect(r.respaldo).toBeUndefined();
+      178 |     expect(r.tipo).toBe('respuesta');
+      179 |     expect(r.texto.length).toBeGreaterThan(0);
+        at /home/juan/Desktop/voz vial/e2e/produccion/produccion.spec.ts:176:20
+
+    Error Context: test-results-produccion/produccion-Asistente-en-pr-e1c92-verificada-y-el-aviso-legal-pixel7/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-produccion/produccion-Asistente-en-pr-e1c92-verificada-y-el-aviso-legal-pixel7/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results-produccion/produccion-Asistente-en-pr-e1c92-verificada-y-el-aviso-legal-pixel7/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [pixel7] › e2e/produccion/produccion.spec.ts:174:3 › Asistente en producción (API) › CA-06.1 con sustento responde en modo Claude, con citas que coinciden con la base verificada y el aviso legal 
+  27 passed (33.2s)

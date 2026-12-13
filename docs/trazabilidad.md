@@ -4,7 +4,7 @@ Este documento une cada historia de usuario de `docs/historias-usuario.md` con l
 
 - **Fecha:** 13 de diciembre de 2026.
 - **Estado de los criterios:** `docs/evaluacion/matriz-criterios.md` (líneas 14 a 18): 50 criterios, 49 Cumple, 1 Cumple parcialmente (CA-10.2), 0 No cumple y 0 Sin prueba. En el prototipo eran 42 Cumple, 1 parcial, 0 No cumple y 7 Sin prueba (`git show 2142cf1:docs/evaluacion/matriz-criterios.md`, líneas 14 a 18).
-- **Producción:** la última corrida de la suite contra producción es la del 8 de noviembre de 2026 (`docs/evaluacion/produccion.md`): 28 de 28. La versión de hoy y su corrida contra producción: PENDIENTE-PRODUCCION.
+- **Producción:** la última corrida de la suite contra producción es la del 8 de noviembre de 2026 (`docs/evaluacion/produccion.md`): 28 de 28. La versión 1.0 se desplegó el 2026-12-13 y la suite dio 27 de 28 (falló CA-06.1 en modo Claude por la llave de Anthropic en 401).
 
 ## Cómo leer las columnas
 
@@ -101,4 +101,4 @@ export const TAMANOS_LETRA: readonly { id: TamanoLetra; nombre: string; base: nu
 - **HU-03 no tiene captura en `evidencias/final/`.** Recuperar el acceso exige el código de una cuenta recién creada y salir de la sesión; no lo agregué al recorrido. Las capturas vigentes son `evidencias/CA-03.1.png` y `CA-03.2.png`.
 - **La alerta de HU-12 no sale en `04-inicio.png`,** porque el caso más urgente de la captura tiene 5 días hábiles y la alerta aparece con 2 o menos.
 - **Del prototipo no hay capturas de CA-04.1, CA-04.2, CA-13.1 a CA-13.3, CA-14.2 ni CA-14.3:** esos criterios no tenían prueba en `2142cf1`.
-- **Producción:** no afirmo que la versión de hoy esté desplegada. La última corrida contra producción es la del 8 de noviembre de 2026 (28 de 28, `docs/evaluacion/produccion.md`); la de hoy: PENDIENTE-PRODUCCION.
+- **Producción:** la versión 1.0 se desplegó el 2026-12-13; la suite contra producción dio 27 de 28 (`docs/evaluacion/produccion.md`).

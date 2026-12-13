@@ -5,7 +5,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
 - **Fecha:** 13 de diciembre de 2026.
 - **Versión evaluada:** rama `main`, commit `a35bd1f` (`git log -1 --format=%h`).
 - **Regla que seguí:** solo uso cifras medidas. Cada una va con su comando, su archivo o su commit. Si algo no se midió, lo digo.
-- **Producción:** la última corrida de la suite contra producción es del 8 de noviembre de 2026 (`docs/evaluacion/produccion.md`). El despliegue de esta versión y su corrida contra producción se están haciendo aparte; su resultado se anotará donde dice PENDIENTE-PRODUCCION. En este documento no afirmo que la versión de hoy esté desplegada.
+- **Producción:** la última corrida de la suite contra producción es del 8 de noviembre de 2026 (`docs/evaluacion/produccion.md`). La versión 1.0 se desplegó el 2026-12-13 y la suite contra producción dio 27 de 28: falló CA-06.1 en modo Claude porque la llave de Anthropic de Railway responde 401.
 - **Lo que no hubo:** no hice pruebas con usuarios reales ni apliqué el cuestionario SUS (System Usability Scale). Ninguna cifra de este documento sale de personas usando la app.
 
 ## Fuentes de las cifras
@@ -129,7 +129,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
 **Qué medí y qué salió.**
 
 1. **Coexistencia.**
-   - La suite contra producción del 2026-11-08 comprobó que "la app no pide nada a otros dominios" y que el OCR se sirve desde el mismo origen (`docs/evaluacion/produccion.md`, tabla "Resultados"). La versión de hoy contra producción: PENDIENTE-PRODUCCION.
+   - La suite contra producción del 2026-11-08 comprobó que "la app no pide nada a otros dominios" y que el OCR se sirve desde el mismo origen (`docs/evaluacion/produccion.md`, tabla "Resultados"). La corrida del 2026-12-13 volvió a comprobarlo (27 de 28; la falla es la llave de Anthropic).
    - Hoy, `e2e/seguridad-cabeceras.spec.ts` verificó que otro sitio no puede incrustar VozVial en un iframe y que la Permissions-Policy deja micrófono y ubicación solo al propio origen: 4 de 4 (`docs/evaluacion/salidas/e2e-seguridad-reintento.txt`).
 
 2. **Interoperabilidad.**
@@ -172,7 +172,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
    - CA-13.2: si falta la cédula, la app dice "Falta tu número de cédula." y el botón "Ir a: Tu cédula" lleva al campo.
    - Todos en Cumple (`docs/evaluacion/matriz-criterios.md`).
 
-5. **Producción.** La corrida del 2026-11-08 comprobó botones de al menos 56 px y letra de al menos 18 px, y "Volver", "Ayuda" y "Escuchar" en una fila a 412 px (`docs/evaluacion/produccion.md`). Hoy: PENDIENTE-PRODUCCION.
+5. **Producción.** La corrida del 2026-11-08 comprobó botones de al menos 56 px y letra de al menos 18 px, y "Volver", "Ayuda" y "Escuchar" en una fila a 412 px (`docs/evaluacion/produccion.md`). El 2026-12-13 se repitió y pasó.
 
 **Lo que falta.**
 - No hubo pruebas con usuarios reales ni cuestionario SUS. No tengo cifras de tiempo por tarea, tasa de éxito ni satisfacción.
@@ -224,7 +224,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
    - CA-14.2: exportar el caso a ZIP. Cumple.
    - La sincronización usa "gana el más reciente" (`src/core/ResolvedorSincronizacion.ts:24`). Si las dos copias tienen la misma marca de tiempo, no hace nada (`src/core/ResolvedorSincronizacion.ts:22`). Dos ediciones del mismo caso en dos celulares sin conexión no se juntan: gana una (`README.md`, sección de límites).
 
-5. **Disponibilidad.** No la medí. No tengo monitoreo de tiempo en línea del servidor de Railway. La última comprobación de que producción respondía es la suite del 2026-11-08: 28 de 28 (`docs/evaluacion/produccion.md`). Hoy: PENDIENTE-PRODUCCION.
+5. **Disponibilidad.** No la medí. No tengo monitoreo de tiempo en línea del servidor de Railway. La última comprobación de que producción respondía es la suite del 2026-11-08: 28 de 28 (`docs/evaluacion/produccion.md`). El 2026-12-13 producción respondió y la suite dio 27 de 28. Además, con la llave de Anthropic rechazada (401), el asistente siguió respondiendo en modo verificado: es evidencia de tolerancia a fallos.
 
 **Lo que falta.**
 - Medir la disponibilidad.
@@ -354,7 +354,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
    - Asistente: las tres implementaciones de `ProveedorRespuesta` (sección 3) se eligen por entorno. `ProveedorLLM` solo se crea si existe `LLM_BASE_URL` (`src/core/ProveedorLLM.ts:115`).
    - Voz: `ProveedorVoz` tiene dos implementaciones, `ProveedorVozWeb` (`src/services/ProveedorVozWeb.ts:81`) y `ProveedorTexto` (`src/services/ProveedorTexto.ts:9`). CA-05.2 cubre la alternativa de escribir: Cumple.
 
-2. **Instalabilidad.** El build de producción salió con `npx expo export -p web` en 4,4 s (con caché de Metro; `real 0m4,418s` en el registro de la medición de la sección 2). Los comandos están en el README (`npm start`, `npm run build:web`, `npm run sembrar:demo`). El despliegue en Railway de esta versión: PENDIENTE-PRODUCCION.
+2. **Instalabilidad.** El build de producción salió con `npx expo export -p web` en 4,4 s (con caché de Metro; `real 0m4,418s` en el registro de la medición de la sección 2). Los comandos están en el README (`npm start`, `npm run build:web`, `npm run sembrar:demo`). El despliegue en Railway de esta versión se hizo con `railway up --ci` el 2026-12-13.
 
 3. **Adaptabilidad.** El objetivo evaluado es la web en vista móvil, probada con viewport Pixel 7. No probé otros tamaños de pantalla en esta iteración, aparte del ancho de 412 px de la suite de producción del 2026-11-08.
 
@@ -427,7 +427,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
 |---|---|---|
 | 1. Adecuación funcional | 49 de 50 criterios en Cumple y CA-10.2 parcial (`matriz-criterios.md`). Plazos: 50 de 50. Asistente: 0/40 citas pertinentes en modo verificado y 40/40 con Claude (2026-11-08) | Parcial |
 | 2. Eficiencia de desempeño | p95 verificado de 119 ms contra Railway (2026-11-08). p95 con Claude de 7789 ms, por encima de la meta de 4 s. Bundle de 2,5 MB (724 503 bytes con gzip). Capacidad no medida | Parcial |
-| 3. Compatibilidad | Sin dominios de terceros (producción 2026-11-08; hoy PENDIENTE-PRODUCCION). PDF y ZIP leídos con pdf-parse y jszip. Solo probado en Chromium | Parcial |
+| 3. Compatibilidad | Sin dominios de terceros (producción 2026-11-08 y 2026-12-13). PDF y ZIP leídos con pdf-parse y jszip. Solo probado en Chromium | Parcial |
 | 4. Capacidad de interacción | axe: 0 violaciones en 16 pantallas. Letra de 18/22/26 px y botones de 56 px. Sin usuarios reales ni SUS | Parcial |
 | 5. Fiabilidad | 645/645 pruebas unitarias y 68/68 e2e en la corrida final. Respaldo verificado probado con la llave en 401. Disponibilidad no medida | Parcial |
 | 6. Seguridad | PBKDF2 600 000, AES-GCM 256, cabeceras con pruebas y límite por IP corregido. 20 vulnerabilidades moderadas de desarrollo. Riesgo de fuerza bruta del PIN si roban la base | Parcial |

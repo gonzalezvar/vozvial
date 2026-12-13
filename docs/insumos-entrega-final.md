@@ -6,7 +6,7 @@ Material para que Juan redacte el PDF de la actividad 6. Todo lo que está aquí
 
 | Qué | Enlace | Estado al 2026-12-13 |
 |---|---|---|
-| App publicada (Railway) | https://vozvial-production.up.railway.app | En línea con la versión del 8 de noviembre. El despliegue de la versión 1.0 está pendiente: PENDIENTE-PRODUCCION. |
+| App publicada (Railway) | https://vozvial-production.up.railway.app | Versión 1.0 desplegada el 2026-12-13 desde `4c92972`. |
 | Repositorio | https://github.com/gonzalezvar/vozvial | Público desde el 2026-11-08. Los commits de hoy todavía no se han subido. |
 | Versión 1.0.0 | https://github.com/gonzalezvar/vozvial/releases/tag/v1.0.0 | Existirá cuando Juan cree la etiqueta `v1.0.0` y la suba. Hoy no existe. |
 | Video | Pendiente | |
@@ -28,7 +28,7 @@ Fuente: `docs/evaluacion/resumen-final.md`, que cita el archivo de origen de cad
 | Asistente con Claude (2026-11-08) | 40 de 40 citas pertinentes, 10 de 10 abstenciones correctas, 10 de 10 fuera de tema; p50 2203 ms y p95 7789 ms |
 | Asistente en modo verificado (2026-12-13) | 0 de 40 citas pertinentes, 10 de 10 abstenciones correctas; p95 6,40 ms en local |
 | Plazos | 50 de 50 casos coinciden con un oráculo independiente (`docs/evaluacion/plazos-50-casos.md`) |
-| Producción | Suite de hoy: PENDIENTE-PRODUCCION. Última: 2026-11-08, 28 de 28 |
+| Producción | 2026-12-13: 27 de 28. Falló CA-06.1 en modo Claude porque la llave de Anthropic de Railway responde 401; el asistente cayó al modo verificado sin romperse (`docs/evaluacion/produccion.md`) |
 | Líneas de código (`src`, `app`, `api`, `scripts`) | 15 783 de `.ts` y 6 424 de `.tsx` (con comentarios y líneas en blanco); `docs/evaluacion/salidas/loc.txt` |
 | Orientación a objetos | 101 clases (1 abstracta), 228 interfaces, 29 herencias, 11 `implements` |
 | Commits | 102 en `89340bb`; ver la nota de `resumen-final.md`, sección 11 |

@@ -1,5 +1,15 @@
 # Pruebas e2e contra producción
 
+## Corrida del 13 de diciembre de 2026 (versión 1.0)
+
+- **Despliegue:** `railway up --ci` desde `main` (`4c92972`) el 2026-12-13; el build pasó `scripts/verificar-bundle.ts` ("6 archivos .js sin rastros del SDK de Anthropic ni del prompt del servidor").
+- **Cabeceras en producción:** `curl -sI` muestra `content-security-policy` con `frame-src 'self' blob:` y `frame-ancestors 'none'`, `strict-transport-security`, `x-content-type-options: nosniff` y `referrer-policy: no-referrer`.
+- **Resultado:** **27 de 28** (`docs/evaluacion/salidas/produccion-2026-12-13.txt`).
+- **La que falló:** CA-06.1 en modo Claude. La prueba espera `modo: claude` y recibió `modo: verificado` con `respaldo: configuracion`. Los registros de Railway dicen `Claude no disponible: configuracion (HTTP 401)`: la llave `ANTHROPIC_API_KEY` de Railway fue rechazada por Anthropic. No es un defecto del código: el asistente cayó al modo verificado como está diseñado, siguió respondiendo con cita o absteniéndose, y las pruebas CA-06.2, CA-06.3, CA-07.3 y la de instrucción incrustada pasaron. Para volver al modo Claude hay que renovar la llave en las variables del servicio y repetir esta suite.
+- **Cuentas de demostración:** sembradas en la base de producción el 2026-12-13 con `railway ssh --service vozvial -- npx tsx scripts/sembrar-demo.ts --sin-doc` ("Sembradas 3 cuentas de demostración con 7 casos (pg)"). Entré con la cuenta de Rosa Elena Demo desde un navegador Pixel 7: el inicio muestra "Tu plazo vence pronto. Te quedan 2 días hábiles. Tienes hasta el martes 15 de diciembre de 2026" (`evidencias/produccion/demo-alerta-2026-12-13.png`). Esta comprobación fue manual con un script de Playwright; no forma parte de la suite.
+
+## Corrida del 8 de noviembre de 2026 (prototipo)
+
 - **Fecha:** 8 de noviembre de 2026.
 - **Contra:** https://vozvial-production.up.railway.app (Railway, con Postgres y el asistente con Claude).
 - **Cómo se corre:**

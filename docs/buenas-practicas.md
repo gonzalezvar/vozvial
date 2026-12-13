@@ -445,7 +445,7 @@ $ npm run lint
 
 (`bp-typecheck.txt` y `bp-lint.txt`). `tsconfig.json` usa TypeScript estricto y ESLint incluye la regla de nombres en `error` (sección 2).
 
-**Pruebas contra producción.** La última corrida contra producción fue el 8 de noviembre de 2026: 28 de 28 después de corregir el defecto que encontró la primera corrida (`docs/evaluacion/produccion.md`). La corrida contra el despliegue de hoy: PENDIENTE-PRODUCCION. Este documento no afirma que la versión de hoy esté desplegada.
+**Pruebas contra producción.** La última corrida contra producción fue el 8 de noviembre de 2026: 28 de 28 después de corregir el defecto que encontró la primera corrida (`docs/evaluacion/produccion.md`). La corrida contra el despliegue del 2026-12-13 dio 27 de 28: falló CA-06.1 en modo Claude porque la llave de Anthropic de Railway responde 401; el asistente cayó al modo verificado.
 
 ---
 

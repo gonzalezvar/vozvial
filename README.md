@@ -59,7 +59,7 @@ Lo digo aquí para que nadie tenga que buscarlo:
 - **Revisión jurídica pendiente:** que la solicitud tenga lo que pide el art. 136, la forma de contar días hábiles y el 9 de julio (Ley 2578 de 2026). Ver [`docs/pendientes-verificacion.md`](docs/pendientes-verificacion.md).
 - **Seguridad:** quedan 20 vulnerabilidades moderadas de herramientas de prueba y build, y el riesgo de fuerza bruta fuera de línea del PIN si alguien roba la base ([`docs/seguridad.md`](docs/seguridad.md)).
 - **Calidad del código:** con todo integrado quedan 38 funciones de más de 50 líneas, 6 archivos de más de 400 y 20 clases o interfaces de `src/core` sin JSDoc (sección 9).
-- **Producción:** la última corrida de la suite contra producción es del 2026-11-08 (28 de 28, [`docs/evaluacion/produccion.md`](docs/evaluacion/produccion.md)). La corrida de la versión 1.0: PENDIENTE-PRODUCCION.
+- **Producción:** versión 1.0 desplegada el 2026-12-13. Suite contra producción: 27 de 28 ([`docs/evaluacion/produccion.md`](docs/evaluacion/produccion.md)); falló CA-06.1 en modo Claude porque la llave de Anthropic de Railway responde 401, y el asistente siguió en modo verificado.
 
 El alcance formulado frente al entregado está en [`docs/alcance-final.md`](docs/alcance-final.md) y la trazabilidad del prototipo al código en [`docs/trazabilidad.md`](docs/trazabilidad.md).
 
@@ -218,7 +218,7 @@ Scripts de `package.json`:
 
 ### 4.4 Sin instalar nada
 
-Abre https://vozvial-production.up.railway.app en el celular o en Chrome con vista móvil. Puedes crear una cuenta o entrar con una cuenta de demostración de [`docs/usuarios-demo.md`](docs/usuarios-demo.md) (datos ficticios y públicos). La versión publicada es la del último despliegue; si ya incluye la 1.0: PENDIENTE-PRODUCCION.
+Abre https://vozvial-production.up.railway.app en el celular o en Chrome con vista móvil. Puedes crear una cuenta o entrar con una cuenta de demostración de [`docs/usuarios-demo.md`](docs/usuarios-demo.md) (datos ficticios y públicos). La versión publicada es la 1.0 (desplegada el 2026-12-13).
 
 ### 4.5 Comprobar que todo funciona
 
@@ -489,7 +489,7 @@ Salidas guardadas en `docs/evaluacion/salidas/`.
 | Asistente, modo verificado | citas pertinentes 0/40, abstenciones 10/10, fuera de tema 10/10; p50 3,98 ms y p95 6,40 ms en local | `eval-verificado.txt` |
 | Asistente con Claude | no medido hoy (HTTP 401). Último válido, 2026-11-08: 40/40, 10/10, 10/10; p50 2,2 s y p95 7,8 s | `eval-claude.txt`, `docs/evaluacion/asistente-claude.md` |
 | RNF-02 contra Railway | p95 119 ms (2026-11-08) | `docs/evaluacion/asistente.md` |
-| Suite contra producción | última corrida 2026-11-08: 28 de 28. Versión 1.0: PENDIENTE-PRODUCCION | `docs/evaluacion/produccion.md` |
+| Suite contra producción | 2026-12-13: 27 de 28 (CA-06.1 en modo Claude: llave de Anthropic en 401) | `docs/evaluacion/produccion.md` |
 | `npm audit --omit=dev` | de 24 (1 crítica, 1 alta) a 20 moderadas | `docs/evaluacion/auditoria-npm.txt` |
 | POO (`contar-poo`, `src`, 134 archivos) | 101 clases, 1 abstracta, 228 interfaces, 29 herencias entre clases (27 de errores propios), 11 entre interfaces, 11 `implements`, 332 miembros `private`, 4 `protected`, 225 `readonly`, 115 `static` | `bp-contar-poo.txt` |
 | Funciones (`medir-funciones`, `src` y `app`) | 1440 funciones en 157 archivos; 38 de más de 50 líneas y 6 archivos de más de 400 | `bp-medir-funciones.txt` |
@@ -504,7 +504,7 @@ Más detalle sobre buenas prácticas y calidad en [`docs/buenas-practicas.md`](d
 
 ## 10. Despliegue en Railway
 
-Publicado en https://vozvial-production.up.railway.app. Último despliegue documentado: 2026-11-08 ([`docs/despliegue.md`](docs/despliegue.md), [`docs/evaluacion/produccion.md`](docs/evaluacion/produccion.md)). Despliegue de la versión 1.0: PENDIENTE-PRODUCCION.
+Publicado en https://vozvial-production.up.railway.app. Último despliegue: versión 1.0 el 2026-12-13 ([`docs/despliegue.md`](docs/despliegue.md), [`docs/evaluacion/produccion.md`](docs/evaluacion/produccion.md)).
 
 - **`railway.json`:** builder `RAILPACK`, `buildCommand: npm run build` (`expo export -p web` más `verificar-bundle`), `startCommand: npm start` (`scripts/servidor-produccion.ts`), `healthcheckPath: /` con 120 s y reinicio `ON_FAILURE`.
 - **Servicios del proyecto `vozvial`:** `vozvial` (la app: sirve `dist/` como SPA, `/api/asistente` y la API de datos en el mismo origen, con `CabecerasSeguridad`; corre las migraciones al arrancar) y `Postgres` (alcanzado por red interna con `DATABASE_URL`).

@@ -18,7 +18,7 @@
   ```bash
   railway ssh --service vozvial -- npx tsx scripts/sembrar-demo.ts --sin-doc
   ```
-  `--sin-doc` evita que intente reescribir `docs/usuarios-demo.md`, que no se sube a Railway. Se sembró el 2026-11-08: 3 cuentas y 7 casos. Las fechas de los casos se calculan el día de la siembra. Los accesos ficticios están en `docs/usuarios-demo.md`.
+  `--sin-doc` evita que intente reescribir `docs/usuarios-demo.md`, que no se sube a Railway. Se sembró el 2026-11-08 y otra vez el 2026-12-13: 3 cuentas y 7 casos. Las fechas de los casos se calculan el día de la siembra. Los accesos ficticios están en `docs/usuarios-demo.md`.
 - **Redesplegar** (desde la raíz, con la CLI enlazada):
   ```bash
   railway up --ci -m "resumen del cambio"

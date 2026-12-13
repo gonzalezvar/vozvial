@@ -6,7 +6,7 @@ Aquí anoto los cambios importantes de VozVial. El formato sigue [Keep a Changel
 
 Entrega final (actividad 6). Reúne los cambios desde el prototipo de la actividad 4: el último commit del prototipo es `2142cf1` (2026-11-08) y esta versión va hasta `a35bd1f`, 49 commits (`git log --oneline 2142cf1..a35bd1f`). Hice el trabajo en seis ramas (seguridad, calidad del código, plazos y semilla, accesibilidad y descuentos, HU-14 y HU-13) y las integré en `main` con historia lineal (sección 8 de `docs/ciclo-vida.md`).
 
-Resultado medido sobre `main` (salidas en `docs/evaluacion/salidas/`): 645 de 645 pruebas unitarias en 59 suites; matriz con 49 Cumple, 1 Cumple parcialmente (CA-10.2), 0 No cumple y 0 Sin prueba; axe sin violaciones en 16 pantallas. Despliegue en producción de esta versión: PENDIENTE-PRODUCCION.
+Resultado medido sobre `main` (salidas en `docs/evaluacion/salidas/`): 645 de 645 pruebas unitarias en 59 suites; matriz con 49 Cumple, 1 Cumple parcialmente (CA-10.2), 0 No cumple y 0 Sin prueba; axe sin violaciones en 16 pantallas. Desplegada en Railway el 2026-12-13; suite contra producción 27 de 28 (CA-06.1 en modo Claude falló porque la llave de Anthropic responde 401).
 
 ### Agregado
 

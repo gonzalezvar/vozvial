@@ -3,7 +3,7 @@
 Fecha: 13 de diciembre de 2026. Rama `main`. Las cifras de este documento salen de archivos del repositorio o de comandos que corrí hoy; cada fila dice de dónde. Si una cifra no se pudo medir hoy, lo digo.
 
 - Código medido: commit `89340bb` (después de los seis refactors pequeños de hoy, `3b5c116` a `87e6df3`, y de las correcciones de documentos).
-- Producción: el despliegue de hoy a Railway y la suite contra producción no se han hecho. Donde va esa cifra escribo PENDIENTE-PRODUCCION.
+- Producción: versión 1.0 desplegada en Railway el 2026-12-13; suite contra producción 27 de 28 (`docs/evaluacion/produccion.md`).
 
 ## 1. Criterios de aceptación
 
@@ -96,9 +96,9 @@ Banco: `data/banco-evaluacion.json`, 60 preguntas (40 con sustento, 10 sin suste
 
 | Medida | Valor |
 |---|---|
-| Suite e2e contra el despliegue de hoy | PENDIENTE-PRODUCCION |
+| Suite e2e contra el despliegue de hoy | 27 de 28. Falló CA-06.1 en modo Claude: la llave de Anthropic de Railway responde 401 y el asistente respondió en modo verificado (`salidas/produccion-2026-12-13.txt`) |
 | Última suite contra producción registrada | 2026-11-08: 28 de 28 después de corregir el defecto que encontró la primera corrida (27 de 28) (`docs/evaluacion/produccion.md`) |
-| RNF-02 contra el despliegue de hoy | PENDIENTE-PRODUCCION |
+| RNF-02 contra el despliegue de hoy | No medido: sin llave válida de Anthropic, el modo Claude no corre. La página principal respondió en 0,39 s (`curl -w %{time_total}`) |
 
 ## 9. Tamaño del código
 
