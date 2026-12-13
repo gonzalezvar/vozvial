@@ -3,16 +3,24 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import JSZip from 'jszip';
 import { readFile } from 'node:fs/promises';
+import { PDFParse } from 'pdf-parse';
 
 import { irAlInicio, llenarManual, reabrirApp, sinViolacionesSerias } from './comparendo-comun';
 import { FIRMA_PNG_BASE64, FIRMA_WEBM_BASE64, generarPNG, tocarMePararon, terminarMePararon } from './evidencias-comun';
-import { capturar, crearCuentaYEntrar, escribirPinYEntrar, leerIndexedDB } from './utilidades';
+import { capturar, CUENTA, crearCuentaYEntrar, escribirPinYEntrar, leerIndexedDB } from './utilidades';
 
 const NUMERO = '99000000001402';
 const NOTA = 'El agente no me mostró el equipo de medición';
 /** Precision de la hora de una entrada de ZIP (formato DOS): 2 segundos. */
 const PRECISION_ZIP_MS = 2000;
 const ESPERA_SERVIDOR_MS = 20_000;
+/** Datos que la solicitud exige además del perfil (HU-13, CA-13.2). */
+const DATOS_SOLICITUD = {
+  direccion: 'Calle de prueba 14 # 2-03',
+  ciudad: 'Bogotá',
+  organismo: 'Secretaría Distrital de Movilidad de prueba',
+  hechos: 'El agente no me dejó explicar que estaba bien estacionado.',
+};
 
 test.use({ permissions: ['microphone'] });
 
@@ -104,11 +112,40 @@ async function prepararCasoConEvidencias(page: Page): Promise<string> {
   return id;
 }
 
+/**
+ * Desde el detalle: completa los datos de la solicitud, la genera (así quedan guardados en el caso)
+ * y vuelve al detalle. Con el caso completo, el ZIP debe llevar solicitud-audiencia.pdf.
+ */
+async function completarSolicitud(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'Generar solicitud de audiencia' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Solicitud de audiencia' })).toBeVisible();
+  await page.getByTestId('campo-cedula').fill(CUENTA.cedula);
+  await page.getByTestId('campo-direccion').fill(DATOS_SOLICITUD.direccion);
+  await page.getByTestId('campo-ciudad').fill(DATOS_SOLICITUD.ciudad);
+  await page.getByTestId('campo-organismo').fill(DATOS_SOLICITUD.organismo);
+  await page.getByTestId('campo-hechos').fill(DATOS_SOLICITUD.hechos);
+  await page.getByTestId('generar-solicitud').click();
+  await expect(page.getByTestId('vista-previa')).toBeVisible({ timeout: 20_000 });
+  await page.getByRole('button', { name: 'Volver a la pantalla anterior' }).click();
+  await expect(page.getByTestId('detalle-caso')).toBeVisible();
+}
+
+async function textoDelPDF(bytes: Uint8Array): Promise<string> {
+  // Copia: pdf.js transfiere el buffer a su worker y lo deja vacío.
+  const parser = new PDFParse({ data: new Uint8Array(bytes) });
+  try {
+    return (await parser.getText()).text.replace(/\s+/g, ' ');
+  } finally {
+    await parser.destroy();
+  }
+}
+
 test('CA-14.2 Exportar descarga un ZIP con caso.json, las evidencias con su fecha y LEEME.txt, tras avisar que no va cifrado', async ({
   page,
 }) => {
   test.setTimeout(150_000);
   const id = await prepararCasoConEvidencias(page);
+  await completarSolicitud(page);
 
   // Antes de descargar, la app avisa que el archivo queda sin cifrar y pide confirmar.
   await page.getByRole('button', { name: 'Exportar este caso' }).click();
@@ -163,20 +200,27 @@ test('CA-14.2 Exportar descarga un ZIP con caso.json, las evidencias con su fech
   expect(audio.toString('base64').startsWith(FIRMA_WEBM_BASE64)).toBe(true);
   expect(await porTipo('nota').async('string')).toBe(NOTA);
 
-  // LEEME.txt en lenguaje sencillo; la solicitud en PDF va solo si se pudo generar, y si no, se explica.
+  // LEEME.txt en lenguaje sencillo. Con los datos de la solicitud completos, el ZIP lleva el PDF real
+  // (el caso sin datos completos lo cubre tests/unit/services/ExportacionConSolicitud.test.ts).
   const leeme = await zip.file('LEEME.txt')!.async('string');
   expect(leeme).toContain('NO está cifrado');
   expect(leeme).toContain('Guárdalo en un lugar seguro');
   expect(leeme).toContain('caso.json');
-  const pdf = zip.file('solicitud-audiencia.pdf');
-  if (pdf) expect((await pdf.async('nodebuffer')).subarray(0, 4).toString('latin1')).toBe('%PDF');
-  else expect(leeme).toContain('No incluye solicitud-audiencia.pdf');
+  expect(leeme).toContain('solicitud-audiencia.pdf: la solicitud de audiencia');
+  expect(archivos).toContain('solicitud-audiencia.pdf');
+  const pdf = await zip.file('solicitud-audiencia.pdf')!.async('uint8array');
+  expect(Buffer.from(pdf.subarray(0, 5)).toString('latin1')).toBe('%PDF-');
+  const textoPDF = await textoDelPDF(pdf);
+  expect(textoPDF).toContain(NUMERO);
+  expect(textoPDF).toContain(CUENTA.cedula);
+  expect(textoPDF).toContain('Ley 769 de 2002, artículo 136');
 
   test.info().annotations.push({
     type: 'observado',
     description:
       `Descargó ${nombre} con ${archivos.sort().join(', ')}. caso.json legible con 3 evidencias; foto idéntica a la original, ` +
-      `audio webm y nota en texto, cada entrada con la fecha de su evidencia. ${pdf ? 'Incluye la solicitud en PDF.' : 'Sin PDF: LEEME.txt explica por qué.'}`,
+      'audio webm y nota en texto, cada entrada con la fecha de su evidencia. Incluye solicitud-audiencia.pdf (empieza por %PDF-) ' +
+      'con el número del comparendo, la cédula y el art. 136 de la Ley 769 de 2002.',
   });
   await capturar(page, 'CA-14.2');
 });

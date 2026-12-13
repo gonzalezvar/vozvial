@@ -225,8 +225,9 @@ export class ServicioExportacion {
   private lineasPDF(conPDF: boolean): string[] {
     if (conPDF) return [`- ${NOMBRE_PDF}: la solicitud de audiencia para no aceptar el comparendo.`];
     return [
-      `- No incluye ${NOMBRE_PDF} (la solicitud de audiencia) porque no se pudo generar para este caso.`,
-      '  Puedes crearla en la app con el botón "Generar solicitud" y exportar otra vez.',
+      `- No incluye ${NOMBRE_PDF} (la solicitud de audiencia) porque al caso le faltan datos`,
+      '  (por ejemplo, el comparendo, tu cédula o los hechos). Complétalos en "Generar solicitud"',
+      '  y exporta otra vez.',
     ];
   }
 

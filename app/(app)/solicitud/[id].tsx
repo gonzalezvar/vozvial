@@ -5,9 +5,8 @@ import { View } from 'react-native';
 import { MAX_CARACTERES_HECHOS, type Caso, type DatosConductor } from '../../../src/core/Caso';
 import type { CampoSolicitud, ContenidoSolicitud, Faltante } from '../../../src/core/GeneradorSolicitud';
 import { DocumentoWeb } from '../../../src/services/DocumentoWeb';
-import { ServicioSolicitud } from '../../../src/services/ServicioSolicitud';
 import { useCasos } from '../../../src/state/casos';
-import { obtenerRepositorioCasos } from '../../../src/state/servicios';
+import { crearServicioSolicitud, obtenerRepositorioCasos } from '../../../src/state/servicios';
 import { useSesion } from '../../../src/state/sesion';
 import { Alerta, Boton, Cargando, CampoTexto, Pantalla, Seccion, Tarjeta, Texto, useTema } from '../../../src/ui';
 import { AyudaPantalla } from '../../../src/ui/guia/AyudaPantalla';
@@ -66,10 +65,7 @@ export default function Solicitud() {
   const [trabajando, setTrabajando] = useState(false);
   const [aviso, setAviso] = useState<{ tono: 'exito' | 'peligro'; texto: string } | null>(null);
 
-  const servicio = useMemo(
-    () => ServicioSolicitud.crear({ leerEvidencia: (evidenciaId) => obtenerRepositorioCasos().leerContenido(evidenciaId) }),
-    [],
-  );
+  const servicio = useMemo(() => crearServicioSolicitud(), []);
 
   useEffect(() => {
     let vigente = true;

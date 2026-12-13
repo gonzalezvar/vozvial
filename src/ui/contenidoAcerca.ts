@@ -100,6 +100,12 @@ export const LO_REAL: readonly ElementoAcerca[] = [
       'El PDF se arma en tu celular con tus datos, los del comparendo, la fecha límite, lo que pasó, la lista de pruebas con su huella SHA-256 y los artículos verificados de la base. Si falta un dato, la app te dice cuál y te lleva a ese campo.',
     estado: 'listo',
   },
+  {
+    titulo: 'Exportar o borrar un caso',
+    detalle:
+      'Exportar descarga un ZIP con los datos del caso, tus fotos, audios y notas y, si el caso tiene los datos completos, la solicitud en PDF. Antes te avisa que ese archivo queda sin cifrar. Borrar quita el caso de tu celular y del servidor.',
+    estado: 'listo',
+  },
 ];
 
 /** Lo que esta simulado o tiene limites. */

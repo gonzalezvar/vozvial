@@ -5,6 +5,7 @@ import { ClienteSincronizacion } from '../services/ClienteSincronizacion';
 import { RepositorioCasos } from '../services/RepositorioCasos';
 import { ServicioCuenta } from '../services/ServicioCuenta';
 import { ServicioExportacion } from '../services/ServicioExportacion';
+import { ServicioSolicitud } from '../services/ServicioSolicitud';
 import { SincronizadorCasos } from '../services/SincronizadorCasos';
 import { CONFIG } from './configuracion';
 import { useSesion } from './sesion';
@@ -94,10 +95,15 @@ export function detenerSincronizador(): void {
   tokenDelSincronizador = null;
 }
 
+/** Solicitud de audiencia en PDF (HU-13): lee las evidencias descifradas para calcular sus huellas. */
+export function crearServicioSolicitud(): ServicioSolicitud {
+  return ServicioSolicitud.crear({ leerEvidencia: (evidenciaId) => obtenerRepositorioCasos().leerContenido(evidenciaId) });
+}
+
 /**
- * Exportacion de un caso a ZIP (CA-14.2). Sin fuente de PDF el ZIP no lleva la solicitud;
- * cuando exista el servicio que genera el PDF de la solicitud se pasa aqui como fuentePDF.
+ * Exportacion de un caso a ZIP (CA-14.2). La solicitud en PDF va en el ZIP solo si el caso tiene
+ * los datos que exige GeneradorSolicitud; si faltan, generarPDF devuelve null y LEEME.txt lo explica.
  */
 export function crearServicioExportacion(): ServicioExportacion {
-  return new ServicioExportacion({ lector: obtenerRepositorioCasos(), fuentePDF: null });
+  return new ServicioExportacion({ lector: obtenerRepositorioCasos(), fuentePDF: crearServicioSolicitud() });
 }
