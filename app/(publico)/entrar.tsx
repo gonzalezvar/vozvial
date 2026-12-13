@@ -106,7 +106,7 @@ export default function Entrar() {
     setErrorCelular(null);
     setFalloGeneral(null);
     setDesbloqueado(false);
-    if (modo === 'celular' && !/^3\d{9}$/.test(ValidadorRegistro.normalizarCelular(celular))) {
+    if (modo === 'celular' && !ValidadorRegistro.esCelularValido(celular)) {
       setErrorCelular('Escribe tu celular de 10 dígitos, por ejemplo 3001234567');
       return;
     }

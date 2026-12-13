@@ -42,7 +42,7 @@ export function objeto(valor: unknown, campo = 'cuerpo'): Record<string, unknown
 export function celular(valor: unknown): string {
   if (typeof valor !== 'string') throw new ErrorValidacion('celular');
   const limpio = ValidadorRegistro.normalizarCelular(valor);
-  if (!/^3\d{9}$/.test(limpio)) throw new ErrorValidacion('celular');
+  if (!ValidadorRegistro.esCelularValido(limpio)) throw new ErrorValidacion('celular');
   return limpio;
 }
 

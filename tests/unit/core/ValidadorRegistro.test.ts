@@ -114,4 +114,15 @@ describe('ValidadorRegistro', () => {
       },
     ]);
   });
+
+  it('esCelularValido acepta 10 dígitos que empiezan por 3, con o sin separadores', () => {
+    expect(ValidadorRegistro.esCelularValido('3001234567')).toBe(true);
+    expect(ValidadorRegistro.esCelularValido('300 123-4567')).toBe(true);
+    expect(ValidadorRegistro.esCelularValido('(300) 123.45 67')).toBe(true);
+    expect(ValidadorRegistro.esCelularValido('2001234567')).toBe(false);
+    expect(ValidadorRegistro.esCelularValido('300123456')).toBe(false);
+    expect(ValidadorRegistro.esCelularValido('30012345678')).toBe(false);
+    expect(ValidadorRegistro.esCelularValido('300123456a')).toBe(false);
+    expect(ValidadorRegistro.esCelularValido('')).toBe(false);
+  });
 });

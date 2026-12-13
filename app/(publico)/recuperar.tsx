@@ -63,7 +63,7 @@ export default function Recuperar() {
     const pideCelular = hayCuentaLocal === false;
     const locales: Errores = {
       celular:
-        pideCelular && !/^3\d{9}$/.test(ValidadorRegistro.normalizarCelular(celular))
+        pideCelular && !ValidadorRegistro.esCelularValido(celular)
           ? 'Escribe tu celular de 10 dígitos, por ejemplo 3001234567'
           : undefined,
       codigo: codigo.trim() === '' ? 'Escribe tu código de recuperación.' : undefined,

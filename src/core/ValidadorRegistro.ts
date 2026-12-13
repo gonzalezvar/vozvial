@@ -48,6 +48,9 @@ export const MENSAJES_REGISTRO = {
     'Para crear tu cuenta, marca que autorizas el tratamiento de tus datos.',
 } as const;
 
+/** Celular colombiano: 10 dígitos que empiezan por 3, ya sin separadores (CA-01.3). */
+const PATRON_CELULAR = /^3\d{9}$/;
+
 /** Reglas del formulario de HU-01. Devuelve un error por cada regla que falla. */
 export class ValidadorRegistro {
   static validar(datos: DatosRegistro): ResultadoValidacionRegistro {
@@ -68,6 +71,11 @@ export class ValidadorRegistro {
   /** Quita espacios, guiones, puntos y parentesis: "300 123-4567" -> "3001234567". */
   static normalizarCelular(celular: string): string {
     return celular.replace(/[\s\-.()]/g, '');
+  }
+
+  /** true si, quitados los separadores, es un celular colombiano de 10 dígitos que empieza por 3. */
+  static esCelularValido(celular: string): boolean {
+    return PATRON_CELULAR.test(ValidadorRegistro.normalizarCelular(celular));
   }
 
   static esSecuencia(pin: string): boolean {
@@ -103,7 +111,7 @@ export class ValidadorRegistro {
         { campo: 'celular', regla: 'obligatorio', mensaje: MENSAJES_REGISTRO.celularObligatorio },
       ];
     }
-    if (!/^3\d{9}$/.test(limpio)) {
+    if (!PATRON_CELULAR.test(limpio)) {
       return [
         { campo: 'celular', regla: 'celular_formato', mensaje: MENSAJES_REGISTRO.celularFormato },
       ];

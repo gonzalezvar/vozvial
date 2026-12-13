@@ -350,7 +350,7 @@ export class ServicioCuenta {
    */
   async entrarConCelular(celular: string, pin: string): Promise<ResultadoEntrarConCelular> {
     const limpio = ValidadorRegistro.normalizarCelular(celular);
-    if (!/^3\d{9}$/.test(limpio)) {
+    if (!ValidadorRegistro.esCelularValido(limpio)) {
       return { ok: false, motivo: 'celular_invalido', mensaje: 'Escribe tu celular de 10 dígitos, por ejemplo 3001234567' };
     }
     if (!this.remoto) return { ok: false, motivo: 'servidor', mensaje: 'No hay una cuenta en este celular.' };
@@ -483,7 +483,7 @@ export class ServicioCuenta {
 
   private async recuperarDesdeServidor(celular: string, codigo: string, pinNuevo: string): Promise<ResultadoRecuperar> {
     const limpio = ValidadorRegistro.normalizarCelular(celular);
-    if (!/^3\d{9}$/.test(limpio)) {
+    if (!ValidadorRegistro.esCelularValido(limpio)) {
       return { ok: false, error: 'celular_invalido', mensaje: 'Escribe tu celular de 10 dígitos, por ejemplo 3001234567' };
     }
     const remoto = this.remoto;
