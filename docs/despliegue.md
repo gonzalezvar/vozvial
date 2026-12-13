@@ -5,7 +5,7 @@
 - **Enlace público:** https://vozvial-production.up.railway.app
 - **Repositorio:** https://github.com/gonzalezvar/vozvial (público desde el 2026-11-08).
 - **Proyecto Railway:** `vozvial`, entorno `production`, con dos servicios: `vozvial` (la app) y `Postgres` (la base de datos).
-- **Cómo funciona:** `railway.json` usa Railpack (Node 22), compila con `npm run build` y arranca con `npm start` (`scripts/servidor-produccion.ts`). Ese servidor sirve `dist/` como SPA, `/api/asistente` y la API de cuentas y datos cifrados en el mismo origen, con las cabeceras y la CSP de `vercel.json`. Las migraciones de la base corren al arrancar.
+- **Cómo funciona:** `railway.json` usa Railpack (Node 22), compila con `npm run build` y arranca con `npm start` (`scripts/servidor-produccion.ts`). Ese servidor sirve `dist/` como SPA, `/api/asistente` y la API de cuentas y datos cifrados en el mismo origen, con las cabeceras y la CSP de `src/servidor/CabecerasSeguridad.ts` (fuente única desde el commit `094d14b`; una prueba unitaria comprueba que `vercel.json` tenga las mismas). Las migraciones de la base corren al arrancar.
 - **Variables del servicio `vozvial`** (los valores no se escriben en el repositorio):
   - `ANTHROPIC_API_KEY`: activa el asistente con Claude.
   - `DATABASE_URL` = `${{Postgres.DATABASE_URL}}`: la base por la red interna de Railway.
@@ -29,7 +29,7 @@
 
 Las secciones siguientes son la alternativa con Vercel. Sirven solo para el asistente: la función `api/asistente.ts` no incluye la API de cuentas ni la base de datos, así que en Vercel no funcionaría entrar desde otro celular.
 
-Estos pasos los hace **Juan desde su propia cuenta**, cuando decida publicar. Hasta hoy (8 de noviembre de 2026) no se ha creado el repositorio remoto ni se ha desplegado nada. El proyecto ya trae `vercel.json` listo.
+Estos pasos los escribí el 8 de noviembre de 2026, antes de publicar. Hoy el repositorio ya existe en GitHub y la app está en Railway (sección anterior); los pasos de GitHub (secciones 0 y 1) ya se hicieron y los de Vercel (secciones 2 a 6) no se han usado: nunca se desplegó en Vercel. El proyecto conserva `vercel.json`.
 
 > **El enlace tiene que ser HTTPS.** La app usa WebCrypto (`crypto.subtle`) para el hash del PIN y el cifrado, y el navegador solo lo ofrece en un contexto seguro (HTTPS o `localhost`). Vercel da HTTPS automáticamente en `*.vercel.app` y en los dominios propios. No compartas un enlace `http://` ni una IP de la red local: ahí no se puede crear la cuenta.
 
@@ -111,7 +111,7 @@ El enlace de producción (`https://vozvial-<algo>.vercel.app` o el que asigne Ve
 |---|---|
 | `EXPO_PUBLIC_API_URL` | No la definas. La app llama a `/api/asistente` en el mismo origen, que es lo único que permite la CSP (`connect-src 'self'`) |
 | `EXPO_PUBLIC_BLOQUEO_MS`, `EXPO_PUBLIC_INACTIVIDAD_MS`, `EXPO_PUBLIC_PBKDF2_ITERACIONES` | No las definas. Sin ellas la app usa los valores reales: 5 min de bloqueo, 10 min de inactividad y 600 000 iteraciones. Los valores cortos son solo para e2e |
-| `LLM_BASE_URL`, `LLM_MODELO`, `LLM_API_KEY`, `LLM_TIMEOUT_MS` | No las definas. El modo LLM queda **apagado** y el asistente responde en modo verificado, que es el que se evaluó. Solo se activa si existen `LLM_BASE_URL` y `LLM_MODELO` (propuesta para la entrega final en `docs/insumos-documento.md`) |
+| `LLM_BASE_URL`, `LLM_MODELO`, `LLM_API_KEY`, `LLM_TIMEOUT_MS` | No las definas. El modo LLM queda **apagado** y el asistente responde en modo verificado, que es el que se evaluó. Solo se activa si existen `LLM_BASE_URL` y `LLM_MODELO` y no hay `ANTHROPIC_API_KEY` |
 
 Si en el futuro se activa el modo LLM, las variables se agregan en **Settings → Environment Variables** o con `npx vercel env add LLM_BASE_URL production`, y después se vuelve a desplegar.
 
@@ -158,7 +158,7 @@ Si el build o la función fallan, revisa el registro con `npx vercel inspect <ur
 
 ## 5. Medir el tiempo de respuesta desde Vercel (RNF-02)
 
-RNF-02 pide un p95 menor a 1,5 s desde Vercel. Hasta ahora solo se midió en local. Para medirlo contra el despliegue:
+RNF-02 pide un p95 menor a 1,5 s desde Vercel (texto de `docs/historias-usuario.md`). Se midió contra Railway el 2026-11-08 (p95 119 ms, ver arriba); en Vercel no se ha medido. Para medirlo contra un despliegue:
 
 ```bash
 npm run eval:asistente -- --url https://TU-DOMINIO/api/asistente
