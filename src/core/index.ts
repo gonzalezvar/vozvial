@@ -52,6 +52,7 @@ export {
   type ProveedorRespuesta,
 } from './ProveedorRespuesta';
 export * from './DetectorTema';
+export * from './IndiceVerificado';
 export * from './ProveedorVerificado';
 export * from './ProveedorLLM';
 export * from './AsistenteNormativo';

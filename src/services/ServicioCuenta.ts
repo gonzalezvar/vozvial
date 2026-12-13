@@ -119,6 +119,19 @@ function causaDe(error: unknown): CausaErrorApi | null {
   return error instanceof ErrorApiDatos ? error.causa : null;
 }
 
+/** Lo que se manda al registrar la cuenta recien creada; los verificadores se derivan aqui. */
+type DatosRegistroInicial = Pick<SolicitudRegistro, 'celular' | 'claveEnvueltaPin' | 'claveEnvueltaCodigo' | 'perfilCifrado'> & {
+  pin: string;
+  codigo: string;
+};
+
+/** Como quedo respaldada la cuenta al crearla. */
+interface RegistroInicial {
+  sesion: SesionRemota | null;
+  servidor?: CuentaServidor;
+  respaldo: RespaldoCuenta;
+}
+
 /**
  * Cuenta de HU-01 a HU-03, en el dispositivo y en el servidor. El PIN solo se guarda como hash
  * PBKDF2 y la clave de datos queda envuelta dos veces: con el PIN y con el codigo de recuperacion.
@@ -169,22 +182,9 @@ export class ServicioCuenta {
    * Lanza ErrorCuenta('datos_invalidos') con los errores del validador o 'ya_existe'.
    */
   async crearCuenta(datos: DatosNuevaCuenta): Promise<CuentaCreada> {
-    const validacion = ValidadorRegistro.validar({
-      nombre: datos.nombre,
-      celular: datos.celular,
-      pin: datos.pin,
-      confirmacionPin: datos.pin,
-      autorizaDatos: true,
-    });
-    if (!validacion.valido) {
-      throw new ErrorCuenta('datos_invalidos', 'Los datos de la cuenta no son válidos.', validacion.errores);
-    }
+    const perfil = ServicioCuenta.validarNuevaCuenta(datos);
     if (await this.existeCuenta()) throw new ErrorCuenta('ya_existe', 'Ya hay una cuenta en este dispositivo.');
 
-    const perfil: Perfil = {
-      nombre: datos.nombre.trim(),
-      celular: ValidadorRegistro.normalizarCelular(datos.celular),
-    };
     const codigo = CodigoRecuperacion.generar(this.crypto);
     const claveDatos = await this.gestor.generarClaveDatos();
     const [credencial, claveEnvueltaPin, claveEnvueltaRecuperacion, perfilCifrado] = await Promise.all([
@@ -194,38 +194,14 @@ export class ServicioCuenta {
       this.gestor.cifrar(claveDatos, JSON.stringify(perfil)),
     ]);
 
-    let sesion: SesionRemota | null = null;
-    let servidor: CuentaServidor | undefined;
-    let respaldo: RespaldoCuenta = 'solo_local';
-    if (this.remoto) {
-      const parametros = this.derivador.nuevosParametros(claveEnvueltaPin.iteraciones);
-      const [verificadorPin, verificadorCodigo] = await Promise.all([
-        this.derivador.verificadorPin(datos.pin, parametros),
-        this.derivador.verificadorCodigo(codigo, parametros),
-      ]);
-      try {
-        sesion = await this.remoto.registrar({
-          celular: perfil.celular,
-          salAuth: parametros.salAuth,
-          iteraciones: parametros.iteraciones,
-          verificadorPin,
-          verificadorCodigo,
-          claveEnvueltaPin,
-          claveEnvueltaCodigo: claveEnvueltaRecuperacion,
-          perfilCifrado,
-        });
-        servidor = { estado: 'registrada' };
-        respaldo = 'servidor';
-      } catch (error) {
-        const causa = causaDe(error);
-        if (causa === 'ya_existe') {
-          throw new ErrorCuenta('celular_en_uso', 'Ya hay una cuenta con ese celular. Entra con tu celular y tu PIN.');
-        }
-        if (!causa || !CAUSAS_SIN_SERVIDOR.has(causa)) throw error;
-        servidor = { estado: 'pendiente', registroPendiente: { ...parametros, verificadorCodigo } };
-        respaldo = 'pendiente';
-      }
-    }
+    const { sesion, servidor, respaldo } = await this.registrarAlCrear({
+      pin: datos.pin,
+      codigo,
+      celular: perfil.celular,
+      claveEnvueltaPin,
+      claveEnvueltaCodigo: claveEnvueltaRecuperacion,
+      perfilCifrado,
+    });
 
     await this.almacen.guardarCuenta({
       credencial,
@@ -236,6 +212,59 @@ export class ServicioCuenta {
       ...(servidor ? { servidor } : {}),
     });
     return { codigoRecuperacion: CodigoRecuperacion.formatear(codigo), claveDatos, perfil, sesion, respaldo };
+  }
+
+  /** Valida los datos con ValidadorRegistro y devuelve el perfil normalizado. */
+  private static validarNuevaCuenta(datos: DatosNuevaCuenta): Perfil {
+    const validacion = ValidadorRegistro.validar({
+      nombre: datos.nombre,
+      celular: datos.celular,
+      pin: datos.pin,
+      confirmacionPin: datos.pin,
+      autorizaDatos: true,
+    });
+    if (!validacion.valido) {
+      throw new ErrorCuenta('datos_invalidos', 'Los datos de la cuenta no son válidos.', validacion.errores);
+    }
+    return { nombre: datos.nombre.trim(), celular: ValidadorRegistro.normalizarCelular(datos.celular) };
+  }
+
+  /**
+   * Registra la cuenta recien creada en el servidor. Sin servidor configurado queda solo local;
+   * sin conexion queda pendiente con lo necesario para registrarla despues. Si el celular ya
+   * tiene cuenta lanza ErrorCuenta('celular_en_uso').
+   */
+  private async registrarAlCrear(datos: DatosRegistroInicial): Promise<RegistroInicial> {
+    if (!this.remoto) return { sesion: null, respaldo: 'solo_local' };
+    const parametros = this.derivador.nuevosParametros(datos.claveEnvueltaPin.iteraciones);
+    const [verificadorPin, verificadorCodigo] = await Promise.all([
+      this.derivador.verificadorPin(datos.pin, parametros),
+      this.derivador.verificadorCodigo(datos.codigo, parametros),
+    ]);
+    try {
+      const sesion = await this.remoto.registrar({
+        celular: datos.celular,
+        salAuth: parametros.salAuth,
+        iteraciones: parametros.iteraciones,
+        verificadorPin,
+        verificadorCodigo,
+        claveEnvueltaPin: datos.claveEnvueltaPin,
+        claveEnvueltaCodigo: datos.claveEnvueltaCodigo,
+        perfilCifrado: datos.perfilCifrado,
+      });
+      return { sesion, servidor: { estado: 'registrada' }, respaldo: 'servidor' };
+    } catch (error) {
+      const causa = causaDe(error);
+      if (causa === 'ya_existe') {
+        throw new ErrorCuenta('celular_en_uso', 'Ya hay una cuenta con ese celular. Entra con tu celular y tu PIN.');
+      }
+      if (!causa || !CAUSAS_SIN_SERVIDOR.has(causa)) throw error;
+      return {
+        sesion: null,
+        servidor: { estado: 'pendiente', registroPendiente: { ...parametros, verificadorCodigo } },
+        respaldo: 'pendiente',
+      };
+    }
   }
 
   /** Estado del bloqueo sin intentar entrar, para mostrar el contador al abrir la pantalla. */

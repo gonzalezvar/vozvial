@@ -19,6 +19,9 @@ export const MOTIVO_PERMISO_NEGADO =
   'No diste permiso para usar el micrófono. Escribe tu pregunta. Si quieres hablar, permite el micrófono en el navegador.';
 export const MOTIVO_SIN_VOZ = 'No te escuché. Toca "Hablar" y di tu pregunta, o escríbela.';
 
+/** Español de Colombia: el reconocedor entiende mejor los nombres y la forma de hablar local. */
+const IDIOMA_PREDETERMINADO = 'es-CO';
+
 /** Tipos mínimos de la Web Speech API: TypeScript no los trae en lib.dom. */
 interface AlternativaReconocida {
   transcript: string;
@@ -55,6 +58,25 @@ function constructorReconocedor(): ConstructorReconocedor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+/** Una sola frase, en el idioma pedido, con resultados parciales solo si alguien los escucha. */
+function configurarReconocedor(reconocedor: ReconocedorWeb, opciones: OpcionesEscucha): ReconocedorWeb {
+  reconocedor.lang = opciones.idioma ?? IDIOMA_PREDETERMINADO;
+  reconocedor.continuous = false;
+  reconocedor.interimResults = Boolean(opciones.alParcial);
+  reconocedor.maxAlternatives = 1;
+  return reconocedor;
+}
+
+/** Texto con todos los resultados: los finales y el parcial más reciente. */
+function unirTranscripciones(evento: EventoResultado): string {
+  const partes: string[] = [];
+  for (let i = 0; i < evento.results.length; i++) {
+    const alternativa = evento.results[i]?.[0];
+    if (alternativa?.transcript) partes.push(alternativa.transcript);
+  }
+  return partes.join(' ');
+}
+
 /** Reconocimiento de voz con la Web Speech API en español de Colombia. */
 export class ProveedorVozWeb implements ProveedorVoz {
   private activo: ReconocedorWeb | null = null;
@@ -81,12 +103,7 @@ export class ProveedorVozWeb implements ProveedorVoz {
     this.detener();
 
     return new Promise<string>((resolve, reject) => {
-      const reconocedor = new Reconocedor();
-      reconocedor.lang = opciones.idioma ?? 'es-CO';
-      reconocedor.continuous = false;
-      reconocedor.interimResults = Boolean(opciones.alParcial);
-      reconocedor.maxAlternatives = 1;
-
+      const reconocedor = configurarReconocedor(new Reconocedor(), opciones);
       let texto = '';
       let error: ErrorVoz | null = null;
       let terminado = false;
@@ -104,13 +121,7 @@ export class ProveedorVozWeb implements ProveedorVoz {
       };
 
       reconocedor.onresult = (evento) => {
-        // Se arma el texto con todos los resultados: los finales y el parcial más reciente.
-        const partes: string[] = [];
-        for (let i = 0; i < evento.results.length; i++) {
-          const alternativa = evento.results[i]?.[0];
-          if (alternativa?.transcript) partes.push(alternativa.transcript);
-        }
-        texto = partes.join(' ');
+        texto = unirTranscripciones(evento);
         opciones.alParcial?.(texto.trim());
       };
       reconocedor.onerror = (evento) => {

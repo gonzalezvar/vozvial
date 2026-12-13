@@ -99,73 +99,86 @@ export class Comparendo {
     Object.freeze(this);
   }
 
-  /** Normaliza y valida los datos. Lanza ErrorComparendo con el campo que falló. */
+  /**
+   * Normaliza y valida los datos, campo por campo y en el orden del formulario.
+   * Lanza ErrorComparendo con el primer campo que falló.
+   */
   static crear(datos: DatosComparendo): Comparendo {
-    const numero = Comparendo.normalizarNumero(datos.numero ?? '');
+    const numero = Comparendo.validarNumero(datos.numero);
+    if (!(datos.fecha instanceof FechaCivil)) {
+      throw new ErrorComparendo('fecha', 'Falta la fecha del comparendo.');
+    }
+    const placa = Comparendo.validarPlaca(datos.placa);
+    const codigoInfraccion = Comparendo.validarCodigo(datos.codigoInfraccion);
+    if (!TIPOS_COMPARENDO.includes(datos.tipo)) {
+      throw new ErrorComparendo('tipo', 'Indica si el comparendo fue en la vía o por fotodetección.');
+    }
+    return new Comparendo({
+      numero,
+      fecha: datos.fecha,
+      placa,
+      codigoInfraccion,
+      tipo: datos.tipo,
+      fechaNotificacion: Comparendo.validarNotificacion(datos),
+      organismo: datos.organismo?.trim() ? datos.organismo.trim() : null,
+      camposConfirmados: Comparendo.validarConfirmados(datos.camposConfirmados ?? []),
+    });
+  }
+
+  private static validarNumero(texto: string | undefined): string {
+    const numero = Comparendo.normalizarNumero(texto ?? '');
     if (numero === '') {
       throw new ErrorComparendo('numero', 'Falta el número del comparendo.');
     }
     if (!PATRON_NUMERO.test(numero)) {
       throw new ErrorComparendo('numero', 'El número del comparendo debe tener solo números, al menos 6.');
     }
+    return numero;
+  }
 
-    if (!(datos.fecha instanceof FechaCivil)) {
-      throw new ErrorComparendo('fecha', 'Falta la fecha del comparendo.');
+  /** La placa es opcional; si viene, debe tener formato colombiano de carro o moto. */
+  private static validarPlaca(texto: string | null | undefined): string | null {
+    if (texto == null || texto.trim() === '') return null;
+    const placa = Comparendo.normalizarPlaca(texto);
+    if (!Comparendo.esPlacaValida(placa)) {
+      throw new ErrorComparendo('placa', 'Revisa la placa. Debe ser como ABC123, o ABC12D si es moto.');
     }
+    return placa;
+  }
 
-    let placa: string | null = null;
-    if (datos.placa != null && datos.placa.trim() !== '') {
-      placa = Comparendo.normalizarPlaca(datos.placa);
-      if (!Comparendo.esPlacaValida(placa)) {
-        throw new ErrorComparendo('placa', 'Revisa la placa. Debe ser como ABC123, o ABC12D si es moto.');
-      }
-    }
-
-    if ((datos.codigoInfraccion ?? '').trim() === '') {
+  private static validarCodigo(texto: string | undefined): string {
+    if ((texto ?? '').trim() === '') {
       throw new ErrorComparendo('codigoInfraccion', 'Falta el código de la infracción.');
     }
-    const codigo = CatalogoInfracciones.normalizarCodigo(datos.codigoInfraccion);
+    const codigo = CatalogoInfracciones.normalizarCodigo(texto ?? '');
     if (codigo === null) {
       throw new ErrorComparendo('codigoInfraccion', 'Revisa el código. Es una letra y dos números, por ejemplo C02.');
     }
+    return codigo;
+  }
 
-    if (!TIPOS_COMPARENDO.includes(datos.tipo)) {
-      throw new ErrorComparendo('tipo', 'Indica si el comparendo fue en la vía o por fotodetección.');
+  /** Solo la fotodetección lleva fecha de notificación, y no puede ser anterior a la infracción. */
+  private static validarNotificacion(datos: DatosComparendo): FechaCivil | null {
+    if (datos.tipo !== 'fotodeteccion') return null;
+    if (!(datos.fechaNotificacion instanceof FechaCivil)) {
+      throw new ErrorComparendo('fechaNotificacion', 'Falta la fecha en que recibiste la notificación.');
     }
-
-    let fechaNotificacion: FechaCivil | null = null;
-    if (datos.tipo === 'fotodeteccion') {
-      if (!(datos.fechaNotificacion instanceof FechaCivil)) {
-        throw new ErrorComparendo('fechaNotificacion', 'Falta la fecha en que recibiste la notificación.');
-      }
-      if (datos.fechaNotificacion.esAnterior(datos.fecha)) {
-        throw new ErrorComparendo(
-          'fechaNotificacion',
-          'La fecha en que recibiste la notificación no puede ser anterior a la fecha de la infracción.',
-        );
-      }
-      fechaNotificacion = datos.fechaNotificacion;
+    if (datos.fechaNotificacion.esAnterior(datos.fecha)) {
+      throw new ErrorComparendo(
+        'fechaNotificacion',
+        'La fecha en que recibiste la notificación no puede ser anterior a la fecha de la infracción.',
+      );
     }
+    return datos.fechaNotificacion;
+  }
 
-    const organismo = datos.organismo?.trim() ? datos.organismo.trim() : null;
-
-    const confirmados = datos.camposConfirmados ?? [];
+  private static validarConfirmados(confirmados: readonly CampoComparendo[]): CampoComparendo[] {
     for (const campo of confirmados) {
       if (!CAMPOS_COMPARENDO.includes(campo)) {
         throw new ErrorComparendo('camposConfirmados', `Campo desconocido: ${String(campo)}`);
       }
     }
-
-    return new Comparendo({
-      numero,
-      fecha: datos.fecha,
-      placa,
-      codigoInfraccion: codigo,
-      tipo: datos.tipo,
-      fechaNotificacion,
-      organismo,
-      camposConfirmados: [...new Set(confirmados)],
-    });
+    return [...new Set(confirmados)];
   }
 
   /** Quita espacios y guiones que el conductor o el OCR ponen entre grupos de dígitos. */

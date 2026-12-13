@@ -1,6 +1,12 @@
-import MiniSearch from 'minisearch';
+import type MiniSearch from 'minisearch';
 
-import type { BaseNormativa, Cita } from './BaseNormativa';
+import type { BaseNormativa } from './BaseNormativa';
+import {
+  ConstructorIndiceVerificado,
+  idFormulacion,
+  type Formulacion,
+  type PreguntaIndexada,
+} from './IndiceVerificado';
 import { NormalizadorEspanol, raizLigera, terminosAfines } from './NormalizadorEspanol';
 import {
   AVISO_LEGAL,
@@ -110,23 +116,6 @@ export interface DecisionVerificada {
   responde: boolean;
 }
 
-interface PreguntaIndexada {
-  readonly id: string;
-  readonly respuesta: string;
-  readonly citas: readonly Cita[];
-  readonly idsCitas: readonly string[];
-  readonly terminosTemas: readonly string[];
-  readonly terminosRespuesta: readonly string[];
-  /** Términos del título, el resumen y los temas de las normas citadas. */
-  readonly terminosBase: readonly string[];
-}
-
-/** Una forma de decir la pregunta: la pregunta principal o una de sus variantes. */
-interface Formulacion {
-  readonly preguntaId: string;
-  readonly terminos: readonly string[];
-}
-
 /**
  * Modo verificado del asistente. Busca con MiniSearch entre las preguntas
  * verificadas y solo devuelve su respuesta_sencilla con sus citas completas.
@@ -169,7 +158,7 @@ export class ProveedorVerificado implements ProveedorRespuesta {
 
   /** Id de la formulación i de una pregunta: 0 es la pregunta principal, 1.. las variantes. */
   static idFormulacion(preguntaId: string, i: number): string {
-    return `${preguntaId}#${i}`;
+    return idFormulacion(preguntaId, i);
   }
 
   constructor(json: PreguntasVerificadasJSON, base: BaseNormativa, opciones: OpcionesProveedorVerificado = {}) {
@@ -180,96 +169,15 @@ export class ProveedorVerificado implements ProveedorRespuesta {
     this.maxCandidatos = opciones.candidatos ?? Number.POSITIVE_INFINITY;
     this.pesos = { ...PESOS_PREDETERMINADOS, ...opciones.pesos };
 
-    const preguntas = new Map<string, PreguntaIndexada>();
-    const formulaciones = new Map<string, Formulacion>();
-    const descartadas: string[] = [];
-    const documentos: Record<string, string>[] = [];
-    const n = this.normalizador;
-    const parrafosPorEntrada = new Map<string, string[][]>();
-    const parrafosDe = (id: string, texto: string): string[][] => {
-      let lista = parrafosPorEntrada.get(id);
-      if (!lista) {
-        lista = texto
-          .split(/\n+/)
-          .map((parrafo) => n.terminosUnicos(parrafo))
-          .filter((t) => t.length > 0);
-        parrafosPorEntrada.set(id, lista);
-      }
-      return lista;
-    };
-
-    for (const p of json.preguntas) {
-      // Una pregunta sin ninguna cita verificada no se puede usar: nunca se responde sin cita.
-      const citas = base.citas(p.citas ?? []);
-      if (citas.length === 0 || !p.respuesta_sencilla?.trim() || preguntas.has(p.id)) {
-        descartadas.push(p.id);
-        continue;
-      }
-      const textoBase = citas
-        .map((c) => {
-          const e = base.porId(c.id);
-          return `${c.titulo} ${e?.resumenSencillo ?? ''} ${(e?.temas ?? []).join(' ')}`;
-        })
-        .join(' ');
-      const temas = (p.temas ?? []).join(' ');
-      preguntas.set(p.id, {
-        id: p.id,
-        respuesta: p.respuesta_sencilla,
-        citas,
-        idsCitas: citas.map((c) => c.id),
-        terminosTemas: n.terminosUnicos(temas.replace(/[_-]/g, ' ')),
-        terminosRespuesta: n.terminosUnicos(p.respuesta_sencilla),
-        terminosBase: n.terminosUnicos(textoBase.replace(/[_-]/g, ' ')),
-      });
-      for (const c of citas) parrafosDe(c.id, c.textoLiteral);
-      [p.pregunta, ...(p.variantes ?? [])].forEach((texto, i) => {
-        const id = ProveedorVerificado.idFormulacion(p.id, i);
-        const terminos = n.terminosUnicos(texto);
-        if (terminos.length === 0) return;
-        formulaciones.set(id, { preguntaId: p.id, terminos });
-        documentos.push({ id, preguntaId: p.id, texto, temas, respuesta: p.respuesta_sencilla, base: textoBase });
-      });
-    }
-
-    this.preguntas = preguntas;
-    this.formulaciones = formulaciones;
-    this.descartadas = Object.freeze(descartadas);
-
-    this.indice = new MiniSearch({
-      idField: 'id',
-      fields: ['texto', 'temas', 'respuesta', 'base'],
-      storeFields: ['preguntaId'],
-      tokenize: (texto: string) => n.tokens(texto.replace(/[_-]/g, ' ')),
-      // Los términos ya salen normalizados del tokenizador.
-      processTerm: (termino: string) => termino,
-      searchOptions: {
-        boost: { texto: 3, temas: 1.5, respuesta: 1, base: 0.3 },
-        prefix: (termino: string) => termino.length >= 5,
-        fuzzy: (termino: string) => (termino.length >= 6 ? 0.2 : false),
-        combineWith: 'OR',
-      },
-    });
-    this.indice.addAll(documentos);
-
-    // Corpus del IDF: cada párrafo verificado de la base y cada respuesta con sus temas.
-    const corpus: string[][] = [];
-    for (const e of base.todas()) corpus.push(...parrafosDe(e.id, e.textoLiteral));
-    for (const p of preguntas.values()) corpus.push([...new Set([...p.terminosRespuesta, ...p.terminosTemas])]);
-    const df = new Map<string, number>();
-    for (const doc of corpus) {
-      for (const clave of new Set(doc.map(raizLigera))) df.set(clave, (df.get(clave) ?? 0) + 1);
-    }
-    this.df = df;
-    this.totalDocumentos = corpus.length;
-    this.parrafosPorEntrada = parrafosPorEntrada;
-
-    const vocabulario = new Set<string>();
-    for (const doc of corpus) doc.forEach((t) => vocabulario.add(t));
-    for (const f of formulaciones.values()) f.terminos.forEach((t) => vocabulario.add(t));
-    for (const p of preguntas.values()) {
-      [...p.terminosTemas, ...p.terminosRespuesta, ...p.terminosBase].forEach((t) => vocabulario.add(t));
-    }
-    this.vocabulario = [...vocabulario];
+    const indice = new ConstructorIndiceVerificado(base, this.normalizador).construir(json);
+    this.preguntas = indice.preguntas;
+    this.formulaciones = indice.formulaciones;
+    this.descartadas = indice.descartadas;
+    this.indice = indice.busqueda;
+    this.df = indice.df;
+    this.totalDocumentos = indice.totalDocumentos;
+    this.parrafosPorEntrada = indice.parrafosPorEntrada;
+    this.vocabulario = indice.vocabulario;
   }
 
   /** Ids de preguntas verificadas que no se indexaron (sin cita verificada o sin respuesta). */
