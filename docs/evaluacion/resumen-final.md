@@ -119,4 +119,4 @@ Fuente: `docs/evaluacion/salidas/bp-contar-poo.txt` (`npx tsx scripts/contar-poo
 
 ## 11. Control de versiones
 
-`git rev-list --count HEAD` dio **102** en `89340bb`. Este documento se agrega en el commit 103 y `docs/insumos-entrega-final.md` en el 104. Juan crea la etiqueta `v1.0.0` y hace el push; en esta sesión no se hizo push ni se creó la etiqueta.
+`git rev-list --count HEAD` dio **102** en `89340bb`. Este documento se agregó en el commit 103 (`90f00ac`), una corrección de `docs/alcance-final.md` en el 104 (`e991dfe`) y `docs/insumos-entrega-final.md` en el 105. Para la cifra al momento de etiquetar, Juan corre `git rev-list --count v1.0.0`. Juan crea la etiqueta `v1.0.0` y hace el push; en esta sesión no se hizo push ni se creó la etiqueta.
