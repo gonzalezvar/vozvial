@@ -81,9 +81,9 @@ Casos de prueba de `CalculadoraPlazos`, contando días hábiles desde el día si
 Si el texto verificado de la norma establece otro punto de partida o una regla distinta, se ajustan la clase, estas pruebas y los criterios CA-11.x, y se registra en `docs/refinamiento-historias.md`.
 
 ## Preguntas verificadas y banco de evaluación
-- `data/preguntas-verificadas.json`: unas 40 preguntas frecuentes. Cada una tiene variantes de cómo la diría un adulto mayor, una respuesta sencilla y `citas` (ids de la base).
+- `data/preguntas-verificadas.json`: 49 preguntas frecuentes (conteo de la lista `preguntas` el 2026-12-13). Cada una tiene variantes de cómo la diría un adulto mayor, una respuesta sencilla y `citas` (ids de la base).
   - Las respuestas las redacta el equipo y las contrasta con el texto literal.
-- `data/banco-evaluacion.json`: unas 60 preguntas **distintas** a las anteriores, para no evaluar con lo mismo que se entrenó. Incluye:
+- `data/banco-evaluacion.json`: 60 preguntas **distintas** a las anteriores, para no evaluar con lo mismo que se entrenó. Incluye:
   - 40 con artículo esperado;
   - 10 de tránsito sin sustento en la base, donde se espera abstención;
   - 10 fuera de tema.

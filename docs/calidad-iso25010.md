@@ -265,7 +265,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
    - Después de `npm audit fix` sin `--force` (commit `f59f664`): "20 moderate severity vulnerabilities".
    - Las 20 que quedan son de `glob` y `minimatch`, que vienen de jest y de `@expo/fingerprint`. Corregirlas exige jest@30 o expo@52, que rompen la app. No entran al bundle ni corren en el servidor.
 
-5. **OWASP Top 10 (2021).** La lista de `docs/seguridad.md`, sección 7, da 6 puntos cubiertos y 4 parciales: A02, A04, A06 y A09.
+5. **OWASP Top 10 (2021).** La lista de `docs/seguridad.md`, sección 7, da 5 puntos cubiertos y 5 parciales: A02, A04, A06, A08 y A09. A08 pasó a parcial el 2026-12-13 al comprobar que Railpack instala con `npm install` y no con `npm ci`.
 
 6. **Privacidad.** RNF-01: la petición a `/api/asistente` solo lleva el texto de la pregunta. Cumple (`e2e/rnf01-privacidad.spec.ts`).
 

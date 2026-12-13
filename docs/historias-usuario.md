@@ -191,8 +191,8 @@ Orden de uso, que también es el orden del documento y del video:
 
 ## Requisitos no funcionales que se verifican en la evaluación
 - **RNF-01 · Privacidad.** Al servidor solo viaja el texto de la pregunta. Se verifica con la pestaña Network de Playwright: la petición a `/api/asistente` no contiene nombre, ubicación ni audio.
-- **RNF-02 · Tiempo de respuesta.** En modo verificado, el p95 es menor a 1,5 s desde Vercel. Se mide en `npm run eval:asistente`.
-  - La meta de 4 s con LLM de la formulación queda pendiente de la PoC con el modelo en RunPod y se declara así.
+- **RNF-02 · Tiempo de respuesta.** En modo verificado, el p95 es menor a 1,5 s desde el despliegue publicado en Railway. Se mide con `npm run eval:asistente -- --url <despliegue>/api/asistente`.
+  - La meta de 4 s con LLM de la formulación se mide con el asistente con Claude, que es el modo que corre en producción; la PoC con un modelo en RunPod no se hizo. Se mide con `npm run eval:asistente -- --claude` (ver `docs/refinamiento-historias.md`, 2026-11-08 y 2026-12-13).
 - **RNF-03 · Precisión del asistente.** Sobre `data/banco-evaluacion.json` (construido por el equipo, con la respuesta esperada y el artículo esperado de cada pregunta), se miden:
   - citas pertinentes ≥ 95 %;
   - abstenciones correctas ≥ 90 %.

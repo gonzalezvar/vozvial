@@ -13,7 +13,7 @@ Corrí `npm audit --omit=dev` antes y después de corregir. La salida completa e
 
 ### Lo que corregí
 
-Apliqué `npm audit fix` sin `--force`, dos veces (commit `5f39338`). No cambió `package.json`. Solo actualizó `package-lock.json` dentro de los rangos que ya estaban declarados. Con eso quedaron resueltas:
+Apliqué `npm audit fix` sin `--force`, dos veces (commit `f59f664`). No cambió `package.json`. Solo actualizó `package-lock.json` dentro de los rangos que ya estaban declarados. Con eso quedaron resueltas:
 
 - `cross-spawn` (crítica);
 - `ws` (alta);
@@ -50,13 +50,13 @@ Las cabeceras ya existían en `vercel.json` y `scripts/servidor-e2e.ts` las leí
 2. `Cross-Origin-Opener-Policy`.
 3. Una prueba unitaria propia.
 
-### Qué cambié (commit `cf03627`)
+### Qué cambié (commit `094d14b`)
 
 - Creé la clase `CabecerasSeguridad` en `src/servidor/CabecerasSeguridad.ts`, que ahora es la única fuente de verdad:
   - `scripts/servidor-e2e.ts:18` la crea y `scripts/servidor-e2e.ts:29` la aplica a todas las respuestas, de la app y del API;
   - `vercel.json` tiene las mismas cabeceras, y la prueba "vercel.json tiene exactamente las mismas cabeceras que el servidor" de `tests/unit/servidor/CabecerasSeguridad.test.ts` falla si se desincronizan.
 - Agregué `frame-src 'self' blob:` (`src/servidor/CabecerasSeguridad.ts:40`) para el iframe del PDF.
-- Mantuve `object-src 'none'` (`src/servidor/CabecerasSeguridad.ts:41`). Lo comprobé con Google Chrome: el visor de PDF integrado abre dentro del iframe con `blob:` aunque `object-src` sea `'none'`. La prueba e2e lo verifica cuando se corre con Chrome (`e2e/seguridad-cabeceras.spec.ts:50`). Por eso la vista previa debe usar `<iframe>` y no `<object>` ni `<embed>`.
+- Mantuve `object-src 'none'` (`src/servidor/CabecerasSeguridad.ts:41`). Lo comprobé con Google Chrome: el visor de PDF integrado abre dentro del iframe con `blob:` aunque `object-src` sea `'none'`. La prueba e2e lo verifica cuando se corre con Chrome (`e2e/seguridad-cabeceras.spec.ts:52`). Por eso la vista previa debe usar `<iframe>` y no `<object>` ni `<embed>`.
 - Quité `blob:` de `script-src` (`src/servidor/CabecerasSeguridad.ts:33`). La app no lo usaba: tesseract.js carga su worker desde un archivo propio con `workerBlobURL: false` (`src/services/ServicioOCR.ts`), y la suite e2e completa pasó sin él (ver abajo).
 - Agregué `Cross-Origin-Opener-Policy: same-origin`.
 - Agregué a `Permissions-Policy` `payment=()`, `usb=()` y `browsing-topics=()`.
@@ -94,11 +94,11 @@ Lo que la CSP permite, y por qué:
 
 ## 3. Límites de peticiones
 
-- **API de datos.** `LimitadorPeticiones` (`src/servidor/LimitadorPeticiones.ts`) usa ventana fija por clave `cubeta|ip` y permite 30 peticiones por minuto por defecto (`src/servidor/configuracion.ts:65`). Se aplica en `src/servidor/rutas.ts:228`. Si se pasa el límite, responde 429 con `Retry-After`.
+- **API de datos.** `LimitadorPeticiones` (`src/servidor/LimitadorPeticiones.ts`) usa ventana fija por clave `cubeta|ip` y permite 30 peticiones por minuto por defecto (`src/servidor/configuracion.ts:17`, leído en `:76`). Se aplica en el método `limitar` de `src/servidor/rutas.ts:234`, que llama cada ruta (por ejemplo `:247`). Si se pasa el límite, responde 429 con `Retry-After`.
 - **Asistente.** `ControlConsumo` (`src/servidor/ControlConsumo.ts:26`) permite 10 preguntas por minuto y 100 por día por IP, más un cupo global de 300 al día. Solo cuenta en modo Claude (`api/asistente.ts:135`) y está probado en `tests/unit/servidor/ControlConsumo.test.ts`.
-- **Intentos de PIN.** Son 5 intentos fallidos por cuenta y luego un bloqueo de 5 minutos (`src/core/ControlIntentos.ts:20-21`). El servidor responde 423 cuando la cuenta está bloqueada (`src/servidor/cuentas/ServicioCuentasServidor.ts:121`).
+- **Intentos de PIN.** Son 5 intentos fallidos por cuenta y luego un bloqueo de 5 minutos (`src/core/ControlIntentos.ts:23-24`). El servidor responde 423 cuando la cuenta está bloqueada (`src/servidor/cuentas/ServicioCuentasServidor.ts:121`).
 
-### Fallo que encontré y corregí (commit `a2bb94b`)
+### Fallo que encontré y corregí (commit `c0b5c2e`)
 
 Detrás del proxy de Railway, la API de datos tomaba la **primera** entrada de `X-Forwarded-For`, y esa la escribe el propio cliente. Bastaba con cambiarla en cada petición para saltarse el límite por IP. El asistente ya usaba la última entrada, que es la que agrega el proxy.
 
@@ -118,33 +118,33 @@ El bloqueo por cuenta ya limitaba el ataque a un solo celular, pero no a muchos 
   - iteraciones entre un mínimo y 10 000 000 (línea 51);
   - IV de 12 bytes y tamaño máximo de los datos cifrados (líneas 72 y 77);
   - ids con alfabeto corto (línea 82), instantes ISO recortados a "ahora" (línea 88) y tipo MIME de audio o imagen (línea 98).
-- **Tamaño del cuerpo.** El servidor corta la lectura cuando se pasa del máximo y responde 413 (`src/servidor/rutas.ts:68-83`). El máximo es 1 MB para JSON y 8 MB por evidencia, con una cuota de 100 MB por cuenta (`src/servidor/configuracion.ts:66-68`).
-- **Token de sesión.** El token Bearer tiene formato fijo (`src/servidor/rutas.ts:115`).
+- **Tamaño del cuerpo.** El servidor corta la lectura cuando se pasa del máximo y responde 413 (`src/servidor/rutas.ts:74-92`). El máximo es 1 MB para JSON y 8 MB por evidencia, con una cuota de 100 MB por cuenta (`src/servidor/configuracion.ts:18-20`).
+- **Token de sesión.** El token Bearer tiene formato fijo (`src/servidor/rutas.ts:121`).
 - **Asistente.** Solo acepta `Content-Type: application/json` (415 si no, `api/asistente.ts:92`), solo el campo `pregunta` (`api/asistente.ts:48`) y como máximo 500 caracteres (`src/core/AsistenteNormativo.ts:11`).
 - **SQL.** Todas las consultas usan parámetros (`$1`, `$2`…), por ejemplo `src/servidor/bd/RepositorioSesiones.ts:8`. No hay SQL armado con plantillas: `grep -n '\${' src/servidor/bd/*.ts` no encuentra ninguna consulta interpolada.
 
 ## 5. Cifrado
 
-- **PIN local.** Se guarda como PBKDF2-SHA256 con 600 000 iteraciones (`src/core/DerivadorPBKDF2.ts:2` y `:34`) y sal de 16 bytes (`src/core/DerivadorPBKDF2.ts:4`). La clase es `ServicioCredenciales`.
-- **Datos.** Casos y evidencias se cifran con AES-GCM de 256 bits (`src/core/GestorClaves.ts:52`) y un IV aleatorio de 12 bytes en cada cifrado (`src/core/GestorClaves.ts:26` y `:127`).
-  - La clave de datos va envuelta con una clave derivada del PIN por PBKDF2 (`src/core/GestorClaves.ts:66`).
+- **PIN local.** Se guarda como PBKDF2-SHA256 con 600 000 iteraciones (`src/core/DerivadorPBKDF2.ts:2` y `:40`) y sal de 16 bytes (`src/core/DerivadorPBKDF2.ts:4`). La clase es `ServicioCredenciales`.
+- **Datos.** Casos y evidencias se cifran con AES-GCM de 256 bits (`src/core/GestorClaves.ts:55`) y un IV aleatorio de 12 bytes en cada cifrado (`LARGO_IV_BYTES`, `src/core/GestorClaves.ts:29`; uso en `:130`).
+  - La clave de datos va envuelta con una clave derivada del PIN por PBKDF2 (`src/core/GestorClaves.ts:69`).
   - `AlmacenCifrado` cifra cada caso antes de guardarlo en IndexedDB (`src/services/AlmacenCifrado.ts:114`).
 - **Servidor.** Nunca recibe el PIN, sino un verificador PBKDF2 (`src/core/DerivadorVerificador.ts:21`).
-  - Al verificador le aplica scrypt con N = 2^15, r = 8 y p = 1, con sal propia (`src/servidor/cuentas/CriptoServidor.ts:16` y `:38-42`), y lo compara en tiempo constante (`src/servidor/cuentas/CriptoServidor.ts:55`).
-  - Para un celular que no existe hace un trabajo ficticio equivalente y devuelve una sal falsa estable (HMAC con el secreto del servidor, `src/servidor/cuentas/CriptoServidor.ts:59` y `:67`). Así no revela quién tiene cuenta.
-  - De las sesiones guarda solo el SHA-256 de un token aleatorio de 32 bytes (`src/servidor/bd/RepositorioSesiones.ts:3` y `src/servidor/cuentas/CriptoServidor.ts:76-81`).
-- **Riesgo que queda (no corregido).** El PIN tiene 6 dígitos (`src/core/ValidadorRegistro.ts:39`), es decir, un millón de combinaciones, y el servidor guarda la clave de datos envuelta con el PIN (`clave_envuelta_pin`, `src/servidor/bd/migraciones.ts:26`). Quien robe la base de datos puede probar todos los PIN fuera de línea. Las 600 000 iteraciones lo hacen más lento, pero no lo impiden. Contra ataques en línea el bloqueo por intentos sí funciona.
+  - Al verificador le aplica scrypt con N = 2^15, r = 8 y p = 1, con sal propia (`src/servidor/cuentas/CriptoServidor.ts:18` y `:47-50`), y lo compara en tiempo constante (`src/servidor/cuentas/CriptoServidor.ts:63`).
+  - Para un celular que no existe hace un trabajo ficticio equivalente y devuelve una sal falsa estable (HMAC con el secreto del servidor, `src/servidor/cuentas/CriptoServidor.ts:68` y `:76`). Así no revela quién tiene cuenta.
+  - De las sesiones guarda solo el SHA-256 de un token aleatorio de 32 bytes (`src/servidor/bd/RepositorioSesiones.ts:3` y `src/servidor/cuentas/CriptoServidor.ts:21`, `:85` y `:89`).
+- **Riesgo que queda (no corregido).** El PIN tiene 6 dígitos (`src/core/ValidadorRegistro.ts:127`), es decir, un millón de combinaciones, y el servidor guarda la clave de datos envuelta con el PIN (`clave_envuelta_pin`, `src/servidor/bd/migraciones.ts:26`). Quien robe la base de datos puede probar todos los PIN fuera de línea. Las 600 000 iteraciones lo hacen más lento, pero no lo impiden. Contra ataques en línea el bloqueo por intentos sí funciona.
   - Para cerrarlo haría falta un "pimiento" del servidor o un protocolo como OPAQUE, y no lo alcancé a implementar.
-  - El código de recuperación sí tiene unos 59 bits de azar (`src/core/CodigoRecuperacion.ts:3`).
-- **Observación.** El servidor acepta registros con un mínimo de 1000 iteraciones (`src/servidor/configuracion.ts:63`) porque el build de e2e las usa. La app real usa 600 000. Un cliente modificado solo podría debilitar su propia cuenta. Se puede subir en Railway con `ITERACIONES_MINIMAS`.
+  - El código de recuperación sí tiene unos 59 bits de azar (`src/core/CodigoRecuperacion.ts:6`).
+- **Observación.** El servidor acepta registros con un mínimo de 1000 iteraciones (`src/servidor/configuracion.ts:16`) porque el build de e2e las usa. La app real usa 600 000. Un cliente modificado solo podría debilitar su propia cuenta. Se puede subir en Railway con `ITERACIONES_MINIMAS`.
 
 ## 6. Secretos
 
 - **Llave de Anthropic.** Solo la lee el servidor, desde el entorno (`src/servidor/ProveedorClaude.ts:226`). No hay ninguna variable `EXPO_PUBLIC_` con secretos.
 - **Logs.** No imprimen secretos ni preguntas:
   - el servidor solo informa el tipo de base y de dónde salió el secreto (`scripts/servidor-e2e.ts:25`);
-  - los errores de la API de datos muestran solo el nombre del error (`src/servidor/rutas.ts:433`);
-  - el asistente responde 500 sin detalles (`api/asistente.ts:109`).
+  - los errores de la API de datos muestran solo el nombre del error (`src/servidor/rutas.ts:439`);
+  - el asistente responde 500 sin detalles (`api/asistente.ts:111`).
 - **Bundle.** `scripts/verificar-bundle.ts` busca en el build web los marcadores `@anthropic-ai`, `api.anthropic.com`, `anthropic-version`, `sk-ant-`, `ANTHROPIC_API_KEY` y `<articulos>` (líneas 9-16). `npm run build:web` lo ejecuta siempre. Lo ejecuté sobre el build final:
 
 ```
@@ -161,9 +161,9 @@ Build revisado: 6 archivos .js sin rastros del SDK de Anthropic ni del prompt de
 | A02 Fallos criptográficos | Parcial | PBKDF2 600 000, AES-GCM 256, scrypt y HSTS (sección 5). Queda el riesgo de fuerza bruta fuera de línea del PIN si se roba la base (sección 5). |
 | A03 Inyección | Cubierto | SQL con parámetros (sección 4). Validación de cada campo (`src/servidor/validacion.ts`). CSP sin `eval` ni scripts en línea (`src/servidor/CabecerasSeguridad.ts:33`). |
 | A04 Diseño inseguro | Parcial | Cifrado de extremo a extremo y servidor que no puede leer los datos (`docs/bd.md`). La debilidad del PIN corto frente a la base robada es de diseño. |
-| A05 Configuración insegura | Cubierto | Cabeceras de la sección 2 con prueba unitaria y e2e. Sin listado de directorios (`scripts/servidor-e2e.ts:49`). Errores sin detalles internos (`src/servidor/rutas.ts:433`). |
-| A06 Componentes vulnerables | Parcial | `npm audit fix` aplicado (commit `5f39338`). Quedan 20 moderadas de herramientas de prueba y build sin ruta explotable (sección 1). |
-| A07 Fallos de autenticación | Cubierto | Bloqueo tras 5 intentos (`src/core/ControlIntentos.ts:20`). Límite por IP que ya no se salta con `X-Forwarded-For` (commit `a2bb94b`). Respuesta igual para celulares inexistentes (`src/servidor/cuentas/CriptoServidor.ts:59`). |
-| A08 Integridad de software y datos | Cubierto | Instalación con `npm ci` desde `package-lock.json` (`vercel.json`, `installCommand`). Sin scripts de terceros en la app (`connect-src 'self'` y `script-src 'self'`). AES-GCM autentica cada registro cifrado. |
+| A05 Configuración insegura | Cubierto | Cabeceras de la sección 2 con prueba unitaria y e2e. Sin listado de directorios (`scripts/servidor-e2e.ts:49`). Errores sin detalles internos (`src/servidor/rutas.ts:439`). |
+| A06 Componentes vulnerables | Parcial | `npm audit fix` aplicado (commit `f59f664`). Quedan 20 moderadas de herramientas de prueba y build sin ruta explotable (sección 1). |
+| A07 Fallos de autenticación | Cubierto | Bloqueo tras 5 intentos (`src/core/ControlIntentos.ts:23`). Límite por IP que ya no se salta con `X-Forwarded-For` (commit `c0b5c2e`). Respuesta igual para celulares inexistentes (`src/servidor/cuentas/CriptoServidor.ts:68` y `:76`). |
+| A08 Integridad de software y datos | Parcial | El despliegue es en Railway con Railpack (`railway.json`, `"builder": "RAILPACK"`), no en Vercel; `vercel.json` y su `installCommand: npm ci` ya no intervienen. `package-lock.json` se sube a Railway (`.railwayignore` no lo excluye), pero Railpack instala con `npm install` y no con `npm ci` (código de Railpack consultado el 2026-12-13: `core/providers/node/package_manager.go`, `installCmd := "npm install"`). `npm install` respeta el lockfile, pero puede reescribirlo si no coincide con `package.json`. Las variables documentadas del servicio (`README.md:511`) no incluyen `RAILPACK_NODE_NPM_INSTALL`; no lo comprobé en el panel de Railway. Para cerrarlo: definir `RAILPACK_NODE_NPM_INSTALL="npm ci"` en el servicio. Sin scripts de terceros en la app (`connect-src 'self'` y `script-src 'self'`). AES-GCM autentica cada registro cifrado. |
 | A09 Registro y monitoreo | Parcial | Se registran las caídas de Claude y del cupo (`src/servidor/ProveedorClaude.ts:262` y `:418`) sin el contenido de las preguntas. No hay alertas ni registro de intentos de acceso fallidos, por decisión de privacidad y por alcance. |
 | A10 SSRF | Cubierto | El servidor solo sale a Anthropic (SDK oficial) o a `LLM_BASE_URL`, que se lee del entorno (`src/core/ProveedorLLM.ts:113`). Ninguna URL viene del usuario. |

@@ -9,7 +9,7 @@ En este documento comparo lo que prometí en la formulación (actividad 2) con l
 - El PDF de la formulación no está en el repositorio. `docs/entregas/README.md:7` lo enlaza como `actividad-2-formulacion.pdf`, pero `ls docs/entregas` solo muestra `README.md`. Por eso la lista de compromisos de las secciones 1 a 3 es la que Juan copió de la formulación para esta comparación, no una cita que yo haya sacado del PDF.
 - Algunos compromisos sí aparecen citados en el repositorio, y coinciden con esa lista:
   - `docs/evaluacion/plazos-50-casos.md:3`: el motor "calcula sin error los plazos de 50 casos de prueba con festivos y fines de semana".
-  - `docs/historias-usuario.md:195`: "La meta de 4 s con LLM de la formulación queda pendiente de la PoC con el modelo en RunPod".
+  - `docs/historias-usuario.md:195`: "La meta de 4 s con LLM de la formulación". Hasta el 2026-12-13 esa línea decía que quedaba "pendiente de la PoC con el modelo en RunPod"; ahora dice que se mide con el asistente con Claude (`docs/refinamiento-historias.md`).
   - `CLAUDE.md:96`: sin conexión, la app ofrece lo que sí funciona. "Así quedó definido en la formulación".
   - `docs/base-normativa.md:3-6`: los vacíos que la docente señaló en la formulación (Ley 1801 fuera del objetivo, Ley 1843 ausente y la actualización de las multas).
 

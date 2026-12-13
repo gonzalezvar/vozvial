@@ -152,7 +152,7 @@ Lo que no hice, a propósito:
   }
   ```
 
-  La prueba `tests/unit/core/AsistenteNormativo.test.ts:64` comprueba que, sin esas variables, el modo es `verificado` y no se llama a la red. `docs/despliegue.md:114` indica no definirlas al desplegar. En `docs/historias-usuario.md:195`, la meta de 4 s con LLM queda declarada como pendiente de esa prueba de concepto.
+  La prueba `tests/unit/core/AsistenteNormativo.test.ts:64` comprueba que, sin esas variables, el modo es `verificado` y no se llama a la red. `docs/despliegue.md:114` indica no definirlas al desplegar. La prueba de concepto en RunPod no se hizo: desde el 2026-12-13, `docs/historias-usuario.md:195` dice que la meta de 4 s con LLM se mide con el asistente con Claude.
 - **Red de abogados.** No construí un directorio ni un contacto con abogados. Cuando el asistente no sabe algo, sugiere fuentes generales sin nombres, enlaces ni teléfonos (`src/core/ProveedorRespuesta.ts:10-11`, `SUGERENCIA_ABSTENCION`). `ValidadorRedaccion` descarta enlaces y teléfonos en las respuestas de Claude.
 - **Notificaciones push.** Los recordatorios de HU-12 se muestran dentro de la app al abrirla (CA-12.1 y CA-12.2 en `docs/historias-usuario.md:151-157`). No hay servicio de notificaciones ni `expo-notifications` en `package.json`. Así lo declara `README.md:133`.
 - **Un solo `ClienteApiBase` abstracto** para los dos clientes HTTP (`src/services/PeticionApi.ts:83`) en lugar de una librería de cliente HTTP.

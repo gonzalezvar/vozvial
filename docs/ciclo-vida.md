@@ -20,7 +20,7 @@ Este documento registra **lo que se hizo** en cada etapa del ciclo de vida del p
   - Los HTML crudos quedaron guardados en `data/fuentes/` para responder "¿de dónde sale esto?".
   - El texto literal se extrajo con scripts y no a mano.
   - Otros seis agentes, que buscaban errores a propósito, volvieron a descargar cada fuente y compararon palabra por palabra.
-  - Resultado: 39 entradas, 35 verificadas, 108 infracciones del art. 131, 11 parámetros (8 verificados), 45 preguntas verificadas y un banco de 60 preguntas (40 con sustento, 10 sin sustento, 10 fuera de tema).
+  - Resultado: 39 entradas, 35 verificadas, 108 infracciones del art. 131, 11 parámetros (9 verificados; los 2 sin verificar son `plazo_pago_reducido_50` y `plazo_pago_reducido_75`, contados en `data/normativa/parametros.json`), 45 preguntas verificadas y un banco de 60 preguntas (40 con sustento, 10 sin sustento, 10 fuera de tema).
   - Todo lo que quedó sin verificar está en `docs/pendientes-verificacion.md`.
 - **Decisiones:**
   - Las notas de vigencia de la fuente no van dentro de `texto_literal`; van en `notas`.
@@ -154,7 +154,7 @@ Este documento registra **lo que se hizo** en cada etapa del ciclo de vida del p
 - **Qué se hizo:**
   - `README.md` como manual técnico: estado por módulo con la matriz, diagramas Mermaid de capas, de clases y de secuencia, instalación y comandos, variables de entorno que el código lee de verdad, privacidad (qué se guarda, dónde y cómo se cifra), base normativa y limitaciones.
   - `docs/despliegue.md`: revisión previa, comandos de GitHub y Vercel, comprobaciones con `curl` y medición del p95 con `npm run eval:asistente -- --url`. **No se publicó nada**: lo publica Juan desde su cuenta. La función `api/asistente.ts` nunca se ha compilado en Vercel y RNF-02 sigue sin medir.
-  - `docs/guion-video.md`: recorrido criterio por criterio de los módulos 1, 3, 4 y 5 (unos 9,5 minutos). CA-10.2 se presenta como parcial.
+  - Guion del video: recorrido criterio por criterio de los módulos 1, 3, 4 y 5 (unos 9,5 minutos), con CA-10.2 presentado como parcial. Fue un documento de trabajo y se retiró del repositorio el 2026-11-08; no hay copia versionada.
   - `docs/insumos-documento.md`: clasificación del prototipo, lo real frente a lo simulado, resumen de este ciclo de vida, resultados con los números finales y la propuesta, no probada, del modo LLM y la transcripción en el servidor.
   - Scripts de orquestación usados con el asistente de programación con IA, guardados en `docs/prompts/`.
   - Limpieza de los builds y resultados aislados (`dist-*`, `test-results-*`, `.cache`).
@@ -186,7 +186,7 @@ Esta iteración volvió a pasar por las seis etapas, a partir de lo que dejó la
    - Con la app publicada, la cuenta vivía solo en un navegador: si el conductor cambiaba de celular o borraba los datos, perdía sus casos.
    - Las pantallas se veían como formularios sueltos y no había ayuda para quien abre la app por primera vez.
 2. **Diseño rápido.**
-   - Crítica de las pantallas anteriores y sistema visual "papel y petróleo" (`docs/diseno/critica.md` y `docs/diseno/sistema.md`): fondo cálido, un solo color de acción, terracota solo para urgencias e iconos propios.
+   - Crítica de las pantallas anteriores y sistema visual "papel y petróleo": fondo cálido, un solo color de acción, terracota solo para urgencias e iconos propios. La crítica y la descripción del sistema fueron documentos de trabajo y se retiraron del repositorio el 2026-11-08; el sistema visual que quedó está en el código del tema (`src/ui`).
    - Protocolo de la base de datos con cifrado de extremo a extremo (`docs/bd.md`), antes de escribir código.
 3. **Construcción.**
    - Asistente con Claude (`src/servidor/ProveedorClaude.ts`): toda la base verificada va en el system, la salida es JSON con citas, las citas se validan contra la base y `ValidadorRedaccion` revisa el texto. Si Claude falla, responde el modo verificado.
@@ -253,7 +253,7 @@ Trabajé en seis frentes en paralelo, cada uno en una rama propia, y después lo
    - Calidad: medir antes de cambiar, con tres scripts sobre la API del compilador de TypeScript (`medir-funciones`, `contar-jsdoc` y `contar-poo`), la regla `@typescript-eslint/naming-convention` en "error" y jscpd para duplicados.
 
 3. **Construcción.**
-   - HU-13 con TDD en un caso nuevo (exigir la dirección de notificación): prueba roja en `a8d19c7` (salida en `docs/evaluacion/tdd-rojo.txt`), implementación mínima y refactor sin cambio de comportamiento. Después, el contenido completo, el PDF carta con ajuste de líneas y "Página n de m", la pantalla con faltantes, "Ir a: <campo>", vista previa y descarga, la política de datos, "Acerca del prototipo", `docs/bd.md` y la sección 7 de `docs/pendientes-verificacion.md`.
+   - HU-13 con TDD en un caso nuevo (exigir la dirección de notificación): prueba roja en `f16f85c` (salida en `docs/evaluacion/tdd-rojo.txt`), implementación mínima y refactor sin cambio de comportamiento. Después, el contenido completo, el PDF carta con ajuste de líneas y "Página n de m", la pantalla con faltantes, "Ir a: <campo>", vista previa y descarga, la política de datos, "Acerca del prototipo", `docs/bd.md` y la sección 7 de `docs/pendientes-verificacion.md`.
    - HU-14: `ServicioExportacion`, `DescargaNavegador`, `AccionExportar` y el cableado en el detalle del caso. Al integrar, conecté `ServicioSolicitud` como fuente del PDF en `crearServicioExportacion()` (`src/state/servicios.ts`), así que el ZIP lleva `solicitud-audiencia.pdf` cuando el caso tiene los datos completos.
    - `e2e/hu04-accesibilidad.spec.ts`; el campo `advertencia` de `DerechoClave` con el recuadro "Ojo: la ley no lo aclara del todo"; `OpcionesPagoMulta` y la tarjeta del detalle del comparendo.
    - `scripts/generar-casos-plazos.ts`, `tests/fixtures/plazos-50-casos.json` y la prueba parametrizada; `PlanificadorEscenariosDemo` conectado a `semillaDemo.ts` sin cambiar el cifrado de extremo a extremo; `docs/usuarios-demo.md` regenerado con `--solo-doc`, sin tocar ninguna base.

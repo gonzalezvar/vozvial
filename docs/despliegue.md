@@ -23,7 +23,7 @@
   ```bash
   railway up --ci -m "resumen del cambio"
   ```
-  El código se sube desde el equipo local. El servicio no está conectado al repo de GitHub porque la app de Railway en GitHub no tiene acceso al repositorio privado. Si le das acceso en GitHub (Settings → Applications → Railway), se puede conectar para que cada push despliegue solo.
+  El código se sube desde el equipo local con `railway up --ci`. El repositorio `gonzalezvar/vozvial` es público desde el 2026-11-08, pero el servicio de Railway sigue sin fuente de GitHub: un push no despliega nada. Si algún día se conecta (en Railway, Settings → Source → Connect Repo), cada push a `main` desplegaría solo.
 - **Comprobación hecha:** `/`, `/entrar` y `/acerca` responden 200. Las cabeceras CSP y HSTS están presentes. `/api/asistente` responde con cita o abstención, rechaza campos extra con 400 y la consola del navegador no muestra errores.
 - **RNF-02 medido contra Railway:** `npm run eval:asistente -- --url https://vozvial-production.up.railway.app/api/asistente` da p50 98 ms y p95 119 ms con red (meta < 1,5 s). Ver `docs/evaluacion/asistente.md`.
 
