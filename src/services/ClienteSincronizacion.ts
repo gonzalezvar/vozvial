@@ -1,5 +1,6 @@
 import { CodificacionBase64 } from '../core/CodificacionBase64';
 import { ClienteApiBase, ErrorApiDatos, type OpcionesApi } from './PeticionApi';
+import type { PuertoSincronizacion } from './SincronizadorCasos';
 
 /** Caso cifrado tal como viaja: mismo { iv, datos } en base64 que guarda AlmacenCifrado en IndexedDB. */
 export interface CasoRemoto {
@@ -49,7 +50,7 @@ const CABECERAS = {
  * Cliente de /api/casos y /api/evidencias. Sube y baja solo datos ya cifrados en el dispositivo;
  * el servidor no tiene la clave. La estrategia (gana el mas reciente) esta en ResolvedorSincronizacion.
  */
-export class ClienteSincronizacion extends ClienteApiBase {
+export class ClienteSincronizacion extends ClienteApiBase implements PuertoSincronizacion {
   private readonly obtenerToken: () => string | null;
 
   constructor(opciones: OpcionesClienteSincronizacion) {

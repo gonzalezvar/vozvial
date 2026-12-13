@@ -3,7 +3,7 @@ import JSZip from 'jszip';
 import type { Caso } from '../core/Caso';
 import type { Evidencia } from '../core/Evidencia';
 
-/** Lee el contenido descifrado de una evidencia (RepositorioCasos cumple esta interfaz). */
+/** Lee el contenido descifrado de una evidencia (RepositorioCasos la implementa). */
 export interface LectorContenidoEvidencia {
   leerContenido(evidenciaId: string): Promise<Uint8Array>;
 }

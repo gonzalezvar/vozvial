@@ -1,6 +1,7 @@
 import { Caso, type DatosCaso } from '../core/Caso';
 import type { Evidencia } from '../core/Evidencia';
 import type { AlmacenCifrado } from './AlmacenCifrado';
+import type { LectorContenidoEvidencia } from './ServicioExportacion';
 import type { SincronizadorCasos } from './SincronizadorCasos';
 
 export type DatosNuevoCaso = Omit<DatosCaso, 'id' | 'creadoEn'> & { id?: string; creadoEn?: string };
@@ -23,7 +24,7 @@ export class ErrorSinSesion extends Error {
  * IndexedDB es la copia principal (Me pararon funciona sin internet). Si hay sesion con el
  * servidor, cada cambio se sube enseguida en segundo plano; si falla, queda pendiente.
  */
-export class RepositorioCasos {
+export class RepositorioCasos implements LectorContenidoEvidencia {
   constructor(
     private readonly almacen: AlmacenCifrado,
     private readonly obtenerClave: () => CryptoKey | null,

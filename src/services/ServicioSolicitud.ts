@@ -18,6 +18,7 @@ import {
 import { HuellaDigital } from '../core/HuellaDigital';
 import { ErrorParametroPlazo } from '../core/ParametrosPlazos';
 import { ServicioPDFSolicitud } from './ServicioPDFSolicitud';
+import type { FuentePDFSolicitud } from './ServicioExportacion';
 import { obtenerServicioPlazos, type ServicioPlazos } from './ServicioPlazos';
 
 /** Lee los bytes descifrados de una evidencia (audio o foto) por su id. */
@@ -46,7 +47,7 @@ export interface SolicitudGenerada {
  * del catálogo verificado y las normas de la base verificada, y dibuja el PDF.
  * Todo corre en el celular; nada de esto viaja al servidor.
  */
-export class ServicioSolicitud {
+export class ServicioSolicitud implements FuentePDFSolicitud {
   private readonly generador = new GeneradorSolicitud();
   private readonly huellas: HuellaDigital;
   private readonly fundamento: FundamentoSolicitud;
