@@ -4,6 +4,8 @@ import { expect, test, type Frame, type Page } from '@playwright/test';
 
 /** Origen del visor de PDF integrado de Google Chrome, que se abre dentro del iframe con el blob. */
 const URL_VISOR_PDF_CHROME = 'chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/';
+/** Espera máxima para que el iframe cargue el PDF o el navegador lo descargue. */
+const ESPERA_IFRAME_MS = 5000;
 
 /** PDF mínimo de una página, para simular la vista previa de la solicitud sin depender de otra pantalla. */
 const PDF_MINIMO = [
@@ -52,8 +54,12 @@ test('seguridad: con la CSP carga la app y funcionan wasm, workers de blob y el 
   await page.goto('/bienvenida');
   await expect(page.getByRole('heading', { name: 'VozVial' })).toBeVisible();
 
+  // Sin visor de PDF (chromium-headless-shell de Playwright, Android) el navegador no pinta el PDF en el
+  // iframe: lo baja como descarga y el evento load no llega. Esa descarga también prueba que la CSP dejó
+  // pedir el blob, porque una navegación bloqueada por frame-src no se descarga.
+  const descarga = page.waitForEvent('download', { timeout: ESPERA_IFRAME_MS }).catch(() => null);
   const resultado = await page.evaluate(
-    async ({ pdf, wasm }) => {
+    async ({ pdf, wasm, espera }) => {
       await WebAssembly.compile(new Uint8Array(wasm));
 
       const codigoWorker = URL.createObjectURL(new Blob(['postMessage("listo")'], { type: 'text/javascript' }));
@@ -66,20 +72,33 @@ test('seguridad: con la CSP carga la app y funcionan wasm, workers de blob y el 
       const urlPdf = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
       const iframe = document.createElement('iframe');
       iframe.title = 'Vista previa del PDF';
-      const cargado = new Promise<void>((resolve) => iframe.addEventListener('load', () => resolve()));
+      const cargado = new Promise<boolean>((resolve) => {
+        iframe.addEventListener('load', () => resolve(true));
+        setTimeout(() => resolve(false), espera);
+      });
       iframe.src = urlPdf;
       document.body.appendChild(iframe);
-      await cargado;
-      return { mensajeWorker, srcIframe: iframe.src };
+      const visor = (navigator as Navigator & { pdfViewerEnabled?: boolean }).pdfViewerEnabled === true;
+      return { mensajeWorker, srcIframe: iframe.src, cargado: await cargado, visor, urlPdf };
     },
-    { pdf: PDF_MINIMO, wasm: WASM_VACIO },
+    { pdf: PDF_MINIMO, wasm: WASM_VACIO, espera: ESPERA_IFRAME_MS },
   );
 
   expect(resultado.mensajeWorker).toBe('listo');
   expect(resultado.srcIframe).toMatch(/^blob:/);
+  expect(await violacionesCsp(page)).toEqual([]);
+  if (!resultado.visor) {
+    const archivo = await descarga;
+    expect(archivo?.url(), 'sin visor de PDF, el blob del iframe se descarga en vez de bloquearse').toBe(resultado.urlPdf);
+    test.info().annotations.push({
+      type: 'observado',
+      description: 'Este navegador no tiene visor de PDF: el iframe pidió el blob y el PDF se descargó sin violaciones de CSP.',
+    });
+    return;
+  }
+  expect(resultado.cargado, 'con visor de PDF el iframe debe cargar el blob').toBe(true);
   const marcoPdf = page.frames().find((f) => f.url().startsWith('blob:'));
   expect(marcoPdf, 'el iframe con el PDF debe navegar al blob y no a una página de error').toBeDefined();
-  expect(await violacionesCsp(page)).toEqual([]);
   expect(await violacionesCsp(marcoPdf!)).toEqual([]);
   // Solo Google Chrome trae el visor de PDF (una extensión interna); el chromium de Playwright no lo tiene.
   if (test.info().project.use.channel === 'chrome') {
