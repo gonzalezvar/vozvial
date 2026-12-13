@@ -175,6 +175,7 @@ export class SincronizadorCasos {
         await this.guardarEvidenciaDescargada(descargada);
         return true;
       } catch {
+        // Sin red o evidencia corrupta: false deja la evidencia pendiente para el siguiente intento.
         return false;
       }
     });
@@ -373,6 +374,7 @@ export class SincronizadorCasos {
       const texto = await this.gestor.descifrarTexto(clave, { iv: registro.iv, datos: registro.datos });
       return Caso.desdeJSON(JSON.parse(texto) as CasoJSON);
     } catch {
+      // Caso que no se puede descifrar o leer: se omite y el resto sigue.
       return null;
     }
   }

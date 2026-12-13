@@ -54,6 +54,7 @@ export class ServicioCredenciales {
       sal = CodificacionBase64.decodificar(credencial.sal);
       esperado = CodificacionBase64.decodificar(credencial.hash);
     } catch {
+      // Credencial guardada danada: verificar devuelve false en vez de lanzar (ver JSDoc).
       return false;
     }
     if (sal.length !== LARGO_SAL_BYTES || esperado.length !== BITS_HASH / 8) return false;

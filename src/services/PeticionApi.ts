@@ -156,6 +156,7 @@ export abstract class ClienteApiBase {
     try {
       datos = ((await respuesta.json()) as Record<string, unknown>) ?? {};
     } catch {
+      // Error sin cuerpo JSON (por ejemplo, de un proxy): se usa el mensaje generico.
       datos = {};
     }
     const codigo = typeof datos.error === 'string' ? datos.error : '';

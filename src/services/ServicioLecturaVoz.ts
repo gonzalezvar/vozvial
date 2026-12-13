@@ -46,6 +46,7 @@ export class ServicioLecturaVoz {
       });
       return true;
     } catch {
+      // Si el motor de voz falla al iniciar, se avisa con false y la pantalla sigue en texto.
       terminar();
       return false;
     }

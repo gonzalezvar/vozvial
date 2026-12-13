@@ -211,6 +211,7 @@ export class ProveedorLLM implements ProveedorRespuesta {
         const contenido = datos?.choices?.[0]?.message?.content;
         return typeof contenido === 'string' ? contenido : null;
       } catch {
+        // Red caida o respuesta ilegible: null hace que el asistente se abstenga en vez de inventar.
         return null;
       }
     })();
@@ -241,6 +242,7 @@ export function parsearSalida(contenido: string): { respuesta: string; citas: st
   try {
     datos = JSON.parse(sinBloque);
   } catch {
+    // El modelo no devolvio JSON: la respuesta se descarta y el asistente se abstiene.
     return null;
   }
   if (typeof datos !== 'object' || datos === null) return null;

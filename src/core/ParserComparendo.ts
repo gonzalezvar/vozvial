@@ -142,6 +142,7 @@ export class ParserComparendo {
           FechaCivil.desdeISO(valor);
           return true;
         } catch {
+          // FechaCivil lanza con fechas imposibles: el valor no tiene forma de fecha.
           return false;
         }
       case 'placa':
@@ -255,6 +256,7 @@ function crearFecha(anio: number, mes: number, dia: number): string | null {
   try {
     return FechaCivil.de(anio, mes, dia).aISO();
   } catch {
+    // Dia o mes imposibles (31 de febrero): el OCR leyo mal y esa fecha se descarta.
     return null;
   }
 }

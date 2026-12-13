@@ -88,6 +88,7 @@ export class ClienteAsistente {
     try {
       datos = await respuesta.json();
     } catch {
+      // Cuerpo que no es JSON: abajo se responde con el error del estado HTTP.
       datos = null;
     }
     if (!respuesta.ok) {

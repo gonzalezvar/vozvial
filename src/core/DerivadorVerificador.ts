@@ -76,6 +76,7 @@ export class DerivadorVerificador {
     try {
       return CodificacionBase64.decodificar(v.salAuth).length === LARGO_SAL_BYTES;
     } catch {
+      // Base64 mal formado: no son parametros validos.
       return false;
     }
   }

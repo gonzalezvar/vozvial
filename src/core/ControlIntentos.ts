@@ -92,6 +92,7 @@ export class ControlIntentos {
       try {
         datos = JSON.parse(json);
       } catch {
+        // Estado guardado ilegible: se empieza sin fallos, y el bloqueo sigue limitado por bloqueoMs.
         datos = null;
       }
     }

@@ -136,6 +136,7 @@ export class ProveedorVozWeb implements ProveedorVoz {
       try {
         reconocedor.start();
       } catch {
+        // start() puede lanzar (por ejemplo, InvalidStateError): se informa como fallo de escucha.
         error = new ErrorVoz('otro', MOTIVO_SIN_VOZ);
         terminar();
       }

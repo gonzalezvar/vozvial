@@ -37,6 +37,7 @@ export class PrioridadCasos {
       try {
         plazo = this.plazoDe(caso);
       } catch {
+        // Si el plazo de un caso no se puede calcular, se ordena como "sin plazo" y la lista no se rompe.
         plazo = null;
       }
       return { caso, plazo, grupo: this.grupo(caso, plazo) };

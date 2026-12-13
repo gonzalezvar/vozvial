@@ -138,6 +138,7 @@ export class GrabadorAudio {
         try {
           grabador.stop();
         } catch {
+          // stop() lanza si el grabador ya se detuvo: no hay nada mas que esperar.
           resolver();
         }
       });

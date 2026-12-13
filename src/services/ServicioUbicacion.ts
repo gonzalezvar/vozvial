@@ -50,6 +50,7 @@ export class ServicioUbicacion {
           { enableHighAccuracy: true, timeout: this.esperaMs, maximumAge: ANTIGUEDAD_MAXIMA_POSICION_MS },
         );
       } catch {
+        // Si la API de ubicacion lanza en vez de llamar al callback de error, el caso queda "Sin ubicacion".
         responder({ ubicacion: null, motivo: 'no_disponible' });
       }
     });
@@ -69,6 +70,7 @@ export class ServicioUbicacion {
         motivo: null,
       };
     } catch {
+      // GPS apagado o sin senal: el caso se crea igual, "Sin ubicacion".
       return { ubicacion: null, motivo: 'no_disponible' };
     }
   }
