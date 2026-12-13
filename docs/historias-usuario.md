@@ -55,14 +55,14 @@ Orden de uso, que también es el orden del documento y del video:
 ## Módulo 2 · Accesibilidad
 
 ### HU-04 · Ver y escuchar con comodidad
-*CA-04.1 y CA-04.2 pospuestos para la entrega final (ver `docs/refinamiento-historias.md`). CA-04.3 sí se evalúa en el prototipo.*
+*CA-04.3 se evaluó desde el prototipo; CA-04.1 y CA-04.2 se completaron en la entrega final (ver `docs/refinamiento-historias.md`, 2026-12-13).*
 
 **Como** adulto mayor, **quiero** agrandar la letra y escuchar lo que dice cada pantalla, **para** usar la app sin esforzar la vista.
 
 | Id | Criterio | Dado / Cuando / Entonces | Resultado esperado |
 |---|---|---|---|
-| CA-04.1 | Tamaño de letra (pospuesto para la entrega final) | Dado que estoy en Ajustes, cuando elijo "Grande" o "Muy grande", entonces toda la app cambia | Texto base de 18 / 22 / 26 px según la opción; la elección se conserva al volver a entrar |
-| CA-04.2 | Escuchar pantalla (pospuesto para la entrega final) | Dado que estoy en cualquier pantalla principal, cuando toco "Escuchar", entonces se lee el contenido | Lectura en español; el botón cambia a "Detener" |
+| CA-04.1 | Tamaño de letra | Dado que estoy en Ajustes, cuando elijo "Grande" o "Muy grande", entonces toda la app cambia | Texto base de 18 / 22 / 26 px según la opción; la elección se conserva al volver a entrar |
+| CA-04.2 | Escuchar pantalla | Dado que estoy en cualquier pantalla principal, cuando toco "Escuchar", entonces se lee el contenido | Lectura en español; el botón cambia a "Detener" |
 | CA-04.3 | Contraste y etiquetas | Dado cualquier pantalla principal, cuando se analiza con axe, entonces no hay violaciones serias ni críticas | Reporte de axe adjunto en la evaluación |
 
 ---
@@ -161,30 +161,30 @@ Orden de uso, que también es el orden del documento y del video:
 ## Módulo 6 · Documentos
 
 ### HU-13 · Generar la solicitud de audiencia
-*Pospuesta para la entrega final (ver `docs/refinamiento-historias.md`). Los criterios se conservan.*
+*Construida en la entrega final (ver `docs/refinamiento-historias.md`, 2026-12-13).*
 
 **Como** conductor que no está de acuerdo con el comparendo, **quiero** generar la solicitud de audiencia en PDF, **para** radicarla a tiempo.
 
 | Id | Criterio | Dado / Cuando / Entonces | Resultado esperado |
 |---|---|---|---|
-| CA-13.1 | Vista previa (pospuesto para la entrega final) | Dado un caso con comparendo completo, cuando toco "Generar solicitud", entonces veo la vista previa | PDF con mis datos, los del comparendo, la lista de evidencias y la norma citada |
-| CA-13.2 | Datos faltantes (pospuesto para la entrega final) | Dado que falta un dato obligatorio (por ejemplo, la cédula), cuando intento generar, entonces no se genera | La app dice qué falta y me lleva a completarlo |
-| CA-13.3 | Descarga (pospuesto para la entrega final) | Dado que reviso la vista previa, cuando toco "Descargar", entonces obtengo el PDF | Archivo `solicitud-audiencia-<numero>.pdf` |
+| CA-13.1 | Vista previa | Dado un caso con comparendo completo, cuando toco "Generar solicitud", entonces veo la vista previa | PDF con mis datos, los del comparendo, la lista de evidencias y la norma citada |
+| CA-13.2 | Datos faltantes | Dado que falta un dato obligatorio (por ejemplo, la cédula), cuando intento generar, entonces no se genera | La app dice qué falta (cédula, dirección de notificación, ciudad, organismo de tránsito, hechos o datos del comparendo) y me lleva a completarlo |
+| CA-13.3 | Descarga | Dado que reviso la vista previa, cuando toco "Descargar", entonces obtengo el PDF | Archivo `solicitud-audiencia-<numero>.pdf` |
 
 ---
 
 ## Módulo 7 · Historial y privacidad
 
 ### HU-14 · Mis casos
-*CA-14.1 y CA-14.4 se construyeron en el prototipo; CA-14.2 y CA-14.3 quedan para la entrega final (ver `docs/refinamiento-historias.md`). Los criterios se conservan.*
+*CA-14.1 y CA-14.4 se construyeron en el prototipo; CA-14.2 y CA-14.3 en la entrega final (ver `docs/refinamiento-historias.md`, 2026-12-13).*
 
 **Como** conductor, **quiero** ver todos mis casos ordenados por urgencia, y poder exportarlos o borrarlos, **para** tener el control de mi información.
 
 | Id | Criterio | Dado / Cuando / Entonces | Resultado esperado |
 |---|---|---|---|
 | CA-14.1 | Orden por urgencia | Dado que tengo varios casos, cuando abro "Mis casos", entonces aparecen primero los de plazo más próximo | Cada caso con estado y días restantes |
-| CA-14.2 | Exportar (pospuesto para la entrega final) | Dado un caso, cuando toco "Exportar", entonces descargo un archivo con el caso y sus evidencias | ZIP con JSON y archivos |
-| CA-14.3 | Borrar caso (pospuesto para la entrega final) | Dado un caso, cuando toco "Borrar" y confirmo, entonces se elimina de forma definitiva | El caso ya no aparece y sus datos ya no están en IndexedDB |
+| CA-14.2 | Exportar (refinado 2026-12-13, ver refinamiento) | Dado un caso, cuando toco "Exportar", entonces descargo un archivo con el caso y sus evidencias | ZIP `vozvial-caso-<numero>-<fecha>.zip` con `caso.json`, `evidencias/`, `LEEME.txt` y `solicitud-audiencia.pdf` si el caso tiene los datos completos; antes avisa que queda sin cifrar |
+| CA-14.3 | Borrar caso (refinado 2026-12-13, ver refinamiento) | Dado un caso, cuando toco "Borrar" y confirmo, entonces se elimina de forma definitiva | El caso ya no aparece y sus datos ya no están en IndexedDB ni en el servidor (solo queda una marca de borrado sin datos) |
 | CA-14.4 | Borrar todo (refinado 2026-11-08, ver refinamiento) | Dado que estoy en Ajustes, cuando elijo "Borrar todos mis datos" y confirmo con el PIN, entonces la app vuelve al estado inicial | Pantalla de bienvenida; IndexedDB vacío y la cuenta borrada del servidor |
 
 ---
