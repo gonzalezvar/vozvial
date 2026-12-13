@@ -11,6 +11,7 @@ export * from './FechaCivil';
 export * from './FestivosColombia';
 export * from './ParametrosPlazos';
 export * from './CalculadoraPlazos';
+export * from './OpcionesPagoMulta';
 
 // Seguridad
 export * from './CodificacionBase64';
