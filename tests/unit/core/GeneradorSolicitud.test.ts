@@ -70,6 +70,7 @@ describe('GeneradorSolicitud.faltantes', () => {
       { campo: 'nombre', mensaje: 'Falta tu nombre completo.' },
       { campo: 'cedula', mensaje: 'Falta tu número de cédula.' },
       { campo: 'celular', mensaje: 'Falta tu número de celular.' },
+      { campo: 'direccion', mensaje: 'Falta tu dirección para recibir notificaciones.' },
       { campo: 'numeroComparendo', mensaje: 'Falta el número del comparendo.' },
       { campo: 'fechaComparendo', mensaje: 'Falta la fecha del comparendo.' },
       { campo: 'codigoInfraccion', mensaje: 'Falta el código de la infracción.' },
@@ -82,9 +83,18 @@ describe('GeneradorSolicitud.faltantes', () => {
     expect(generador.faltantes(sinCedula)).toEqual([{ campo: 'cedula', mensaje: 'Falta tu número de cédula.' }]);
   });
 
+  it('exige la dirección para recibir notificaciones, aunque lo demás esté completo (CA-13.2)', () => {
+    const sinDireccion = casoCompleto().conConductor({ direccion: '' });
+    expect(generador.faltantes(sinDireccion)).toEqual([
+      { campo: 'direccion', mensaje: 'Falta tu dirección para recibir notificaciones.' },
+    ]);
+    const opciones = { normasCitadas: [normaPrueba], fechaElaboracion: f('2026-11-16') };
+    expect(() => generador.armarContenido(sinDireccion, opciones)).toThrow(ErrorSolicitudIncompleta);
+  });
+
   it('pide la fecha de notificación si el formulario dice fotodetección', () => {
     const faltan = generador.faltantes({
-      conductor: { nombre: 'Persona', cedula: '1.000.000.001', celular: '300 123 4567' },
+      conductor: { nombre: 'Persona', cedula: '1.000.000.001', celular: '300 123 4567', direccion: 'Calle 1' },
       comparendo: { numero: '123456', fecha: f('2026-11-13'), codigoInfraccion: 'c.2', tipo: 'fotodeteccion' },
     });
     expect(faltan).toEqual([{ campo: 'fechaNotificacion', mensaje: 'Falta la fecha en que recibiste la notificación.' }]);
@@ -92,7 +102,7 @@ describe('GeneradorSolicitud.faltantes', () => {
 
   it('revisa el formato de cédula, celular, correo y código', () => {
     const faltan = generador.faltantes({
-      conductor: { nombre: 'Persona', cedula: '12AB', celular: '2001234567', correo: 'sin-arroba' },
+      conductor: { nombre: 'Persona', cedula: '12AB', celular: '2001234567', direccion: 'Calle 1', correo: 'sin-arroba' },
       comparendo: { numero: '123456', fecha: f('2026-11-13'), codigoInfraccion: 'Z99', tipo: 'via' },
     });
     expect(faltan.map((x) => x.campo)).toEqual(['cedula', 'celular', 'correo', 'codigoInfraccion']);
@@ -167,7 +177,7 @@ describe('GeneradorSolicitud.armarContenido', () => {
       creadoEn: '2026-11-13T20:40:00Z',
       ubicacion: null,
       motivoSinUbicacion: 'no_disponible',
-      conductor: { nombre: 'Persona', cedula: '123456', celular: '3001234567' },
+      conductor: { nombre: 'Persona', cedula: '123456', celular: '3001234567', direccion: 'Calle 1' },
       comparendo: casoCompleto().comparendo,
     });
     const contenido = generador.armarContenido(caso, opciones);

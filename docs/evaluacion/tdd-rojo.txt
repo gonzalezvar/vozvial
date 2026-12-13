@@ -1,0 +1,64 @@
+FAIL core tests/unit/core/GeneradorSolicitud.test.ts
+  ● GeneradorSolicitud.faltantes › dice qué falta con mensajes sencillos (CA-13.2)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 0
+
+    @@ -10,14 +10,10 @@
+        Object {
+          "campo": "celular",
+          "mensaje": "Falta tu número de celular.",
+        },
+        Object {
+    -     "campo": "direccion",
+    -     "mensaje": "Falta tu dirección para recibir notificaciones.",
+    -   },
+    -   Object {
+          "campo": "numeroComparendo",
+          "mensaje": "Falta el número del comparendo.",
+        },
+        Object {
+          "campo": "fechaComparendo",
+
+      67 |   it('dice qué falta con mensajes sencillos (CA-13.2)', () => {
+      68 |     const caso = Caso.crear({ id: 'c', creadoEn: '2026-11-13T20:40:00Z', ubicacion: null, motivoSinUbicacion: 'denegada' });
+    > 69 |     expect(generador.faltantes(caso)).toEqual([
+         |                                       ^
+      70 |       { campo: 'nombre', mensaje: 'Falta tu nombre completo.' },
+      71 |       { campo: 'cedula', mensaje: 'Falta tu número de cédula.' },
+      72 |       { campo: 'celular', mensaje: 'Falta tu número de celular.' },
+
+      at Object.toEqual (tests/unit/core/GeneradorSolicitud.test.ts:69:39)
+
+  ● GeneradorSolicitud.faltantes › exige la dirección para recibir notificaciones, aunque lo demás esté completo (CA-13.2)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+    - Array [
+    -   Object {
+    -     "campo": "direccion",
+    -     "mensaje": "Falta tu dirección para recibir notificaciones.",
+    -   },
+    - ]
+    + Array []
+
+      86 |   it('exige la dirección para recibir notificaciones, aunque lo demás esté completo (CA-13.2)', () => {
+      87 |     const sinDireccion = casoCompleto().conConductor({ direccion: '' });
+    > 88 |     expect(generador.faltantes(sinDireccion)).toEqual([
+         |                                               ^
+      89 |       { campo: 'direccion', mensaje: 'Falta tu dirección para recibir notificaciones.' },
+      90 |     ]);
+      91 |     const opciones = { normasCitadas: [normaPrueba], fechaElaboracion: f('2026-11-16') };
+
+      at Object.toEqual (tests/unit/core/GeneradorSolicitud.test.ts:88:47)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 9 passed, 11 total
+Snapshots:   0 total
+Time:        0.814 s, estimated 1 s
+Ran all test suites matching tests/unit/core/GeneradorSolicitud.test.ts.
