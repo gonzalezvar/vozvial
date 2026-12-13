@@ -1,0 +1,1267 @@
+{
+  "descripcion": "Casos de prueba del motor de plazos. Las fechas límite las calculó un oráculo independiente (date-holidays + contador propio), no CalculadoraPlazos. Archivo generado: no editar a mano.",
+  "generadoPor": "scripts/generar-casos-plazos.ts",
+  "oraculo": {
+    "libreria": "date-holidays@3.40.1",
+    "pais": "CO",
+    "tiposDeFestivoUsados": [
+      "public"
+    ],
+    "regla": "El día hábil 1 es el día hábil siguiente a la fecha base. Se saltan sábados, domingos y festivos públicos.",
+    "diasExcluidosDeLosPlazos": [
+      "2026-07-09",
+      "2026-07-13",
+      "2027-07-09",
+      "2027-07-12",
+      "2028-07-09",
+      "2028-07-10"
+    ],
+    "motivoExclusion": "Ley 2578 de 2026 (9 de julio): la app lo deja en revisión jurídica; ningún caso cruza esas fechas."
+  },
+  "parametros": {
+    "fuente": "data/normativa/parametros.json",
+    "via": {
+      "id": "dias_habiles_via",
+      "diasHabiles": 5,
+      "puntoPartida": "dia_siguiente_evento",
+      "sustento": [
+        "L769-2002-art135",
+        "L769-2002-art136",
+        "L769-2002-art2"
+      ]
+    },
+    "fotodeteccion": {
+      "id": "dias_habiles_fotodeteccion",
+      "diasHabiles": 11,
+      "puntoPartida": "dia_siguiente_notificacion",
+      "sustento": [
+        "L1843-2017-art8"
+      ]
+    }
+  },
+  "festivosDelOraculo": {
+    "2026": [
+      {
+        "fecha": "2026-01-01",
+        "nombre": "Año Nuevo"
+      },
+      {
+        "fecha": "2026-01-12",
+        "nombre": "Día de los Reyes Magos"
+      },
+      {
+        "fecha": "2026-03-23",
+        "nombre": "San José"
+      },
+      {
+        "fecha": "2026-04-02",
+        "nombre": "Jueves Santo"
+      },
+      {
+        "fecha": "2026-04-03",
+        "nombre": "Viernes Santo"
+      },
+      {
+        "fecha": "2026-04-05",
+        "nombre": "Pascua"
+      },
+      {
+        "fecha": "2026-05-01",
+        "nombre": "Día del Trabajador"
+      },
+      {
+        "fecha": "2026-05-18",
+        "nombre": "Ascensión del Señor"
+      },
+      {
+        "fecha": "2026-06-08",
+        "nombre": "Corpus Christi"
+      },
+      {
+        "fecha": "2026-06-15",
+        "nombre": "Sagrado Corazón de Jesús"
+      },
+      {
+        "fecha": "2026-06-29",
+        "nombre": "San Pedro y San Pablo"
+      },
+      {
+        "fecha": "2026-07-13",
+        "nombre": "La virgen de Chiquinquirá"
+      },
+      {
+        "fecha": "2026-07-20",
+        "nombre": "Día de la Independencia"
+      },
+      {
+        "fecha": "2026-08-07",
+        "nombre": "Batalla de Boyacá"
+      },
+      {
+        "fecha": "2026-08-17",
+        "nombre": "Asunción"
+      },
+      {
+        "fecha": "2026-10-12",
+        "nombre": "Día de la Raza"
+      },
+      {
+        "fecha": "2026-11-02",
+        "nombre": "Todos los Santos"
+      },
+      {
+        "fecha": "2026-11-16",
+        "nombre": "Independencia de Cartagena"
+      },
+      {
+        "fecha": "2026-12-08",
+        "nombre": "La inmaculada concepción"
+      },
+      {
+        "fecha": "2026-12-25",
+        "nombre": "Navidad"
+      }
+    ],
+    "2027": [
+      {
+        "fecha": "2027-01-01",
+        "nombre": "Año Nuevo"
+      },
+      {
+        "fecha": "2027-01-11",
+        "nombre": "Día de los Reyes Magos"
+      },
+      {
+        "fecha": "2027-03-22",
+        "nombre": "San José"
+      },
+      {
+        "fecha": "2027-03-25",
+        "nombre": "Jueves Santo"
+      },
+      {
+        "fecha": "2027-03-26",
+        "nombre": "Viernes Santo"
+      },
+      {
+        "fecha": "2027-03-28",
+        "nombre": "Pascua"
+      },
+      {
+        "fecha": "2027-05-01",
+        "nombre": "Día del Trabajador"
+      },
+      {
+        "fecha": "2027-05-10",
+        "nombre": "Ascensión del Señor"
+      },
+      {
+        "fecha": "2027-05-31",
+        "nombre": "Corpus Christi"
+      },
+      {
+        "fecha": "2027-06-07",
+        "nombre": "Sagrado Corazón de Jesús"
+      },
+      {
+        "fecha": "2027-07-05",
+        "nombre": "San Pedro y San Pablo"
+      },
+      {
+        "fecha": "2027-07-12",
+        "nombre": "La virgen de Chiquinquirá"
+      },
+      {
+        "fecha": "2027-07-20",
+        "nombre": "Día de la Independencia"
+      },
+      {
+        "fecha": "2027-08-07",
+        "nombre": "Batalla de Boyacá"
+      },
+      {
+        "fecha": "2027-08-16",
+        "nombre": "Asunción"
+      },
+      {
+        "fecha": "2027-10-18",
+        "nombre": "Día de la Raza"
+      },
+      {
+        "fecha": "2027-11-01",
+        "nombre": "Todos los Santos"
+      },
+      {
+        "fecha": "2027-11-15",
+        "nombre": "Independencia de Cartagena"
+      },
+      {
+        "fecha": "2027-12-08",
+        "nombre": "La inmaculada concepción"
+      },
+      {
+        "fecha": "2027-12-25",
+        "nombre": "Navidad"
+      }
+    ],
+    "2028": [
+      {
+        "fecha": "2028-01-01",
+        "nombre": "Año Nuevo"
+      },
+      {
+        "fecha": "2028-01-10",
+        "nombre": "Día de los Reyes Magos"
+      },
+      {
+        "fecha": "2028-03-20",
+        "nombre": "San José"
+      },
+      {
+        "fecha": "2028-04-13",
+        "nombre": "Jueves Santo"
+      },
+      {
+        "fecha": "2028-04-14",
+        "nombre": "Viernes Santo"
+      },
+      {
+        "fecha": "2028-04-16",
+        "nombre": "Pascua"
+      },
+      {
+        "fecha": "2028-05-01",
+        "nombre": "Día del Trabajador"
+      },
+      {
+        "fecha": "2028-05-29",
+        "nombre": "Ascensión del Señor"
+      },
+      {
+        "fecha": "2028-06-19",
+        "nombre": "Corpus Christi"
+      },
+      {
+        "fecha": "2028-06-26",
+        "nombre": "Sagrado Corazón de Jesús"
+      },
+      {
+        "fecha": "2028-07-03",
+        "nombre": "San Pedro y San Pablo"
+      },
+      {
+        "fecha": "2028-07-10",
+        "nombre": "La virgen de Chiquinquirá"
+      },
+      {
+        "fecha": "2028-07-20",
+        "nombre": "Día de la Independencia"
+      },
+      {
+        "fecha": "2028-08-07",
+        "nombre": "Batalla de Boyacá"
+      },
+      {
+        "fecha": "2028-08-21",
+        "nombre": "Asunción"
+      },
+      {
+        "fecha": "2028-10-16",
+        "nombre": "Día de la Raza"
+      },
+      {
+        "fecha": "2028-11-06",
+        "nombre": "Todos los Santos"
+      },
+      {
+        "fecha": "2028-11-13",
+        "nombre": "Independencia de Cartagena"
+      },
+      {
+        "fecha": "2028-12-08",
+        "nombre": "La inmaculada concepción"
+      },
+      {
+        "fecha": "2028-12-25",
+        "nombre": "Navidad"
+      }
+    ]
+  },
+  "casos": [
+    {
+      "id": "V01",
+      "tipo": "via",
+      "categoria": "viernes",
+      "descripcion": "viernes 2026-11-06: semana sin festivos",
+      "entrada": {
+        "fechaComparendo": "2026-11-06"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-13",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V02",
+      "tipo": "via",
+      "categoria": "sabado",
+      "descripcion": "sábado 2026-11-07: evento en fin de semana",
+      "entrada": {
+        "fechaComparendo": "2026-11-07"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-13",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V03",
+      "tipo": "via",
+      "categoria": "domingo",
+      "descripcion": "domingo 2026-11-08: evento en fin de semana",
+      "entrada": {
+        "fechaComparendo": "2026-11-08"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-13",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V04",
+      "tipo": "via",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2026-11-13: víspera del puente de Independencia de Cartagena (lunes 16 nov)",
+      "entrada": {
+        "fechaComparendo": "2026-11-13"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-23",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "tipo": "via",
+      "categoria": "sabado",
+      "descripcion": "sábado 2026-11-14: sábado del puente de Independencia de Cartagena",
+      "entrada": {
+        "fechaComparendo": "2026-11-14"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-23",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "tipo": "via",
+      "categoria": "domingo",
+      "descripcion": "domingo 2026-11-15: domingo del puente de Independencia de Cartagena",
+      "entrada": {
+        "fechaComparendo": "2026-11-15"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-23",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "V07",
+      "tipo": "via",
+      "categoria": "evento_en_festivo",
+      "descripcion": "lunes 2026-11-16: evento el lunes festivo de Independencia de Cartagena",
+      "entrada": {
+        "fechaComparendo": "2026-11-16"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-11-23",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V08",
+      "tipo": "via",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2026-10-09: víspera del puente del Día de la Raza (lunes 12 oct)",
+      "entrada": {
+        "fechaComparendo": "2026-10-09"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-10-19",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Día de la Raza"
+        }
+      ]
+    },
+    {
+      "id": "V09",
+      "tipo": "via",
+      "categoria": "viernes",
+      "descripcion": "viernes 2026-12-04: el plazo cruza la Inmaculada Concepción (martes 8 dic)",
+      "entrada": {
+        "fechaComparendo": "2026-12-04"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-12-14",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-08",
+          "nombre": "La inmaculada concepción"
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "tipo": "via",
+      "categoria": "evento_en_festivo",
+      "descripcion": "martes 2026-12-08: evento el día de la Inmaculada Concepción",
+      "entrada": {
+        "fechaComparendo": "2026-12-08"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-12-15",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V11",
+      "tipo": "via",
+      "categoria": "fin_de_anio",
+      "descripcion": "viernes 2026-12-18: el plazo cruza Navidad 2026",
+      "entrada": {
+        "fechaComparendo": "2026-12-18"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2026-12-28",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Navidad"
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "tipo": "via",
+      "categoria": "fin_de_anio",
+      "descripcion": "jueves 2026-12-24: víspera de Navidad 2026",
+      "entrada": {
+        "fechaComparendo": "2026-12-24"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-01-04",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Navidad"
+        },
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "V13",
+      "tipo": "via",
+      "categoria": "fin_de_anio",
+      "descripcion": "jueves 2026-12-31: víspera de Año Nuevo 2027",
+      "entrada": {
+        "fechaComparendo": "2026-12-31"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-01-08",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "V14",
+      "tipo": "via",
+      "categoria": "sabado",
+      "descripcion": "sábado 2027-01-02: primer sábado de 2027; el plazo llega al puente de Reyes",
+      "entrada": {
+        "fechaComparendo": "2027-01-02"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-01-08",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V15",
+      "tipo": "via",
+      "categoria": "reyes_trasladado",
+      "descripcion": "miércoles 2027-01-06: 6 de enero de 2027: Reyes se pasa al lunes 11, así que este miércoles es hábil",
+      "entrada": {
+        "fechaComparendo": "2027-01-06"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-01-14",
+      "diaSemanaLimite": "jueves",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-01-11",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    },
+    {
+      "id": "V16",
+      "tipo": "via",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-01-08: víspera del puente de Reyes (lunes 11 ene 2027)",
+      "entrada": {
+        "fechaComparendo": "2027-01-08"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-01-18",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-01-11",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    },
+    {
+      "id": "V17",
+      "tipo": "via",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-03-19: 19 de marzo de 2027: San José se pasa al lunes 22; víspera del puente",
+      "entrada": {
+        "fechaComparendo": "2027-03-19"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-03-31",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-22",
+          "nombre": "San José"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "V18",
+      "tipo": "via",
+      "categoria": "semana_santa_2027",
+      "descripcion": "sábado 2027-03-20: sábado antes de Semana Santa 2027; el plazo cruza San José, Jueves y Viernes Santo",
+      "entrada": {
+        "fechaComparendo": "2027-03-20"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-03-31",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-22",
+          "nombre": "San José"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "V19",
+      "tipo": "via",
+      "categoria": "semana_santa_2027",
+      "descripcion": "miércoles 2027-03-24: miércoles santo, víspera de Jueves Santo 2027",
+      "entrada": {
+        "fechaComparendo": "2027-03-24"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-04-02",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "V20",
+      "tipo": "via",
+      "categoria": "semana_santa_2027",
+      "descripcion": "jueves 2027-03-25: evento el Jueves Santo 2027",
+      "entrada": {
+        "fechaComparendo": "2027-03-25"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-04-02",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "V21",
+      "tipo": "via",
+      "categoria": "semana_santa_2027",
+      "descripcion": "viernes 2027-03-26: evento el Viernes Santo 2027",
+      "entrada": {
+        "fechaComparendo": "2027-03-26"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-04-02",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V22",
+      "tipo": "via",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-05-07: víspera del puente de la Ascensión (lunes 10 may 2027)",
+      "entrada": {
+        "fechaComparendo": "2027-05-07"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-05-17",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-05-10",
+          "nombre": "Ascensión del Señor"
+        }
+      ]
+    },
+    {
+      "id": "V23",
+      "tipo": "via",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-05-28: víspera del puente de Corpus Christi (lunes 31 may 2027)",
+      "entrada": {
+        "fechaComparendo": "2027-05-28"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-06-08",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-05-31",
+          "nombre": "Corpus Christi"
+        },
+        {
+          "fecha": "2027-06-07",
+          "nombre": "Sagrado Corazón de Jesús"
+        }
+      ]
+    },
+    {
+      "id": "V24",
+      "tipo": "via",
+      "categoria": "fin_de_anio",
+      "descripcion": "viernes 2027-12-24: víspera de Navidad 2027 (sábado 25 dic)",
+      "entrada": {
+        "fechaComparendo": "2027-12-24"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2027-12-31",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "V25",
+      "tipo": "via",
+      "categoria": "fin_de_anio",
+      "descripcion": "viernes 2027-12-31: víspera de Año Nuevo 2028 (sábado 1 ene)",
+      "entrada": {
+        "fechaComparendo": "2027-12-31"
+      },
+      "significadoFechaBase": "fecha del comparendo entregado en la vía",
+      "diasHabiles": 5,
+      "fechaLimiteEsperada": "2028-01-07",
+      "diaSemanaLimite": "viernes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "F01",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2026-11-13: recibo en la víspera del puente de Independencia de Cartagena (CA-11.2)",
+      "entrada": {
+        "fechaRecibo": "2026-11-13"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-12-01",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "tipo": "fotodeteccion",
+      "categoria": "sabado",
+      "descripcion": "sábado 2026-11-14: recibo en sábado de puente",
+      "entrada": {
+        "fechaRecibo": "2026-11-14"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-12-01",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "tipo": "fotodeteccion",
+      "categoria": "domingo",
+      "descripcion": "domingo 2026-11-15: recibo en domingo de puente",
+      "entrada": {
+        "fechaRecibo": "2026-11-15"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-12-01",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2026-10-30: víspera del puente de Todos los Santos (lunes 2 nov); el plazo cruza también el 16 nov",
+      "entrada": {
+        "fechaRecibo": "2026-10-30"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-11-18",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-11-02",
+          "nombre": "Todos los Santos"
+        },
+        {
+          "fecha": "2026-11-16",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2026-10-09: víspera del puente del Día de la Raza (lunes 12 oct)",
+      "entrada": {
+        "fechaRecibo": "2026-10-09"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-10-27",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-10-12",
+          "nombre": "Día de la Raza"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "tipo": "fotodeteccion",
+      "categoria": "viernes",
+      "descripcion": "viernes 2026-12-04: el plazo cruza la Inmaculada Concepción",
+      "entrada": {
+        "fechaRecibo": "2026-12-04"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-12-22",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-08",
+          "nombre": "La inmaculada concepción"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "tipo": "fotodeteccion",
+      "categoria": "fin_de_anio",
+      "descripcion": "viernes 2026-12-18: el plazo cruza Navidad y Año Nuevo",
+      "entrada": {
+        "fechaRecibo": "2026-12-18"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-01-06",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Navidad"
+        },
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "tipo": "fotodeteccion",
+      "categoria": "sabado",
+      "descripcion": "sábado 2026-12-19: recibo en sábado antes de Navidad",
+      "entrada": {
+        "fechaRecibo": "2026-12-19"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-01-06",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Navidad"
+        },
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "tipo": "fotodeteccion",
+      "categoria": "domingo",
+      "descripcion": "domingo 2026-12-20: recibo en domingo antes de Navidad",
+      "entrada": {
+        "fechaRecibo": "2026-12-20"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-01-06",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Navidad"
+        },
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "tipo": "fotodeteccion",
+      "categoria": "fin_de_anio",
+      "descripcion": "jueves 2026-12-24: recibo en la víspera de Navidad; el plazo llega al puente de Reyes",
+      "entrada": {
+        "fechaRecibo": "2026-12-24"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-01-13",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-12-25",
+          "nombre": "Navidad"
+        },
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        },
+        {
+          "fecha": "2027-01-11",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "tipo": "fotodeteccion",
+      "categoria": "fin_de_anio",
+      "descripcion": "jueves 2026-12-31: recibo en la víspera de Año Nuevo; el plazo cruza Año Nuevo y Reyes (lunes 11 ene)",
+      "entrada": {
+        "fechaRecibo": "2026-12-31"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-01-19",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-01-01",
+          "nombre": "Año Nuevo"
+        },
+        {
+          "fecha": "2027-01-11",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "tipo": "fotodeteccion",
+      "categoria": "reyes_trasladado",
+      "descripcion": "viernes 2027-01-08: víspera del puente de Reyes 2027",
+      "entrada": {
+        "fechaRecibo": "2027-01-08"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-01-26",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-01-11",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "tipo": "fotodeteccion",
+      "categoria": "reyes_trasladado",
+      "descripcion": "viernes 2026-01-09: víspera del puente de Reyes 2026 (lunes 12 ene); el plazo no llega a San José",
+      "entrada": {
+        "fechaRecibo": "2026-01-09"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2026-01-27",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2026-01-12",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "tipo": "fotodeteccion",
+      "categoria": "semana_santa_2027",
+      "descripcion": "viernes 2027-03-12: el plazo cruza San José (lunes 22 mar), Jueves y Viernes Santo 2027",
+      "entrada": {
+        "fechaRecibo": "2027-03-12"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-04-01",
+      "diaSemanaLimite": "jueves",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-22",
+          "nombre": "San José"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-03-19: víspera del puente de San José 2027, antes de Semana Santa",
+      "entrada": {
+        "fechaRecibo": "2027-03-19"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-04-08",
+      "diaSemanaLimite": "jueves",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-22",
+          "nombre": "San José"
+        },
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "tipo": "fotodeteccion",
+      "categoria": "semana_santa_2027",
+      "descripcion": "miércoles 2027-03-24: recibo el miércoles santo 2027",
+      "entrada": {
+        "fechaRecibo": "2027-03-24"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-04-12",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-25",
+          "nombre": "Jueves Santo"
+        },
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "tipo": "fotodeteccion",
+      "categoria": "semana_santa_2027",
+      "descripcion": "jueves 2027-03-25: recibo el Jueves Santo 2027",
+      "entrada": {
+        "fechaRecibo": "2027-03-25"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-04-12",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-03-26",
+          "nombre": "Viernes Santo"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "tipo": "fotodeteccion",
+      "categoria": "sabado",
+      "descripcion": "sábado 2027-03-27: recibo el sábado santo 2027",
+      "entrada": {
+        "fechaRecibo": "2027-03-27"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-04-12",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "F19",
+      "tipo": "fotodeteccion",
+      "categoria": "domingo",
+      "descripcion": "domingo 2027-03-28: recibo el domingo de Pascua 2027",
+      "entrada": {
+        "fechaRecibo": "2027-03-28"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-04-12",
+      "diaSemanaLimite": "lunes",
+      "festivosSaltados": []
+    },
+    {
+      "id": "F20",
+      "tipo": "fotodeteccion",
+      "categoria": "viernes",
+      "descripcion": "viernes 2027-04-30: el 1 de mayo cae sábado y el plazo cruza la Ascensión (lunes 10 may)",
+      "entrada": {
+        "fechaRecibo": "2027-04-30"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-05-18",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-05-10",
+          "nombre": "Ascensión del Señor"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "tipo": "fotodeteccion",
+      "categoria": "viernes",
+      "descripcion": "viernes 2027-06-04: 4 de junio de 2027: Sagrado Corazón se pasa al lunes 7",
+      "entrada": {
+        "fechaRecibo": "2027-06-04"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-06-22",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-06-07",
+          "nombre": "Sagrado Corazón de Jesús"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-08-13: víspera del puente de la Asunción (15 ago cae domingo, pasa al lunes 16)",
+      "entrada": {
+        "fechaRecibo": "2027-08-13"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-08-31",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-08-16",
+          "nombre": "Asunción"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-10-15: víspera del puente del Día de la Raza (lunes 18 oct 2027)",
+      "entrada": {
+        "fechaRecibo": "2027-10-15"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-11-03",
+      "diaSemanaLimite": "miércoles",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-10-18",
+          "nombre": "Día de la Raza"
+        },
+        {
+          "fecha": "2027-11-01",
+          "nombre": "Todos los Santos"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "tipo": "fotodeteccion",
+      "categoria": "vispera_puente",
+      "descripcion": "viernes 2027-11-12: víspera del puente de Independencia de Cartagena (lunes 15 nov 2027)",
+      "entrada": {
+        "fechaRecibo": "2027-11-12"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2027-11-30",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2027-11-15",
+          "nombre": "Independencia de Cartagena"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "tipo": "fotodeteccion",
+      "categoria": "fin_de_anio",
+      "descripcion": "viernes 2027-12-24: el plazo cruza Año Nuevo 2028 (sábado) y Reyes 2028 (lunes 10 ene)",
+      "entrada": {
+        "fechaRecibo": "2027-12-24"
+      },
+      "significadoFechaBase": "fecha de recibo del comparendo de fotodetección",
+      "diasHabiles": 11,
+      "fechaLimiteEsperada": "2028-01-11",
+      "diaSemanaLimite": "martes",
+      "festivosSaltados": [
+        {
+          "fecha": "2028-01-10",
+          "nombre": "Día de los Reyes Magos"
+        }
+      ]
+    }
+  ]
+}
