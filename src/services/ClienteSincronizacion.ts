@@ -64,13 +64,10 @@ export class ClienteSincronizacion extends ClienteApiBase {
   }
 
   /** null si el servidor no tiene ese caso. */
-  async obtenerCaso(id: string): Promise<CasoRemoto | null> {
-    try {
-      return await this.peticionJson<CasoRemoto>({ metodo: 'GET', ruta: `/api/casos/${encodeURIComponent(id)}`, token: this.token() });
-    } catch (error) {
-      if (error instanceof ErrorApiDatos && error.causa === 'no_encontrado') return null;
-      throw error;
-    }
+  obtenerCaso(id: string): Promise<CasoRemoto | null> {
+    return this.nuloSiNoExiste(
+      this.peticionJson<CasoRemoto>({ metodo: 'GET', ruta: `/api/casos/${encodeURIComponent(id)}`, token: this.token() }),
+    );
   }
 
   /**
@@ -113,13 +110,10 @@ export class ClienteSincronizacion extends ClienteApiBase {
 
   /** null si el servidor no tiene esa evidencia. */
   async bajarEvidencia(id: string): Promise<EvidenciaDescargada | null> {
-    let respuesta: Response;
-    try {
-      respuesta = await this.peticion({ metodo: 'GET', ruta: `/api/evidencias/${encodeURIComponent(id)}`, token: this.token() });
-    } catch (error) {
-      if (error instanceof ErrorApiDatos && error.causa === 'no_encontrado') return null;
-      throw error;
-    }
+    const respuesta = await this.nuloSiNoExiste(
+      this.peticion({ metodo: 'GET', ruta: `/api/evidencias/${encodeURIComponent(id)}`, token: this.token() }),
+    );
+    if (!respuesta) return null;
     const datos = new Uint8Array(await respuesta.arrayBuffer());
     const h = respuesta.headers;
     return {

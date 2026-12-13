@@ -48,6 +48,17 @@ describe('DerivadorVerificador', () => {
     await expect(derivador.verificadorPin('RSENDEMA4827', parametros)).resolves.not.toBe(conGuiones);
   });
 
+  it('verificadoresRegistro usa una sal nueva y los mismos parametros para PIN y codigo', async () => {
+    const v = await derivador.verificadoresRegistro('482915', 'rsen-dema-4827', ITERACIONES);
+    const parametros = { salAuth: v.salAuth, iteraciones: v.iteraciones };
+    expect(v.iteraciones).toBe(ITERACIONES);
+    await expect(derivador.verificadorPin('482915', parametros)).resolves.toBe(v.verificadorPin);
+    await expect(derivador.verificadorCodigo('RSENDEMA4827', parametros)).resolves.toBe(v.verificadorCodigo);
+    const otro = await derivador.verificadoresRegistro('482915', 'rsen-dema-4827', ITERACIONES);
+    expect(otro.salAuth).not.toBe(v.salAuth);
+    expect(JSON.stringify(v)).not.toContain('482915');
+  });
+
   it('rechaza parametros invalidos', async () => {
     expect(DerivadorVerificador.esParametros({ salAuth: 'corta', iteraciones: 10 })).toBe(false);
     expect(DerivadorVerificador.esParametros({ salAuth: derivador.generarSal(), iteraciones: 0 })).toBe(false);

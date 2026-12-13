@@ -17,6 +17,12 @@ export interface ParametrosAutenticacion {
   iteraciones: number;
 }
 
+/** Parametros nuevos y los dos verificadores que se mandan al registrar una cuenta. */
+export interface VerificadoresRegistro extends ParametrosAutenticacion {
+  verificadorPin: string;
+  verificadorCodigo: string;
+}
+
 /**
  * Deriva el verificador de autenticacion que viaja al servidor: PBKDF2-SHA256(prefijo + secreto, sal_auth).
  * Es distinto de la clave que envuelve la clave de datos (GestorClaves usa otra sal y sin prefijo),
@@ -47,6 +53,19 @@ export class DerivadorVerificador {
   /** Verificador del codigo de recuperacion. Normaliza el codigo: "abcd-efgh-jkmn" y "ABCDEFGHJKMN" dan lo mismo. */
   verificadorCodigo(codigo: string, parametros: ParametrosAutenticacion): Promise<string> {
     return this.derivar(DOMINIO_CODIGO + CodigoRecuperacion.normalizar(codigo), parametros);
+  }
+
+  /**
+   * Para registrar una cuenta: sal nueva y verificadores del PIN y del codigo con los mismos
+   * parametros. Lo usan el registro al crear la cuenta y el registro posterior con secretos.
+   */
+  async verificadoresRegistro(pin: string, codigo: string, iteraciones?: number): Promise<VerificadoresRegistro> {
+    const parametros = this.nuevosParametros(iteraciones);
+    const [verificadorPin, verificadorCodigo] = await Promise.all([
+      this.verificadorPin(pin, parametros),
+      this.verificadorCodigo(codigo, parametros),
+    ]);
+    return { ...parametros, verificadorPin, verificadorCodigo };
   }
 
   static esParametros(valor: unknown): valor is ParametrosAutenticacion {

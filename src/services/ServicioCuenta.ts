@@ -236,22 +236,10 @@ export class ServicioCuenta {
    */
   private async registrarAlCrear(datos: DatosRegistroInicial): Promise<RegistroInicial> {
     if (!this.remoto) return { sesion: null, respaldo: 'solo_local' };
-    const parametros = this.derivador.nuevosParametros(datos.claveEnvueltaPin.iteraciones);
-    const [verificadorPin, verificadorCodigo] = await Promise.all([
-      this.derivador.verificadorPin(datos.pin, parametros),
-      this.derivador.verificadorCodigo(datos.codigo, parametros),
-    ]);
+    const { pin, codigo, ...material } = datos;
+    const verificadores = await this.derivador.verificadoresRegistro(pin, codigo, material.claveEnvueltaPin.iteraciones);
     try {
-      const sesion = await this.remoto.registrar({
-        celular: datos.celular,
-        salAuth: parametros.salAuth,
-        iteraciones: parametros.iteraciones,
-        verificadorPin,
-        verificadorCodigo,
-        claveEnvueltaPin: datos.claveEnvueltaPin,
-        claveEnvueltaCodigo: datos.claveEnvueltaCodigo,
-        perfilCifrado: datos.perfilCifrado,
-      });
+      const sesion = await this.remoto.registrar({ ...material, ...verificadores });
       return { sesion, servidor: { estado: 'registrada' }, respaldo: 'servidor' };
     } catch (error) {
       const causa = causaDe(error);
@@ -261,7 +249,15 @@ export class ServicioCuenta {
       if (!causa || !CAUSAS_SIN_SERVIDOR.has(causa)) throw error;
       return {
         sesion: null,
-        servidor: { estado: 'pendiente', registroPendiente: { ...parametros, verificadorCodigo } },
+        servidor: {
+          estado: 'pendiente',
+          // Sin el verificador del PIN: al entrar con internet se vuelve a derivar del PIN que se escriba.
+          registroPendiente: {
+            salAuth: verificadores.salAuth,
+            iteraciones: verificadores.iteraciones,
+            verificadorCodigo: verificadores.verificadorCodigo,
+          },
+        },
         respaldo: 'pendiente',
       };
     }

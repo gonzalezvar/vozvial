@@ -127,21 +127,13 @@ export class ClienteCuentas extends ClienteApiBase {
 
   /** Registra en el servidor una cuenta ya creada en el dispositivo (ServicioCuenta.crearCuenta). */
   async registrarConSecretos(datos: DatosRegistroConSecretos): Promise<SesionRemota> {
-    const parametros = this.derivador.nuevosParametros(datos.iteraciones ?? datos.claveEnvueltaPin.iteraciones);
-    const [verificadorPin, verificadorCodigo] = await Promise.all([
-      this.derivador.verificadorPin(datos.pin, parametros),
-      this.derivador.verificadorCodigo(datos.codigo, parametros),
-    ]);
-    return this.registrar({
-      celular: datos.celular,
-      salAuth: parametros.salAuth,
-      iteraciones: parametros.iteraciones,
-      verificadorPin,
-      verificadorCodigo,
-      claveEnvueltaPin: datos.claveEnvueltaPin,
-      claveEnvueltaCodigo: datos.claveEnvueltaCodigo,
-      perfilCifrado: datos.perfilCifrado,
-    });
+    const { pin, codigo, iteraciones, ...material } = datos;
+    const verificadores = await this.derivador.verificadoresRegistro(
+      pin,
+      codigo,
+      iteraciones ?? material.claveEnvueltaPin.iteraciones,
+    );
+    return this.registrar({ ...material, ...verificadores });
   }
 
   /** Pide los parametros, deriva el verificador del PIN y entra. */

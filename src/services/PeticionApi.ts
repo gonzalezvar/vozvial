@@ -138,6 +138,16 @@ export abstract class ClienteApiBase {
     }
   }
 
+  /** Devuelve null si el servidor responde que el recurso no existe; cualquier otro error sigue. */
+  protected async nuloSiNoExiste<T>(operacion: Promise<T>): Promise<T | null> {
+    try {
+      return await operacion;
+    } catch (error) {
+      if (error instanceof ErrorApiDatos && error.causa === 'no_encontrado') return null;
+      throw error;
+    }
+  }
+
   private static async error(respuesta: Response): Promise<ErrorApiDatos> {
     let datos: Record<string, unknown> = {};
     try {

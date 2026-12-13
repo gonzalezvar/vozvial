@@ -9,10 +9,15 @@ class ClienteDePrueba extends ClienteApiBase {
   enviar(ruta: string, json: unknown): Promise<Response> {
     return this.peticion({ metodo: 'POST', ruta, json });
   }
+
+  leerOpcional<T>(ruta: string): Promise<T | null> {
+    return this.nuloSiNoExiste(this.peticionJson<T>({ metodo: 'GET', ruta }));
+  }
 }
 
 const ESTADO_OK = 200;
 const ESTADO_NO_AUTORIZADO = 401;
+const ESTADO_NO_ENCONTRADO = 404;
 const ESTADO_ERROR_INTERNO = 500;
 const ESTADO_PUERTA_ENLACE = 502;
 const TIEMPO_MAXIMO_CORTO_MS = 5;
@@ -89,6 +94,20 @@ describe('ClienteApiBase (abstracta, probada con una subclase)', () => {
 
     expect((await capturarError(desconocido.leer('/x'))).causa).toBe('servidor');
     expect((await capturarError(ilegible.leer('/x'))).causa).toBe('servidor');
+  });
+
+  test('nuloSiNoExiste convierte no_encontrado en null y deja pasar los demas errores', async () => {
+    const noExiste = new ClienteDePrueba({
+      fetch: async () => respuestaJson(ESTADO_NO_ENCONTRADO, { error: 'no_encontrado', mensaje: 'No está.' }),
+      enLinea: () => true,
+    });
+    const caido = new ClienteDePrueba({
+      fetch: async () => respuestaJson(ESTADO_ERROR_INTERNO, { error: 'bd_no_disponible' }),
+      enLinea: () => true,
+    });
+
+    await expect(noExiste.leerOpcional('/api/casos/x')).resolves.toBeNull();
+    expect((await capturarError(caido.leerOpcional('/api/casos/x'))).causa).toBe('bd_no_disponible');
   });
 
   test('si el servidor no responde a tiempo falla con tiempo_agotado', async () => {
