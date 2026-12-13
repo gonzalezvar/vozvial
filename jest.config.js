@@ -3,8 +3,12 @@
 // SDK de Anthropic) también corre en Node; el resto usa el entorno de jest-expo.
 const presetExpo = require('jest-expo/jest-preset');
 
+// Los worktrees locales en .claude/ repiten package.json y confunden al mapa de modulos.
+const ignorarLocales = ['<rootDir>/.claude/'];
+
 const comun = {
   preset: 'jest-expo',
+  modulePathIgnorePatterns: ignorarLocales,
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },
@@ -24,6 +28,7 @@ module.exports = {
       displayName: 'servidor',
       testEnvironment: 'node',
       moduleNameMapper: comun.moduleNameMapper,
+      modulePathIgnorePatterns: ignorarLocales,
       testMatch: ['<rootDir>/tests/unit/servidor/**/*.test.ts?(x)'],
       transform: {
         // PGlite (Postgres en proceso) se transforma para cambiar sus import() por require.
