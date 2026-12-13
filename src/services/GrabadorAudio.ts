@@ -84,6 +84,7 @@ export class GrabadorAudio {
     const disponible = GrabadorAudio.disponible();
     if (!disponible.ok) throw new ErrorGrabacion('no_disponible', disponible.motivo);
     if (this.grabador) return;
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- guarda un constructor (se usa con new)
     const Grabador = constructorGrabador()!;
 
     let stream: MediaStream;

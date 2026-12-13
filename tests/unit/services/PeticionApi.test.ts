@@ -1,11 +1,7 @@
-import { ClienteApiBase, ErrorApiDatos, type Fetch, type OpcionesApi } from '../../../src/services/PeticionApi';
+import { ClienteApiBase, ErrorApiDatos, type Fetch } from '../../../src/services/PeticionApi';
 
 /** Subclase minima solo para probar la base abstracta: expone peticion y peticionJson. */
 class ClienteDePrueba extends ClienteApiBase {
-  constructor(opciones: OpcionesApi) {
-    super(opciones);
-  }
-
   leer<T>(ruta: string, token?: string): Promise<T> {
     return this.peticionJson<T>({ metodo: 'GET', ruta, token });
   }

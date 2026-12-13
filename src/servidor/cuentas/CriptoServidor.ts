@@ -46,12 +46,12 @@ export class CriptoServidor {
   async comprobarVerificador(verificador: string, guardado: string): Promise<boolean> {
     const partes = guardado.split('$');
     if (partes.length !== 6 || partes[0] !== 'scrypt') return false;
-    const [N, r, p] = partes.slice(1, 4).map(Number);
-    if (!N || !r || !p) return false;
+    const [costo, bloque, paralelismo] = partes.slice(1, 4).map(Number);
+    if (!costo || !bloque || !paralelismo) return false;
     const sal = Buffer.from(partes[4] ?? '', 'base64');
     const esperado = Buffer.from(partes[5] ?? '', 'base64');
     if (sal.length !== LARGO_SAL_SERVIDOR || esperado.length !== LARGO_HASH) return false;
-    const calculado = await this.hashear(verificador, sal, { N, r, p });
+    const calculado = await this.hashear(verificador, sal, { N: costo, r: bloque, p: paralelismo });
     return timingSafeEqual(calculado, esperado);
   }
 
@@ -81,8 +81,14 @@ export class CriptoServidor {
     return createHash('sha256').update(token, 'utf8').digest('hex');
   }
 
-  private hashear(verificador: string, sal: Buffer, { N, r, p }: ParametrosScrypt): Promise<Buffer> {
+  private hashear(verificador: string, sal: Buffer, parametros: ParametrosScrypt): Promise<Buffer> {
+    const { N: costo, r: bloque, p: paralelismo } = parametros;
     // maxmem holgado: scrypt necesita 128 * N * r bytes.
-    return scrypt(Buffer.from(verificador, 'utf8'), sal, LARGO_HASH, { N, r, p, maxmem: 256 * N * r });
+    return scrypt(Buffer.from(verificador, 'utf8'), sal, LARGO_HASH, {
+      N: costo,
+      r: bloque,
+      p: paralelismo,
+      maxmem: 256 * costo * bloque,
+    });
   }
 }

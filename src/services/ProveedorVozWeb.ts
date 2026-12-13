@@ -75,6 +75,7 @@ export class ProveedorVozWeb implements ProveedorVoz {
   }
 
   escuchar(opciones: OpcionesEscucha = {}): Promise<string> {
+    // eslint-disable-next-line @typescript-eslint/naming-convention -- guarda un constructor (se usa con new)
     const Reconocedor = constructorReconocedor();
     if (!Reconocedor) return Promise.reject(new ErrorVoz('no_disponible', MOTIVO_SIN_RECONOCIMIENTO));
     this.detener();

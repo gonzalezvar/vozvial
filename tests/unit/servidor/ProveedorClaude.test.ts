@@ -249,7 +249,7 @@ describe('ProveedorClaude: fallos de la API caen al modo verificado', () => {
   });
 
   describe('segunda petición ante latencia alta', () => {
-    const OK = () => mensaje({ tipo: 'respuesta', texto: 'Puedes pedir audiencia.', citas: [ID_REAL] });
+    const respuestaOk = () => mensaje({ tipo: 'respuesta', texto: 'Puedes pedir audiencia.', citas: [ID_REAL] });
 
     /** Cliente cuyas llamadas siguen un guion: cada una tarda lo indicado y resuelve o falla. */
     function clienteConGuion(guion: { ms: number; resultado: MensajeClaude | Error | 'colgado' }[]) {
@@ -281,7 +281,7 @@ describe('ProveedorClaude: fallos de la API caen al modo verificado', () => {
     it('si la primera tarda, la segunda responde y se cancela la primera', async () => {
       const { p, senales } = crear([
         { ms: 0, resultado: 'colgado' },
-        { ms: 20, resultado: OK() },
+        { ms: 20, resultado: respuestaOk() },
       ]);
       const r = await p.responder(PREGUNTA);
       expect(r.modo).toBe('claude');
@@ -291,7 +291,7 @@ describe('ProveedorClaude: fallos de la API caen al modo verificado', () => {
     });
 
     it('si la primera responde antes del reintento, no se lanza la segunda', async () => {
-      const { p, senales } = crear([{ ms: 5, resultado: OK() }]);
+      const { p, senales } = crear([{ ms: 5, resultado: respuestaOk() }]);
       const r = await p.responder(PREGUNTA);
       expect(r.modo).toBe('claude');
       await new Promise((ok) => setTimeout(ok, 80));
@@ -308,7 +308,7 @@ describe('ProveedorClaude: fallos de la API caen al modo verificado', () => {
 
     it('si una falla mientras la otra sigue en curso, espera a la otra', async () => {
       const { p } = crear([
-        { ms: 100, resultado: OK() },
+        { ms: 100, resultado: respuestaOk() },
         { ms: 5, resultado: new APIConnectionError({ message: 'sin red' }) },
       ]);
       const r = await p.responder(PREGUNTA);
@@ -522,11 +522,11 @@ describe('ProveedorClaude.configDesdeEntorno y crearAsistenteServidor', () => {
 });
 
 describe('ProveedorClaude: el texto redactado debe salir de los artículos citados', () => {
-  const ART135 = 'L769-2002-art135';
+  const idArticulo135 = 'L769-2002-art135';
 
   it('acepta cifras que están en el artículo citado, en dígitos o en palabras', async () => {
     for (const texto of ['Tienes 5 días hábiles para presentarte.', 'Tienes cinco días hábiles para presentarte.']) {
-      const { p, consultas } = proveedor(mensaje({ tipo: 'respuesta', texto, citas: [ART135] }));
+      const { p, consultas } = proveedor(mensaje({ tipo: 'respuesta', texto, citas: [idArticulo135] }));
       const r = await p.responder(PREGUNTA);
       expect(r.tipo).toBe('respuesta');
       expect(consultas[0]!.descarte).toBeUndefined();
@@ -543,7 +543,7 @@ describe('ProveedorClaude: el texto redactado debe salir de los artículos citad
     ['un correo', 'Escribe a ayuda@ejemplo.org.', 'contacto'],
     ['un teléfono', 'Llama al +57 300 123 4567.', 'contacto'],
   ])('con %s se abstiene aunque la cita sea real', async (_nombre, texto, motivo) => {
-    const { p, consultas } = proveedor(mensaje({ tipo: 'respuesta', texto, citas: [ART135] }));
+    const { p, consultas } = proveedor(mensaje({ tipo: 'respuesta', texto, citas: [idArticulo135] }));
     const r = await p.responder(PREGUNTA);
     expect(r.tipo).toBe('abstencion');
     expect(r.texto).toBe(TEXTO_ABSTENCION);

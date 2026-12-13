@@ -110,8 +110,8 @@ export class ServicioOCR {
     const origen = typeof location !== 'undefined' ? location.href : 'http://localhost/';
     const raiz = new URL(this.base.replace(/\/$/, '') + '/', origen).href;
     alProgreso?.({ etapa: 'preparando', progreso: 0 });
-    const Tesseract = await cargarLibreria(`${raiz}tesseract.min.js`);
-    const worker = await Tesseract.createWorker('spa', OEM_LSTM, {
+    const tesseract = await cargarLibreria(`${raiz}tesseract.min.js`);
+    const worker = await tesseract.createWorker('spa', OEM_LSTM, {
       workerPath: `${raiz}worker.min.js`,
       corePath: `${raiz}core`,
       langPath: `${raiz}lang`,
