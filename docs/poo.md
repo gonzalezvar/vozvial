@@ -2,7 +2,7 @@
 
 Este documento muestra cómo apliqué la programación orientada a objetos (POO) en el código de VozVial. Cada ejemplo es un fragmento copiado del archivo, con su ruta y su línea, para que se pueda abrir y comprobar. Las cifras salen de un script que cuenta los elementos con la API del compilador de TypeScript. El comando y la salida están en la sección 4.
 
-- Fecha de la medición: 2026-12-13, sobre `main` en el commit `a35bd1f` (las seis ramas de la entrega final ya integradas).
+- Fecha de la medición: 2026-12-13, sobre `main` en el commit `a35bd1f` (las seis ramas de la entrega final ya integradas). El conteo de la sección 4 se repitió en `87e6df3`, después de seis refactors pequeños que no cambian el comportamiento.
 - Diagrama de clases: [`docs/img/diagrama-clases.png`](img/diagrama-clases.png), con su fuente Mermaid en [`docs/img/diagrama-clases.mmd`](img/diagrama-clases.mmd).
 - Documentos relacionados: [manual técnico (README)](../README.md), [buenas prácticas](buenas-practicas.md), [calidad ISO/IEC 25010:2023](calidad-iso25010.md).
 
@@ -20,7 +20,7 @@ TypeScript es JavaScript con tipos estáticos. Trae las construcciones de la POO
 | `protected` | Miembro que ven la clase y sus subclases | `protected readonly baseUrl: string;` en `src/services/PeticionApi.ts:84` |
 | `readonly` | Atributo que no cambia después del constructor | `readonly id: string;` en `src/core/Caso.ts:103` |
 | `#campo` | Campo privado también en tiempo de ejecución | No lo uso: 0 en `src/` (sección 4). Uso `private` y, donde hace falta inmutabilidad real, `Object.freeze` (`src/core/Caso.ts:133`) |
-| `extends` | Herencia entre clases | `ClienteSincronizacion extends ClienteApiBase` en `src/services/ClienteSincronizacion.ts:52` |
+| `extends` | Herencia entre clases | `ClienteSincronizacion extends ClienteApiBase` en `src/services/ClienteSincronizacion.ts:53` |
 | `implements` | La clase declara que cumple una interfaz | `FestivosColombia implements CalendarioFestivos` en `src/core/FestivosColombia.ts:119` |
 | `abstract` | Clase que no se puede instanciar | `export abstract class ClienteApiBase {` en `src/services/PeticionApi.ts:83` |
 | `static` | Método de la clase, no del objeto (fábricas) | `static crear(datos: DatosCaso): Caso {` en `src/core/Caso.ts:136` |
@@ -129,10 +129,10 @@ Los métodos públicos (`agregarEvidencia`, `conComparendo`, `terminarRegistro`,
 
 Heredar es crear una clase a partir de otra para reutilizar lo común y especializar lo propio.
 
-**Ejemplo 1: `ClienteSincronizacion extends ClienteApiBase`.** `src/services/ClienteSincronizacion.ts:52-64`:
+**Ejemplo 1: `ClienteSincronizacion extends ClienteApiBase`.** `src/services/ClienteSincronizacion.ts:53-65`:
 
 ```ts
-export class ClienteSincronizacion extends ClienteApiBase {
+export class ClienteSincronizacion extends ClienteApiBase implements PuertoSincronizacion {
   private readonly obtenerToken: () => string | null;
 
   constructor(opciones: OpcionesClienteSincronizacion) {
@@ -149,7 +149,7 @@ export class ClienteSincronizacion extends ClienteApiBase {
 
 La subclase llama a `super(opciones)` y usa `peticionJson()`, un método `protected` que hereda de la base (`src/services/PeticionApi.ts:135`). Todo lo común vive una sola vez en `ClienteApiBase`: el tiempo máximo, la petición sin cookies ni referer y la traducción de errores HTTP a `ErrorApiDatos`. `ClienteCuentas` hereda de la misma base (`src/services/ClienteCuentas.ts:53`).
 
-**Ejemplo 2: jerarquía de errores de plazos.** `ErrorParametroPlazo extends Error` (`src/core/ParametrosPlazos.ts:43`) agrega el atributo `idParametro`. Una subclase más específica se declara en `src/core/ParametrosPlazos.ts:54-59`:
+**Ejemplo 2: jerarquía de errores de plazos.** `ErrorParametroPlazo extends Error` (`src/core/ParametrosPlazos.ts:46`) agrega el atributo `idParametro`. Una subclase más específica se declara en `src/core/ParametrosPlazos.ts:57-62`:
 
 ```ts
 export class ErrorParametroNoVerificado extends ErrorParametroPlazo {
@@ -160,7 +160,7 @@ export class ErrorParametroNoVerificado extends ErrorParametroPlazo {
 }
 ```
 
-Quien llama puede atrapar toda la familia con la clase padre. Así lo hace `src/services/ServicioSolicitud.ts:137-144`:
+Quien llama puede atrapar toda la familia con la clase padre. Así lo hace `src/services/ServicioSolicitud.ts:141-148`:
 
 ```ts
   private plazo(comparendo: Comparendo): PlazoParaSolicitud | null {
@@ -275,13 +275,13 @@ export function crearProveedorVoz(): ProveedorVoz {
 }
 ```
 
-La pantalla del asistente pide un `ProveedorVoz` (`app/(app)/asistente.tsx:73`) y llama a `proveedor.disponible()` (`:76`) y a `proveedor.escuchar(...)` (`:116`) sin preguntar cuál le tocó. Con Web Speech API escucha en `es-CO`. Sin ella, `ProveedorTexto.disponible()` devuelve `{ ok: false, motivo }` y la pantalla muestra el campo para escribir. Las dos clases declaran `implements ProveedorVoz` (`src/services/ProveedorVozWeb.ts:81`, `src/services/ProveedorTexto.ts:9`).
+La pantalla del asistente pide un `ProveedorVoz` (`app/(app)/asistente.tsx:76`) y llama a `proveedor.disponible()` (`:79`) y a `proveedor.escuchar(...)` (`:119`) sin preguntar cuál le tocó. Con Web Speech API escucha en `es-CO`. Sin ella, `ProveedorTexto.disponible()` devuelve `{ ok: false, motivo }` y la pantalla muestra el campo para escribir. Las dos clases declaran `implements ProveedorVoz` (`src/services/ProveedorVozWeb.ts:81`, `src/services/ProveedorTexto.ts:9`).
 
 ### 2.5 Composición frente a herencia
 
 Usé la herencia poco y a propósito. De las 29 relaciones `extends`, 27 son errores propios. Las otras dos son los clientes del API. Para armar comportamientos preferí la composición con dependencias inyectadas por el constructor:
 
-- `ServicioSolicitud` crea dentro de sí `GeneradorSolicitud`, `HuellaDigital` y `FundamentoSolicitud` (`src/services/ServicioSolicitud.ts:50-58`). El PDF lo recibe como dependencia opcional (`:59`).
+- `ServicioSolicitud` crea dentro de sí `GeneradorSolicitud`, `HuellaDigital` y `FundamentoSolicitud` (`src/services/ServicioSolicitud.ts:51-59`). El PDF lo recibe como dependencia opcional (`:60`).
 - `ServicioExportacion` recibe un `LectorContenidoEvidencia` y una `FuentePDFSolicitud` (`src/services/ServicioExportacion.ts:95-100`). En la app se conecta con `new ServicioExportacion({ lector: obtenerRepositorioCasos(), fuentePDF: crearServicioSolicitud() })` (`src/state/servicios.ts:108`).
 - `ServicioCuenta` crea su `GestorClaves` y su `ServicioCredenciales` (`src/services/ServicioCuenta.ts:158-159`).
 
@@ -308,12 +308,7 @@ Qué muestra y cómo leerlo:
   - `ProveedorRespuesta` con sus tres proveedores.
   - `ProveedorVoz` con `ProveedorVozWeb` y `ProveedorTexto`.
   - `CalendarioFestivos` con `FestivosColombia`.
-- **Implementación estructural** (punteada con la etiqueta "estructural"). La clase cumple la interfaz por su forma, sin escribir `implements`:
-  - `ServicioSolicitud` con `FuentePDFSolicitud`.
-  - `RepositorioCasos` con `LectorContenidoEvidencia`.
-  - `ClienteSincronizacion` con `PuertoSincronizacion`.
-
-  TypeScript igual lo revisa donde se pasa el objeto, por ejemplo en `src/state/servicios.ts:108`.
+  - `FuentePDFSolicitud` con `ServicioSolicitud`, `LectorContenidoEvidencia` con `RepositorioCasos` y `PuertoSincronizacion` con `ClienteSincronizacion`. Estas tres se declaraban solo por su forma; desde el commit `3b5c116` escriben `implements` y el diagrama se regeneró sin la etiqueta "estructural".
 - **Composición** (rombo lleno): `Caso` con sus `Evidencia` y su `Comparendo`; `ServicioSolicitud` y `ServicioCuenta` con las piezas que crean en su constructor.
 - **Agregación** (rombo vacío): dependencias inyectadas, como `CalculadoraPlazos` con `CalendarioFestivos` y `ParametrosPlazos`, o `AsistenteNormativo` con `ProveedorRespuesta`.
 
@@ -321,7 +316,7 @@ El diagrama no muestra las 101 clases. Muestra el dominio y los servicios princi
 
 ## 4. Cifras medidas
 
-Las conté con `scripts/contar-poo.ts`, que recorre `src/` con la API del compilador de TypeScript (no con expresiones regulares). Lo ejecuté el 2026-12-13 sobre `main` integrado (commit `a35bd1f`):
+Las conté con `scripts/contar-poo.ts`, que recorre `src/` con la API del compilador de TypeScript (no con expresiones regulares). Lo ejecuté por primera vez el 2026-12-13 sobre `main` integrado (commit `a35bd1f`) y lo repetí ese mismo día después de los refactors pequeños (commit `87e6df3`). Esta es la salida del segundo conteo:
 
 ```bash
 npx tsx scripts/contar-poo.ts
@@ -339,26 +334,30 @@ Carpeta: src (134 archivos .ts/.tsx)
 | Interfaces | 228 |
 | Herencia entre clases (extends) | 29 (27 de errores propios) |
 | Herencia entre interfaces (extends) | 11 |
-| Implementaciones de interfaz (implements) | 8 |
+| Implementaciones de interfaz (implements) | 11 |
 | Miembros private | 332 |
 | Campos privados #campo | 0 |
 | Miembros protected | 4 |
 | Miembros readonly | 225 |
-| Miembros static | 114 |
+| Miembros static | 115 |
 ```
 
-Las 8 implementaciones que lista el script son:
+Las 11 implementaciones que lista el script son:
 
 - `FestivosColombia implements CalendarioFestivos` (`src/core/FestivosColombia.ts:119`).
 - `ProveedorLLM`, `ProveedorVerificado` y `ProveedorClaude` `implements ProveedorRespuesta` (`src/core/ProveedorLLM.ts:63`, `src/core/ProveedorVerificado.ts:146`, `src/servidor/ProveedorClaude.ts:198`).
 - `ProveedorTexto` y `ProveedorVozWeb` `implements ProveedorVoz` (`src/services/ProveedorTexto.ts:9`, `src/services/ProveedorVozWeb.ts:81`).
 - `BaseDatosPg` y `BaseDatosPglite` `implements BaseDatos` (`src/servidor/bd/conexion.ts:47` y `:85`).
+- `ServicioSolicitud implements FuentePDFSolicitud` (`src/services/ServicioSolicitud.ts:50`).
+- `RepositorioCasos implements LectorContenidoEvidencia` (`src/services/RepositorioCasos.ts:27`).
+- `ClienteSincronizacion implements PuertoSincronizacion` (`src/services/ClienteSincronizacion.ts:53`).
 
 Cómo leer estas cifras:
 
 - **Interfaces (228).** Incluye contratos de comportamiento, como `ProveedorRespuesta`, y también formas de datos, como `DatosCaso`, opciones de constructores y props de componentes. No todas son abstracciones de comportamiento.
 - **Herencia (29).** La mayoría son errores propios. Fue una decisión (sección 2.5), no una falta de clases.
-- **Implementaciones (8).** Solo cuentan las que escriben `implements`. Las tres implementaciones estructurales del diagrama no entran en el conteo.
+- **Implementaciones (11).** Solo cuentan las que escriben `implements`. En el primer conteo eran 8: `ServicioSolicitud`, `RepositorioCasos` y `ClienteSincronizacion` cumplían su interfaz solo por su forma. Al declarar `implements` subieron a 11.
+- **Static (115).** Uno más que en el primer conteo (114) por `ValidadorRegistro.esCelularValido` (`src/core/ValidadorRegistro.ts:77`), que reemplazó la expresión regular del celular repetida en las pantallas de entrar y recuperar.
 - **Comparación con antes del refactor.** Según la salida del agente de refactor, en `main` antes de la entrega final (`2142cf1`) había 82 clases, 0 abstractas y 242 miembros `private`.
 
 Las pruebas unitarias de las clases citadas pasan: `npx jest tests/unit/core/AsistenteNormativo.test.ts tests/unit/core/CalculadoraPlazos.test.ts tests/unit/services/PeticionApi.test.ts tests/unit/core/ControlIntentos.test.ts tests/unit/core/Caso.test.ts tests/unit/core/ParametrosPlazos.test.ts tests/unit/servidor/ProveedorClaude.test.ts` dio `Test Suites: 7 passed, 7 total` y `Tests: 118 passed, 118 total`. La suite completa está en `docs/evaluacion/salidas/cobertura.txt`.
@@ -367,6 +366,6 @@ Las pruebas unitarias de las clases citadas pasan: `npx jest tests/unit/core/Asi
 
 - **Sin campos `#privados`.** `private` de TypeScript protege solo al compilar. En el JavaScript que corre en el navegador, el atributo sigue siendo accesible. Lo compensé con `Object.freeze` en las entidades inmutables (`Caso`, `src/core/Caso.ts:133`), pero `ControlIntentos` no está congelado.
 - **Una sola clase abstracta, sin métodos abstractos.** `ClienteApiBase` impide que se instancie y comparte comportamiento. No obliga a las subclases a implementar nada.
-- **Implementaciones sin `implements` explícito.** `ServicioSolicitud`, `RepositorioCasos` y `ClienteSincronizacion` cumplen `FuentePDFSolicitud`, `LectorContenidoEvidencia` y `PuertoSincronizacion` solo por su forma. El compilador lo revisa donde se usan, no en la declaración de la clase.
+- **Implementaciones sin `implements` explícito (corregido).** En el primer conteo, `ServicioSolicitud`, `RepositorioCasos` y `ClienteSincronizacion` cumplían `FuentePDFSolicitud`, `LectorContenidoEvidencia` y `PuertoSincronizacion` solo por su forma. Desde el commit `3b5c116` lo declaran con `implements` y el compilador lo revisa en la declaración de la clase. El diagrama de clases se regeneró con esas tres relaciones como `implements`.
 - **Clases grandes.** `scripts/medir-funciones.ts` encuentra 6 archivos de más de 400 líneas (`docs/evaluacion/salidas/bp-medir-funciones.txt`). Entre ellos están `src/services/ServicioCuenta.ts` (573) y `src/core/GeneradorSolicitud.ts` (459). `ServicioCuenta` junta registro, entrada, recuperación y borrado de la cuenta. Partirlo por responsabilidad acercaría el código al principio de responsabilidad única (la S de SOLID).
-- **Un error genérico.** `ServicioSolicitud.crear()` lanza `new Error(...)` en vez de un error propio (`src/services/ServicioSolicitud.ts:66`).
+- **Un error genérico (corregido).** `ServicioSolicitud.crear()` lanzaba `new Error(...)` si el navegador no trae WebCrypto. Desde el commit `cc2edb7` lanza `ErrorHuella`, el error propio de `HuellaDigital` (`src/services/ServicioSolicitud.ts:70`), con su prueba en `tests/unit/services/ServicioSolicitud.test.ts`.

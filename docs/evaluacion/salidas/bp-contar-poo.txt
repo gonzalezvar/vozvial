@@ -1,5 +1,5 @@
 # Comando: npx tsx scripts/contar-poo.ts
-# Fecha: 2026-12-13, commit a35bd1f
+# Fecha: 2026-12-13, commit 87e6df3
 
 Carpeta: src (134 archivos .ts/.tsx)
 
@@ -10,12 +10,12 @@ Carpeta: src (134 archivos .ts/.tsx)
 | Interfaces | 228 |
 | Herencia entre clases (extends) | 29 (27 de errores propios) |
 | Herencia entre interfaces (extends) | 11 |
-| Implementaciones de interfaz (implements) | 8 |
+| Implementaciones de interfaz (implements) | 11 |
 | Miembros private | 332 |
 | Campos privados #campo | 0 |
 | Miembros protected | 4 |
 | Miembros readonly | 225 |
-| Miembros static | 114 |
+| Miembros static | 115 |
 
 Herencia entre clases (29)
 - ErrorCaso extends Error (src/core/Caso.ts:50)
@@ -27,17 +27,17 @@ Herencia entre clases (29)
 - ErrorSolicitudIncompleta extends Error (src/core/GeneradorSolicitud.ts:129)
 - ErrorHuella extends Error (src/core/HuellaDigital.ts:17)
 - ErrorOpcionesPago extends Error (src/core/OpcionesPagoMulta.ts:69)
-- ErrorParametroPlazo extends Error (src/core/ParametrosPlazos.ts:43)
-- ErrorParametroNoVerificado extends ErrorParametroPlazo (src/core/ParametrosPlazos.ts:54)
+- ErrorParametroPlazo extends Error (src/core/ParametrosPlazos.ts:46)
+- ErrorParametroNoVerificado extends ErrorParametroPlazo (src/core/ParametrosPlazos.ts:57)
 - ErrorAsistente extends Error (src/services/ClienteAsistente.ts:5)
 - ClienteCuentas extends ClienteApiBase (src/services/ClienteCuentas.ts:53)
-- ClienteSincronizacion extends ClienteApiBase (src/services/ClienteSincronizacion.ts:52)
+- ClienteSincronizacion extends ClienteApiBase (src/services/ClienteSincronizacion.ts:53)
 - ErrorDescarga extends Error (src/services/DescargaNavegador.ts:8)
 - ErrorDocumentoWeb extends Error (src/services/DocumentoWeb.ts:5)
 - ErrorGrabacion extends Error (src/services/GrabadorAudio.ts:17)
 - ErrorApiDatos extends Error (src/services/PeticionApi.ts:22)
 - ErrorVoz extends Error (src/services/ProveedorVozWeb.ts:6)
-- ErrorSinSesion extends Error (src/services/RepositorioCasos.ts:13)
+- ErrorSinSesion extends Error (src/services/RepositorioCasos.ts:14)
 - ErrorCuenta extends Error (src/services/ServicioCuenta.ts:72)
 - ErrorExportacion extends Error (src/services/ServicioExportacion.ts:41)
 - ErrorFoto extends Error (src/services/ServicioFotos.ts:11)
@@ -48,12 +48,15 @@ Herencia entre clases (29)
 - ErrorHttp extends Error (src/servidor/rutas.ts:46)
 - ErrorValidacion extends Error (src/servidor/validacion.ts:7)
 
-Implementaciones (8)
+Implementaciones (11)
 - FestivosColombia implements CalendarioFestivos (src/core/FestivosColombia.ts:119)
 - ProveedorLLM implements ProveedorRespuesta (src/core/ProveedorLLM.ts:63)
 - ProveedorVerificado implements ProveedorRespuesta (src/core/ProveedorVerificado.ts:146)
+- ClienteSincronizacion implements PuertoSincronizacion (src/services/ClienteSincronizacion.ts:53)
 - ProveedorTexto implements ProveedorVoz (src/services/ProveedorTexto.ts:9)
 - ProveedorVozWeb implements ProveedorVoz (src/services/ProveedorVozWeb.ts:81)
+- RepositorioCasos implements LectorContenidoEvidencia (src/services/RepositorioCasos.ts:27)
+- ServicioSolicitud implements FuentePDFSolicitud (src/services/ServicioSolicitud.ts:50)
 - ProveedorClaude implements ProveedorRespuesta (src/servidor/ProveedorClaude.ts:198)
 - BaseDatosPg implements BaseDatos (src/servidor/bd/conexion.ts:47)
 - BaseDatosPglite implements BaseDatos (src/servidor/bd/conexion.ts:85)
@@ -65,8 +68,8 @@ Herencia entre interfaces (11)
 - EsquemaVozVial extends DBSchema (src/services/AlmacenCifrado.ts:70)
 - CuentaRemota extends SesionRemota (src/services/ClienteCuentas.ts:14)
 - OpcionesClienteCuentas extends OpcionesApi (src/services/ClienteCuentas.ts:44)
-- EvidenciaDescargada extends MetadatosEvidenciaRemota (src/services/ClienteSincronizacion.ts:25)
-- OpcionesClienteSincronizacion extends OpcionesApi (src/services/ClienteSincronizacion.ts:36)
+- EvidenciaDescargada extends MetadatosEvidenciaRemota (src/services/ClienteSincronizacion.ts:26)
+- OpcionesClienteSincronizacion extends OpcionesApi (src/services/ClienteSincronizacion.ts:37)
 - EvidenciaRemota extends MetadatosEvidenciaRemota (src/servidor/bd/RepositorioDatosCifrados.ts:25)
 - BaseDatos extends Consultor (src/servidor/bd/conexion.ts:19)
 - DatosRegistroServidor extends MaterialCifradoCuenta (src/servidor/cuentas/ServicioCuentasServidor.ts:23)

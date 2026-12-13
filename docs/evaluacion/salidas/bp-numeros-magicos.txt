@@ -166,3 +166,8 @@ src/servidor/rutas.ts:417:      responder(res, 200, resultado.resultado);
 src/servidor/rutas.ts:422:      responder(res, 200, { borrada });
 src/servidor/rutas.ts:425:    throw new ErrorHttp(405, 'metodo_no_permitido');
 src/servidor/rutas.ts:449:        responderError(res, new ErrorHttp(503, 'bd_no_disponible'));
+
+## Repeticion en 87e6df3 (2026-12-13, despues de los refactors pequenos)
+# Mismo grep sobre el arbol de trabajo. El listado de arriba ("en HEAD") es el de a35bd1f.
+87e6df3: 103 lineas
+# Diferencia: src/servidor/semillaDemo.ts:211 ya no tiene new Uint8Array(12); usa LARGO_IV_BYTES (commit b0ea1be).

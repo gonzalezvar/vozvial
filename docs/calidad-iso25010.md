@@ -217,7 +217,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
    - Lo prueban `tests/unit/servidor/ProveedorClaude.test.ts`, por ejemplo "si la API no responde a tiempo, corta y responde el verificado" (línea 238). Comando: `npx jest tests/unit/servidor/ProveedorClaude.test.ts` → `Tests: 59 passed, 59 total`.
    - Hoy lo vi pasar de verdad: con la llave en 401, las 60 preguntas de `eval-claude.txt` recibieron respuesta del modo verificado en lugar de un error.
 
-3. **Sin conexión.** CA-06.5: sin internet la app avisa "El asistente necesita internet" (`app/(app)/asistente.tsx:163`) y ofrece las funciones que sí sirven. Resultado: Cumple. Límite que declara la matriz: no hay service worker, así que si recargas la página sin internet la app no abre.
+3. **Sin conexión.** CA-06.5: sin internet la app avisa "El asistente necesita internet" (`app/(app)/asistente.tsx:166`) y ofrece las funciones que sí sirven. Resultado: Cumple. Límite que declara la matriz: no hay service worker, así que si recargas la página sin internet la app no abre.
 
 4. **Recuperabilidad.**
    - CA-03.1: con el código de recuperación y un PIN nuevo, los casos anteriores siguen ahí. Cumple.
@@ -298,7 +298,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
    | Clases abstractas | 1 (`ClienteApiBase`, `src/services/PeticionApi.ts:83`) |
    | Interfaces | 228 |
    | Herencia entre clases | 29 (27 son errores propios) |
-   | Implementaciones de interfaz | 8 |
+   | Implementaciones de interfaz | 8 en `a35bd1f`; 11 en `87e6df3`, al declarar `implements` en `ServicioSolicitud`, `RepositorioCasos` y `ClienteSincronizacion` |
    | Miembros private | 332 |
    | Miembros readonly | 225 |
 

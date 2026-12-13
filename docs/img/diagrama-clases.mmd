@@ -1,8 +1,7 @@
 %% Diagrama de clases de VozVial: dominio (src/core), servicios (src/services) y el proveedor del servidor.
 %% Fuente del PNG docs/img/diagrama-clases.png. Regenerar con:
 %% npx -y @mermaid-js/mermaid-cli -i docs/img/diagrama-clases.mmd -o docs/img/diagrama-clases.png --size 2400 -b white
-%% Convenciones: + publico, - private, # protected, $ estatico. Las flechas punteadas con la etiqueta
-%% "estructural" son interfaces que la clase cumple por su forma, sin la palabra implements.
+%% Convenciones: + publico, - private, # protected, $ estatico. Las flechas punteadas son implements.
 classDiagram
   direction TB
 
@@ -271,11 +270,9 @@ classDiagram
   ProveedorRespuesta <|.. ProveedorClaude
   ProveedorVoz <|.. ProveedorVozWeb
   ProveedorVoz <|.. ProveedorTexto
-
-  %% Interfaces que se cumplen por la forma (tipado estructural)
-  PuertoSincronizacion <|.. ClienteSincronizacion : estructural
-  FuentePDFSolicitud <|.. ServicioSolicitud : estructural
-  LectorContenidoEvidencia <|.. RepositorioCasos : estructural
+  PuertoSincronizacion <|.. ClienteSincronizacion
+  FuentePDFSolicitud <|.. ServicioSolicitud
+  LectorContenidoEvidencia <|.. RepositorioCasos
 
   %% Composicion: la parte se crea dentro del todo y vive con el
   Caso *-- "0..*" Evidencia

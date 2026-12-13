@@ -244,10 +244,11 @@ Hoy está en `src/services/PeticionApi.ts:52` y `:91`. El commit tocó 19 archiv
 | `4e38f84~1` (antes) | 155 |
 | `4e38f84` (después) | 109 |
 | `a35bd1f` (hoy) | 104 |
+| `87e6df3` (hoy, después de los refactors pequeños) | 103 |
 
 El agente refactor-calidad reportó "59 antes, 13 después" con otro grep que excluía los archivos que no podía tocar. Ese grep no quedó guardado, así que no lo puedo reproducir. Las cifras de esta sección son las del mío.
 
-**Lo que queda en las 104 líneas** (lista completa en `bp-numeros-magicos.txt`):
+**Lo que quedaba en las 104 líneas de `a35bd1f`** (lista completa en `bp-numeros-magicos.txt`):
 
 - **Algoritmos publicados**, donde la cifra es parte de la fórmula:
   - el cálculo de la Pascua en `FestivosColombia.ts:133-146`;
@@ -255,7 +256,7 @@ El agente refactor-calidad reportó "59 antes, 13 después" con otro grep que ex
   - los desplazamientos de bits de `CodificacionBase64.ts`.
 - **Tablas de datos:** los festivos fijos y móviles (`FestivosColombia.ts:86-100` y `:103-109`), el diccionario de palabras a números de `ValidadorRedaccion.ts:44-51` y los meses de `ParserComparendo.ts:69-82`.
 - **Códigos de estado HTTP** en `src/servidor/rutas.ts` (37 líneas: 400, 404, 409, 413, 429...). Los dejé como literales porque son el estándar, pero una tabla de constantes (`HTTP_NO_ENCONTRADO`) se leería mejor.
-- `new Uint8Array(12)` en `src/servidor/semillaDemo.ts:211`: es el largo del IV de AES-GCM y ya existe como constante en otros archivos (`LARGO_IV_BYTES`). Es un número mágico real que se me pasó.
+- `new Uint8Array(12)` en `src/servidor/semillaDemo.ts:211`: es el largo del IV de AES-GCM y ya existía como constante en otros archivos (`LARGO_IV_BYTES`). Era un número mágico real que se me pasó. Lo corregí en `b0ea1be`: `GestorClaves` exporta `LARGO_IV_BYTES` y la semilla la usa; por eso la cuenta bajó a 103.
 - **Fuera de la medición:** no medí ni traté los literales de estilo de `src/ui` y `app/` (tamaños de icono, márgenes).
 
 Por eso el estado es **Parcial**.
@@ -268,7 +269,7 @@ Inventario completo en `bp-excepciones.txt`.
 - **Bloques `catch`.** Hay 90 en `src`, `app`, `api` y `scripts`.
 - **Jerarquía de errores propios.**
   - En `src` hay 27 clases de error (`npx tsx scripts/contar-poo.ts`, en `bp-contar-poo.txt`): 26 extienden `Error`.
-  - `ErrorParametroNoVerificado` extiende `ErrorParametroPlazo` (`src/core/ParametrosPlazos.ts:54`). Así se puede atrapar cualquier error de plazo o solo el de parámetro sin verificar, que es el que impide calcular con una norma no confirmada.
+  - `ErrorParametroNoVerificado` extiende `ErrorParametroPlazo` (`src/core/ParametrosPlazos.ts:57`). Así se puede atrapar cualquier error de plazo o solo el de parámetro sin verificar, que es el que impide calcular con una norma no confirmada.
   - Hay 2 más en `scripts/`.
 - **Recuperar con un valor seguro y decir por qué** (`src/core/AsistenteNormativo.ts:50-55`):
 
@@ -374,14 +375,20 @@ Cada refactor va en su propio commit `refactor:` y lo hice con typecheck, lint y
 | `c70ac85` | Sin duplicados: `verificadoresRegistro` y `nuloSiNoExiste` | `tests/unit/core/DerivadorVerificador.test.ts` |
 | `4e38f84` | Constantes con nombre en lugar de números mágicos | Suite completa en verde |
 | `dbae4b4` | Razón explícita en 17 `catch` | Solo comentarios (13 archivos, +17 líneas) |
-| `3b4d7ff` | Validaciones de la solicitud en funciones pequeñas | Las pruebas de `GeneradorSolicitud.test.ts` (11 en la corrida roja) siguen pasando dentro de las 643 de hoy |
+| `3b4d7ff` | Validaciones de la solicitud en funciones pequeñas | Las pruebas de `GeneradorSolicitud.test.ts` (11 en la corrida roja) siguen pasando dentro de las 643 de `a35bd1f` (645 después de los refactors pequeños) |
 | `b71fe9e` | Nombre camelCase para el gancho de prueba de HU-04 | `npm run lint` |
+| `3b5c116` | `implements` explícito en `ServicioSolicitud`, `RepositorioCasos` y `ClienteSincronizacion` | `npm run typecheck`; `contar-poo.ts` pasa de 8 a 11 implementaciones |
+| `cc2edb7` | `ServicioSolicitud.crear` lanza `ErrorHuella` en vez de `Error` genérico | Prueba nueva en `tests/unit/services/ServicioSolicitud.test.ts` |
+| `d191b3c` | `ValidadorRegistro.esCelularValido` reemplaza la expresión regular del celular repetida en 6 sitios (entrar, recuperar, `ServicioCuenta`, `validacion.ts` y el propio validador) | Prueba nueva en `tests/unit/core/ValidadorRegistro.test.ts` |
+| `4578704` | Constante `TIEMPO_MAXIMO_ESCUCHA_MS` en la pantalla del asistente | `npm run typecheck` y `npm run lint` |
+| `b0ea1be` | `LARGO_IV_BYTES` en la semilla de demostración | Suite completa en verde (645) |
+| `87e6df3` | Comentario de `ParametrosJSON` corregido: ninguna clase lee `unidad_multa` | Solo comentario |
 
 ## 13. Control de versiones
 
 Salida completa en `bp-git.txt`.
 
-- **Total de commits.** `git rev-list --count HEAD` da **86**.
+- **Total de commits.** En `a35bd1f`, `git rev-list --count HEAD` daba **86** (la cifra al cierre está en `docs/evaluacion/resumen-final.md`).
 - **Convención.** Los 86 siguen el formato `tipo:` o `tipo(alcance):` (`git log --format=%s | grep -cE '^(feat|fix|docs|test|refactor|chore|style|perf|build|ci|revert)(\([^)]+\))?!?: '`). De ellos, 47 llevan además el alcance (`feat(HU-13): ...`).
 - **Por tipo:** 32 feat, 21 docs, 9 test, 9 chore, 8 refactor y 7 fix.
 
@@ -451,7 +458,7 @@ Son cambios de código que no hice en esta tarea:
 3. **JSDoc.** Agregar JSDoc a las 20 clases e interfaces de `src/core` que lo tienen pendiente (`bp-contar-jsdoc.txt`).
 4. **Errores silenciosos.** Mostrar un aviso, o al menos comentar la razón, en los 3 `.catch(() => undefined)` que descartan el error. El más importante es `app/(app)/me-pararon.tsx:117`.
 5. **Números mágicos.**
-   - Usar `LARGO_IV_BYTES` en `src/servidor/semillaDemo.ts:211`.
+   - Hecho en `b0ea1be`: `LARGO_IV_BYTES` en `src/servidor/semillaDemo.ts:211`.
    - Considerar constantes para los códigos HTTP de `src/servidor/rutas.ts`.
 6. **Clones.** Unificar los 2 clones finos (opciones de `fetch` y lectura de IndexedDB) y el clon de estilos de `CampoTexto` y `Casilla`.
 7. **Excepción de lint.** Justificar o quitar el `eslint-disable-next-line react-hooks/exhaustive-deps` de `src/ui/guia/OfertaRecorrido.tsx:22`.

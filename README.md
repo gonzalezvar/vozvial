@@ -491,7 +491,7 @@ Salidas guardadas en `docs/evaluacion/salidas/`.
 | RNF-02 contra Railway | p95 119 ms (2026-11-08) | `docs/evaluacion/asistente.md` |
 | Suite contra producción | última corrida 2026-11-08: 28 de 28. Versión 1.0: PENDIENTE-PRODUCCION | `docs/evaluacion/produccion.md` |
 | `npm audit --omit=dev` | de 24 (1 crítica, 1 alta) a 20 moderadas | `docs/evaluacion/auditoria-npm.txt` |
-| POO (`contar-poo`, `src`, 134 archivos) | 101 clases, 1 abstracta, 228 interfaces, 29 herencias entre clases (27 de errores propios), 11 entre interfaces, 8 `implements`, 332 miembros `private`, 4 `protected`, 225 `readonly`, 114 `static` | `bp-contar-poo.txt` |
+| POO (`contar-poo`, `src`, 134 archivos) | 101 clases, 1 abstracta, 228 interfaces, 29 herencias entre clases (27 de errores propios), 11 entre interfaces, 11 `implements`, 332 miembros `private`, 4 `protected`, 225 `readonly`, 115 `static` | `bp-contar-poo.txt` |
 | Funciones (`medir-funciones`, `src` y `app`) | 1440 funciones en 157 archivos; 38 de más de 50 líneas y 6 archivos de más de 400 | `bp-medir-funciones.txt` |
 | JSDoc en `src/core` | clases 36/43, interfaces 69/82; 20 sin JSDoc | `bp-contar-jsdoc.txt` |
 | Duplicados (jscpd) | `src` con 8 líneas: 1 clon de 46 líneas (0,26 %), en `src/ui/CampoTexto.tsx` y `Casilla.tsx`; `src/core` y `src/services` con 5 líneas: 2 clones, 11 líneas (0,12 %) | `bp-jscpd-detalle.txt`, `bp-jscpd-core-services-5.txt` |
@@ -541,7 +541,7 @@ Regla del proyecto: ningún artículo, plazo, código de infracción ni valor de
 2. Agrega o edita la entrada en `data/normativa/<norma>.json` con `id`, `norma`, `articulo`, `titulo`, `texto_literal` (copiado, no resumido), `modificado_por`, `resumen_sencillo`, `url_fuente`, `fecha_consulta`, `temas`, `verificado`, `verificado_por` y `notas`.
 3. Si hay duda, deja `"verificado": false` con la razón en `notas`. `BaseNormativa` descarta toda entrada que no tenga `verificado: true`, texto literal y fuente (`src/core/BaseNormativa.ts:76`). Si la duda es jurídica, escribe "Requiere revisión jurídica: …" en `notas`: el asistente y "Me pararon" la muestran como advertencia.
 4. Un archivo nuevo de `data/normativa/` se registra en `ARCHIVOS_NORMATIVA` (`src/core/cargarDatos.ts:22-30`).
-5. Si cambian días o porcentajes, edita `data/normativa/parametros.json`. `ParametrosPlazos` se niega a calcular con un parámetro no verificado (`src/core/ParametrosPlazos.ts:98`).
+5. Si cambian días o porcentajes, edita `data/normativa/parametros.json`. `ParametrosPlazos` se niega a calcular con un parámetro no verificado (`src/core/ParametrosPlazos.ts:101`).
 6. Si una respuesta del modo verificado depende del artículo, revisa `data/preguntas-verificadas.json`.
 7. Comprueba: `npm test`, `npm run eval:asistente` (que no bajen las abstenciones correctas) y, con llave, `npm run eval:asistente -- --claude`. Deja la entrada en `docs/pendientes-verificacion.md` si algo queda sin verificar.
 
