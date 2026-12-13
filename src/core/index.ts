@@ -35,6 +35,8 @@ export * from './Caso';
 export * from './PrioridadCasos';
 export * from './ParserComparendo';
 export * from './CatalogoInfracciones';
+export * from './FundamentoSolicitud';
+export * from './HuellaDigital';
 export * from './GeneradorSolicitud';
 
 // Asistente normativo

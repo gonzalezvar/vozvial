@@ -1,4 +1,4 @@
-import { Caso, ErrorCaso, TEXTO_SIN_UBICACION } from '../../../src/core/Caso';
+import { Caso, ErrorCaso, MAX_CARACTERES_HECHOS, TEXTO_SIN_UBICACION } from '../../../src/core/Caso';
 import { Comparendo } from '../../../src/core/Comparendo';
 import { Evidencia } from '../../../src/core/Evidencia';
 import { FechaCivil } from '../../../src/core/FechaCivil';
@@ -109,5 +109,19 @@ describe('Caso', () => {
     expect(otro.toJSON()).toEqual(caso.toJSON());
     expect(otro.comparendo).toBeInstanceOf(Comparendo);
     expect(otro.evidencias[0]).toBeInstanceOf(Evidencia);
+  });
+
+  it('guarda los hechos de la solicitud, los recorta y los lleva por JSON (HU-13)', () => {
+    const caso = Caso.crear({ id: 'caso-6', creadoEn, ubicacion }).conHechos('  No estaba estacionado.  ');
+    expect(caso.hechos).toBe('No estaba estacionado.');
+    expect(Caso.desdeJSON(JSON.parse(JSON.stringify(caso))).hechos).toBe('No estaba estacionado.');
+    expect(caso.conHechos('   ').hechos).toBeNull();
+    expect(campoDelError(() => caso.conHechos('a'.repeat(MAX_CARACTERES_HECHOS + 1)))).toBe('hechos');
+  });
+
+  it('lee casos guardados antes de que existieran los hechos', () => {
+    const json = Caso.crear({ id: 'caso-7', creadoEn, ubicacion }).toJSON();
+    delete json.hechos;
+    expect(Caso.desdeJSON(json).hechos).toBeNull();
   });
 });

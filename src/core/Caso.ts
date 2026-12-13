@@ -41,7 +41,10 @@ export interface DatosConductor {
 
 const CAMPOS_CONDUCTOR = ['nombre', 'cedula', 'celular', 'direccion', 'correo', 'ciudad'] as const;
 
-export type CampoCaso = 'id' | 'creadoEn' | 'ubicacion' | 'motivoSinUbicacion' | 'evidencias' | 'estado';
+export type CampoCaso = 'id' | 'creadoEn' | 'ubicacion' | 'motivoSinUbicacion' | 'evidencias' | 'estado' | 'hechos';
+
+/** Largo máximo de los hechos que el conductor escribe para la solicitud (unas dos páginas de texto). */
+export const MAX_CARACTERES_HECHOS = 4000;
 
 /** Dato inválido al crear o cambiar un caso; "campo" dice cuál falló. */
 export class ErrorCaso extends Error {
@@ -67,6 +70,8 @@ export interface DatosCaso {
   comparendo?: Comparendo | null;
   conductor?: DatosConductor;
   estado?: EstadoCaso;
+  /** Lo que pasó, contado por el conductor con sus palabras. Va en la solicitud de audiencia. */
+  hechos?: string | null;
 }
 
 /** Forma serializable del caso: lo que se cifra en el celular y se sincroniza. */
@@ -79,6 +84,8 @@ export interface CasoJSON {
   comparendo: ComparendoJSON | null;
   conductor: DatosConductor;
   estado: EstadoCaso;
+  /** Opcional para leer casos guardados antes de que existiera el campo. */
+  hechos?: string | null;
 }
 
 const ESTADOS: readonly EstadoCaso[] = ['registrando', 'abierto', 'solicitud_generada', 'cerrado'];
@@ -101,6 +108,7 @@ export class Caso {
   readonly comparendo: Comparendo | null;
   readonly conductor: Readonly<DatosConductor>;
   readonly estado: EstadoCaso;
+  readonly hechos: string | null;
 
   private constructor(datos: {
     id: string;
@@ -111,6 +119,7 @@ export class Caso {
     comparendo: Comparendo | null;
     conductor: DatosConductor;
     estado: EstadoCaso;
+    hechos: string | null;
   }) {
     this.id = datos.id;
     this.creadoEn = datos.creadoEn;
@@ -120,6 +129,7 @@ export class Caso {
     this.comparendo = datos.comparendo;
     this.conductor = Object.freeze({ ...datos.conductor });
     this.estado = datos.estado;
+    this.hechos = datos.hechos;
     Object.freeze(this);
   }
 
@@ -153,6 +163,11 @@ export class Caso {
     const estado = datos.estado ?? 'registrando';
     if (!ESTADOS.includes(estado)) throw new ErrorCaso('estado', `Estado desconocido: ${String(estado)}`);
 
+    const hechos = datos.hechos?.trim() ? datos.hechos.trim() : null;
+    if (hechos !== null && hechos.length > MAX_CARACTERES_HECHOS) {
+      throw new ErrorCaso('hechos', `Los hechos pueden tener hasta ${MAX_CARACTERES_HECHOS} caracteres.`);
+    }
+
     return new Caso({
       id,
       creadoEn: datos.creadoEn,
@@ -162,6 +177,7 @@ export class Caso {
       comparendo: datos.comparendo ?? null,
       conductor: Caso.limpiarConductor(datos.conductor ?? {}),
       estado,
+      hechos,
     });
   }
 
@@ -227,6 +243,11 @@ export class Caso {
     return this.con({ conductor: { ...this.conductor, ...cambios } });
   }
 
+  /** Cambia los hechos que irán en la solicitud. Un texto vacío los borra. */
+  conHechos(hechos: string | null): Caso {
+    return this.con({ hechos });
+  }
+
   terminarRegistro(): Caso {
     return this.estado === 'registrando' ? this.con({ estado: 'abierto' }) : this;
   }
@@ -249,6 +270,7 @@ export class Caso {
       comparendo: this.comparendo,
       conductor: this.conductor,
       estado: this.estado,
+      hechos: this.hechos,
       ...cambios,
     });
   }
@@ -263,6 +285,7 @@ export class Caso {
       comparendo: this.comparendo ? this.comparendo.toJSON() : null,
       conductor: { ...this.conductor },
       estado: this.estado,
+      hechos: this.hechos,
     };
   }
 
@@ -276,6 +299,7 @@ export class Caso {
       comparendo: json.comparendo ? Comparendo.desdeJSON(json.comparendo) : null,
       conductor: json.conductor ?? {},
       estado: json.estado,
+      hechos: json.hechos ?? null,
     });
   }
 }
