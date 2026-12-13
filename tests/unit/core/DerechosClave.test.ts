@@ -39,6 +39,24 @@ describe('DerechosClave', () => {
     expect(derechos.lista().map((d) => d.id)).toEqual(['X-art1']);
   });
 
+  it('lleva la advertencia juridica que la base extrae de las notas, sin redactarla de nuevo', () => {
+    const base = new BaseNormativa([
+      entrada('X-art1', { notas: 'Fuente: prueba. Requiere revisión jurídica: no dice si cubre a agentes civiles. Otra nota.' }),
+      entrada('X-art2'),
+    ]);
+    const [conDuda, sinDuda] = new DerechosClave(base, ['X-art1', 'X-art2']).lista();
+    expect(conDuda!.advertencia).toBe('no dice si cubre a agentes civiles.');
+    expect(conDuda!.advertencia).toBe(base.porId('X-art1')!.advertencia);
+    expect(sinDuda!.advertencia).toBeUndefined();
+  });
+
+  it('con la base real, el derecho a grabar (art. 21 Ley 1801) advierte que su aplicacion a agentes de transito civiles no es clara', () => {
+    const grabar = new DerechosClave(obtenerBaseNormativa()).lista().find((d) => d.id === 'L1801-2016-art21');
+    expect(grabar).toBeDefined();
+    expect(grabar!.advertencia).toMatch(/procedimiento policivo/);
+    expect(grabar!.advertencia).toMatch(/agentes de tránsito civiles/);
+  });
+
   it('con la base real muestra los derechos verificados de "Me pararon"', () => {
     const base = obtenerBaseNormativa();
     const lista = new DerechosClave(base).lista();

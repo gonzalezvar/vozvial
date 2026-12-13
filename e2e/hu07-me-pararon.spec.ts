@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { extraerAdvertencia } from '../src/core/BaseNormativa';
 import { IDS_DERECHOS_ME_PARARON } from '../src/core/DerechosClave';
 import { fechaDeHoy, leerAudio, tocarMePararon, terminarMePararon } from './evidencias-comun';
 import { capturar, crearCuentaYEntrar } from './utilidades';
@@ -16,7 +17,11 @@ interface EntradaDatos {
   norma: string;
   articulo: string;
   verificado: boolean;
+  notas?: string;
 }
+
+/** Id del derecho a grabar: el art. 21 de la Ley 1801 de 2016 habla de procedimientos de Policía. */
+const ID_GRABAR = 'L1801-2016-art21';
 
 /** Entradas tal como estan en data/normativa, leidas aparte de la app para comparar. */
 function entradasNormativa(): Map<string, EntradaDatos> {
@@ -90,7 +95,9 @@ test('CA-07.2 guarda fecha, hora y ubicación; si niego la ubicación queda "Sin
   });
 });
 
-test('CA-07.3 muestra solo derechos verificados de la base, cada uno con su artículo', async ({ page }) => {
+test('CA-07.3 muestra solo derechos verificados de la base, cada uno con su artículo, y advierte la duda del derecho a grabar', async ({
+  page,
+}) => {
   const datos = entradasNormativa();
   const verificados = IDS_DERECHOS_ME_PARARON.filter((id) => datos.get(id)?.verificado === true);
   const noVerificados = IDS_DERECHOS_ME_PARARON.filter((id) => datos.get(id)?.verificado !== true);
@@ -116,6 +123,23 @@ test('CA-07.3 muestra solo derechos verificados de la base, cada uno con su art�
   expect(mostrados.length).toBe(verificados.length);
   for (const id of mostrados) expect(datos.get(id)?.verificado).toBe(true);
 
+  // Junto al derecho a grabar se advierte que el art. 21 habla de procedimientos de Policía y que aplicarlo
+  // a agentes de tránsito civiles requiere revisión jurídica. El texto sale de las notas de la base.
+  const advertenciaBase = extraerAdvertencia(datos.get(ID_GRABAR)?.notas);
+  expect(advertenciaBase).toMatch(/procedimiento policivo/);
+  const advertencia = page.getByTestId(`advertencia-${ID_GRABAR}`);
+  await expect(advertencia).toBeVisible();
+  await expect(advertencia.getByRole('heading', { name: 'Ojo: la ley no lo aclara del todo' })).toBeVisible();
+  await expect(advertencia).toContainText(advertenciaBase!.slice(1));
+  await expect(advertencia).toContainText('agentes de tránsito civiles');
+  await expect(advertencia).toContainText('requiere revisión jurídica, es decir, que lo revise un abogado');
+  await expect(page.getByTestId(`derecho-${ID_GRABAR}`).locator(`[data-testid="advertencia-${ID_GRABAR}"]`)).toHaveCount(1);
+  // Solo lleva advertencia lo que la base anota como duda.
+  const conAdvertencia = await page
+    .locator('[data-testid^="advertencia-"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('data-testid')!.replace(/^advertencia-/, '')));
+  for (const id of conAdvertencia) expect(extraerAdvertencia(datos.get(id)?.notas)).toBeTruthy();
+
   // La cita despliega el texto literal y el enlace a la fuente oficial.
   const primero = page.getByTestId(`derecho-${verificados[0]}`);
   await primero.getByRole('button', { name: /Ver texto literal/ }).click();
@@ -123,7 +147,7 @@ test('CA-07.3 muestra solo derechos verificados de la base, cada uno con su art�
 
   test.info().annotations.push({
     type: 'observado',
-    description: `Se muestran ${mostrados.length} derechos verificados: ${mostrados.join(', ')}.`,
+    description: `Se muestran ${mostrados.length} derechos verificados: ${mostrados.join(', ')}. Junto al derecho a grabar aparece la advertencia de la base: "${advertenciaBase}"`,
   });
   await capturar(page, 'CA-07.3');
   await terminarMePararon(page);

@@ -17,6 +17,11 @@ export interface DerechoClave {
   /** Resumen sencillo tal como esta en la base verificada. */
   resumen: string;
   cita: Cita;
+  /**
+   * Duda juridica que el equipo dejo anotada en la base para esta entrada (por ejemplo, si el art. 21
+   * de la Ley 1801 cubre a agentes de transito civiles). Sale de BaseNormativa, no se redacta aqui.
+   */
+  advertencia?: string;
 }
 
 /** Derechos a la vista durante el procedimiento, tomados solo de entradas verificadas. */
@@ -36,7 +41,7 @@ export class DerechosClave {
       const cita = this.base.cita(id);
       // Sin resumen no hay texto sencillo que mostrar: se omite antes que inventarlo.
       if (!entrada || !cita || !entrada.resumenSencillo.trim()) continue;
-      salida.push({ id, resumen: entrada.resumenSencillo, cita });
+      salida.push({ id, resumen: entrada.resumenSencillo, cita, advertencia: entrada.advertencia });
     }
     return salida;
   }

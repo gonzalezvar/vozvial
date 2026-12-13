@@ -22,6 +22,7 @@ import {
   Tarjeta,
   TarjetaCita,
   Texto,
+  Titulo,
   useTema,
 } from '../../src/ui';
 import { DatoEnLinea } from '../../src/ui/caso/DatoEnLinea';
@@ -29,6 +30,40 @@ import { fechaHoraEvidencia, SeccionEvidencias } from '../../src/ui/caso/Seccion
 import { AyudaPantalla } from '../../src/ui/guia/AyudaPantalla';
 
 type EstadoAudio = { estado: 'preparando' } | { estado: 'grabando'; desde: number } | { estado: 'sin_audio'; motivo: string };
+
+function conMayusculaInicial(texto: string): string {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+/**
+ * CA-07.3: duda juridica anotada en la base para un derecho (por ejemplo, si el art. 21 de la Ley 1801
+ * cubre a agentes de transito civiles). El texto sale de la base normativa, no se redacta aqui.
+ */
+function AvisoRevisionJuridica({ advertencia, testID }: { advertencia: string; testID: string }) {
+  const { colores, espacio, radio } = useTema();
+  return (
+    <View
+      testID={testID}
+      style={{
+        backgroundColor: colores.avisoSuave,
+        borderLeftWidth: espacio.xs,
+        borderLeftColor: colores.avisoTexto,
+        borderRadius: radio.m,
+        padding: espacio.m,
+        gap: espacio.s,
+      }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: espacio.s }}>
+        <Icono nombre="alerta" color="avisoTexto" style={{ marginTop: 2 }} />
+        <Titulo nivel={3} color="avisoTexto" style={{ flex: 1 }}>
+          Ojo: la ley no lo aclara del todo
+        </Titulo>
+      </View>
+      <Texto>{conMayusculaInicial(advertencia)}</Texto>
+      <Texto variante="nota">Por eso este punto requiere revisión jurídica, es decir, que lo revise un abogado.</Texto>
+    </View>
+  );
+}
 
 function formatoTiempo(segundos: number): string {
   const m = Math.floor(segundos / 60);
@@ -226,6 +261,7 @@ export default function MePararon() {
           derechos.map((d) => (
             <View key={d.id} testID={`derecho-${d.id}`} style={{ gap: espacio.s }}>
               <Texto>{d.resumen}</Texto>
+              {d.advertencia ? <AvisoRevisionJuridica advertencia={d.advertencia} testID={`advertencia-${d.id}`} /> : null}
               <TarjetaCita cita={d.cita} />
             </View>
           ))
