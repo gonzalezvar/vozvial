@@ -194,7 +194,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
 
 1. **Ausencia de fallos.**
    - Jest: 59 suites, 645 de 645 pruebas (`docs/evaluacion/salidas/bp-jest.txt`; la corrida de cobertura tenía 643, antes de dos refactors con prueba nueva).
-   - E2E: 66 de 67, y la que falló era un defecto de la prueba, ya corregido (ver sección 1).
+   - E2E: corrida final 68 de 68 (`docs/evaluacion/salidas/e2e-final.txt`). En la primera corrida falló 1 de 67 por un defecto de la prueba, ya corregido (ver sección 1).
    - `npm run typecheck` y `npm run lint`: `exit 0` (`docs/evaluacion/salidas/typecheck.txt` y `lint.txt`).
 
 2. **Tolerancia a fallos del asistente.** Si Claude falla, se pasa del tiempo, devuelve una salida inválida o se agota el cupo, `ProveedorClaude` responde con el modo verificado (`src/servidor/ProveedorClaude.ts:260-275`):
@@ -429,7 +429,7 @@ Este documento evalúa VozVial con las 9 características del modelo de calidad 
 | 2. Eficiencia de desempeño | p95 verificado de 119 ms contra Railway (2026-11-08). p95 con Claude de 7789 ms, por encima de la meta de 4 s. Bundle de 2,5 MB (724 503 bytes con gzip). Capacidad no medida | Parcial |
 | 3. Compatibilidad | Sin dominios de terceros (producción 2026-11-08; hoy PENDIENTE-PRODUCCION). PDF y ZIP leídos con pdf-parse y jszip. Solo probado en Chromium | Parcial |
 | 4. Capacidad de interacción | axe: 0 violaciones en 16 pantallas. Letra de 18/22/26 px y botones de 56 px. Sin usuarios reales ni SUS | Parcial |
-| 5. Fiabilidad | 645/645 pruebas unitarias y 66/67 e2e (la falla era de la prueba, ya corregida). Respaldo verificado probado con la llave en 401. Disponibilidad no medida | Parcial |
+| 5. Fiabilidad | 645/645 pruebas unitarias y 68/68 e2e en la corrida final. Respaldo verificado probado con la llave en 401. Disponibilidad no medida | Parcial |
 | 6. Seguridad | PBKDF2 600 000, AES-GCM 256, cabeceras con pruebas y límite por IP corregido. 20 vulnerabilidades moderadas de desarrollo. Riesgo de fuerza bruta del PIN si roban la base | Parcial |
 | 7. Mantenibilidad | 101 clases, 1 abstracta, 228 interfaces. Cobertura de `src/core` del 97,28 % en sentencias. Lint y typecheck en 0. 38 funciones de más de 50 líneas y 20 JSDoc faltantes | Parcial |
 | 8. Flexibilidad | Postgres o PGlite, y Claude, LLM o verificado, por variable de entorno. Android y escalabilidad no probados | Parcial |

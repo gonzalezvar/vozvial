@@ -20,7 +20,7 @@ Fuente: `docs/evaluacion/resumen-final.md`, que cita el archivo de origen de cad
 |---|---|
 | Criterios de aceptación | 50: 49 Cumple, 1 Cumple parcialmente (CA-10.2), 0 No cumple, 0 Sin prueba |
 | Pruebas unitarias (Jest) | 645 de 645 en 59 suites (commit `89340bb`) |
-| Pruebas e2e (Playwright, Pixel 7) | 67 pruebas: 66 pasaron y 1 falló por un defecto de la prueba, corregido en `037ecc4`; la spec repetida dio 4 de 4. Aparte, capturas finales 1 de 1 |
+| Pruebas e2e (Playwright, Pixel 7) | Corrida final: 68 de 68 pasaron (incluye capturas finales; `docs/evaluacion/salidas/e2e-final.txt`). En la primera corrida falló 1 de 67 por un defecto de la prueba, corregido en `037ecc4` |
 | Accesibilidad (axe) | 16 pantallas sin violaciones |
 | Cobertura (pruebas unitarias) | sentencias 89,66 %, ramas 78,36 %, funciones 91,86 %, líneas 92,32 %; `src/core`: 97,28 % de sentencias y 99,25 % de líneas |
 | Duplicación (jscpd) | 0,26 % (1 clon de 46 líneas, estilos de interfaz) |
@@ -261,7 +261,7 @@ Conviene no copiar estas cifras viejas al documento, o aclararlas si se citan.
 
 | Dónde | Qué dice | Qué es lo vigente |
 |---|---|---|
-| `docs/evaluacion/produccion.md:14` (8 de noviembre) | La suite local completa tenía "55 pruebas, 0 fallos" | Hoy la suite e2e tiene 67 pruebas (66 pasaron; la falla era de la prueba y se corrigió) |
+| `docs/evaluacion/produccion.md:14` (8 de noviembre) | La suite local completa tenía "55 pruebas, 0 fallos" | Hoy la suite e2e tiene 68 pruebas y pasan todas |
 | `CHANGELOG.md:104-105` (versión 0.1.0, prototipo) | Matriz 42 Cumple y 7 Sin prueba; e2e 55 de 55; unitarias 503 de 503 | Son las cifras del prototipo. Hoy: 49 Cumple, 0 Sin prueba, 645 unitarias |
 | `README.md:226` y `:481`, `CHANGELOG.md:9`, `docs/calidad-iso25010.md:196` y `:432`, `docs/buenas-practicas.md:24` y `:324` | 643 pruebas unitarias | 645 desde los refactors de hoy (`cc2edb7` y `d191b3c` agregaron una prueba cada uno). Las 643 eran correctas en `a35bd1f` |
 | `docs/buenas-practicas.md:27` | 86 commits | Era la cifra en `a35bd1f`; en `89340bb` son 102 |
@@ -273,4 +273,3 @@ Conviene no copiar estas cifras viejas al documento, o aclararlas si se citan.
 | `docs/historias-usuario.md:194-195` (hasta hoy) | RNF-02 "desde Vercel" y la meta de 4 s "pendiente de la PoC con el modelo en RunPod" | Railway y asistente con Claude (corregido hoy, con fila en `docs/refinamiento-historias.md`) |
 | `docs/ciclo-vida.md:23` (hasta hoy) | "11 parámetros (8 verificados)" | `data/normativa/parametros.json` tiene 11 parámetros y 9 verificados desde su primer commit (`4be1b95`) |
 | `docs/base-normativa.md:84` (hasta hoy) | "unas 40 preguntas frecuentes" | 49 en `data/preguntas-verificadas.json` |
-| Matriz y e2e | Corridas antes de los refactors de hoy | Las e2e no se repitieron después de `3b5c116` a `87e6df3` (sin navegadores de Playwright en la sesión) |

@@ -333,7 +333,7 @@ Tests:       645 passed, 645 total
 | `src/core` | 97,28 % | 87,97 % | 98,99 % | 99,25 % |
 | Global (archivos cargados por alguna prueba) | 89,66 % | 78,36 % | 91,86 % | 92,32 % |
 
-La cifra global tiene un límite: Jest no tiene `collectCoverageFrom`, así que las pantallas de `app/` que ninguna prueba unitaria carga no cuentan. Esas pantallas se prueban con Playwright. La última corrida completa de hoy dio 67 pruebas: 66 pasaron y 1 falló por un defecto de la prueba, que se corrigió y luego pasó 4 de 4 (`e2e.txt` y `e2e-seguridad-reintento.txt`).
+La cifra global tiene un límite: Jest no tiene `collectCoverageFrom`, así que las pantallas de `app/` que ninguna prueba unitaria carga no cuentan. Esas pantallas se prueban con Playwright. La primera corrida completa de hoy dio 67 pruebas: 66 pasaron y 1 falló por un defecto de la prueba, que se corrigió (`e2e.txt`). La corrida final, con todos los refactors, dio 68 de 68 (`e2e-final.txt`).
 
 Algunas pruebas usan un oráculo independiente. `tests/unit/core/plazos-50-casos.test.ts` compara 50 casos de plazos con `date-holidays` (`docs/evaluacion/plazos-50-casos.md`).
 
