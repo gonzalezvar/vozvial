@@ -1,0 +1,26 @@
+# Lineas de codigo por extension en src, app, api y scripts
+# Fecha: 2026-12-13, commit 89340bb
+# cloc no esta instalado; no se descargo con npx. Conteo con find + wc -l (lineas totales) y grep -cv '^\s*$' (lineas no vacias).
+# Comando: find src app api scripts -type f -name '*.<ext>' | xargs wc -l
+# Incluye comentarios y lineas en blanco en 'total'; 'no vacias' quita solo las lineas en blanco.
+
+ext    archivos      total    no_vacias
+ts          114      15783        14191
+tsx          57       6424         6003
+js            1         17           15
+sh            2         15           15
+py            1        104           81
+
+# Por carpeta (ts + tsx)
+src        134 archivos   16662 lineas
+app         23 archivos    3565 lineas
+api          1 archivos     141 lineas
+scripts     13 archivos    1839 lineas
+
+# Otras extensiones presentes:
+      3 gitkeep
+      1 js
+      1 py
+      2 sh
+    114 ts
+     57 tsx
