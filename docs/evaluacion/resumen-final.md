@@ -43,13 +43,14 @@ Fuente: `docs/evaluacion/salidas/e2e.txt` (guardada en `cf8f792`) y `docs/evalua
 
 | Corrida | Resultado |
 |---|---|
-| Suite completa (`npm run e2e`, 25 archivos `.spec.ts`) | 67 pruebas: 66 pasaron y 1 falló |
+| Suite completa (`npm run e2e`, 25 archivos `.spec.ts`), primera corrida | 67 pruebas: 66 pasaron y 1 falló |
+| Suite completa, corrida final tras los refactors | 68 de 68 pasaron (`salidas/e2e-final.txt`) |
 | Prueba que falló | `e2e/seguridad-cabeceras.spec.ts` "con la CSP carga la app y funcionan wasm, workers de blob y el iframe del PDF". El defecto era de la prueba, no de la app: el Chromium de prueba no tiene visor de PDF y descarga el blob del iframe en lugar de cargarlo. Se corrigió la prueba en `037ecc4`. |
 | Spec de seguridad repetida después de la corrección | 4 de 4 pasan |
 | Capturas finales (`e2e/capturas-finales.spec.ts`, aparte) | 1 de 1 pasa; 17 imágenes en `evidencias/final/` (`docs/trazabilidad.md`, sección "Capturas finales") |
 | axe (`e2e/axe.spec.ts`, CA-04.3) | 1 de 1 pasa; 16 pantallas sin violaciones de ningún nivel (`docs/evaluacion/axe-reporte.md`, `salidas/e2e-axe.txt`) |
 
-- Las e2e **no se repitieron** después de los refactors de hoy (`3b5c116` a `87e6df3`). En esta sesión no había navegadores de Playwright instalados. Los refactors no cambian textos ni comportamiento (la validación del celular es la misma expresión regular movida a `ValidadorRegistro`), y las unitarias pasan, pero no hay corrida e2e que lo confirme.
+- Corrida final sobre el código con todos los refactors (`f2989fd`): `npm run e2e` dio **68 de 68 pruebas pasaron** en 3,5 min (las 67 de la suite más las capturas finales). Salida en `docs/evaluacion/salidas/e2e-final.txt`; la matriz y el reporte de axe se regeneraron con esa corrida.
 - Capturas por criterio en `evidencias/`: 70 archivos `.png`.
 
 ## 4. Cobertura

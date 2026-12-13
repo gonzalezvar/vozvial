@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-13T14:13:09.848Z",
+  "fecha": "2026-12-13T15:00:12.746Z",
   "etiquetas": [
     "wcag2a",
     "wcag2aa"
@@ -52,22 +52,22 @@
     },
     {
       "pantalla": "Detalle del comparendo",
-      "ruta": "/comparendo/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "ruta": "/comparendo/372851c4-66b0-4028-a794-63d18d416514",
       "violaciones": []
     },
     {
       "pantalla": "Detalle del caso",
-      "ruta": "/casos/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "ruta": "/casos/372851c4-66b0-4028-a794-63d18d416514",
       "violaciones": []
     },
     {
       "pantalla": "Solicitud de audiencia (formulario)",
-      "ruta": "/solicitud/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "ruta": "/solicitud/372851c4-66b0-4028-a794-63d18d416514",
       "violaciones": []
     },
     {
       "pantalla": "Solicitud de audiencia (vista previa)",
-      "ruta": "/solicitud/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "ruta": "/solicitud/372851c4-66b0-4028-a794-63d18d416514",
       "violaciones": []
     },
     {

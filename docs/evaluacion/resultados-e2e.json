@@ -6,7 +6,7 @@
     "archivo": "e2e/hu01-crear-cuenta.spec.ts",
     "observado": "Comprobado: Registro exitoso muestra el código de 12 caracteres, se puede escuchar y pide guardarlo",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-01.2": {
     "id": "CA-01.2",
@@ -15,7 +15,7 @@
     "archivo": "e2e/hu01-crear-cuenta.spec.ts",
     "observado": "Comprobado: Un campo vacío se marca con mensaje claro, se lee en voz alta y no se crea la cuenta",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-01.3": {
     "id": "CA-01.3",
@@ -24,7 +24,7 @@
     "archivo": "e2e/hu01-crear-cuenta.spec.ts",
     "observado": "Comprobado: Un celular que no tiene 10 dígitos o no empieza por 3 se rechaza",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-01.4": {
     "id": "CA-01.4",
@@ -33,7 +33,7 @@
     "archivo": "e2e/hu01-crear-cuenta.spec.ts",
     "observado": "Comprobado: El PIN se rechaza diciendo qué regla falló",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-01.5": {
     "id": "CA-01.5",
@@ -42,7 +42,7 @@
     "archivo": "e2e/hu01-crear-cuenta.spec.ts",
     "observado": "Comprobado: Sin la autorización de datos no se crea la cuenta y se enlaza la política",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-01.6": {
     "id": "CA-01.6",
@@ -51,7 +51,7 @@
     "archivo": "e2e/hu01-crear-cuenta.spec.ts",
     "observado": "Comprobado: El PIN no queda en texto plano: ni en el navegador ni en la base del servidor",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-02.1": {
     "id": "CA-02.1",
@@ -60,7 +60,7 @@
     "archivo": "e2e/hu02-entrar.spec.ts",
     "observado": "Comprobado: Con el PIN correcto entro y veo mi nombre en el inicio",
     "observacion": "Hay 2 pruebas con este id; cuenta como Cumple solo si todas pasan.",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-02.2": {
     "id": "CA-02.2",
@@ -69,7 +69,7 @@
     "archivo": "e2e/hu02-entrar.spec.ts",
     "observado": "Comprobado: Con un PIN incorrecto no entro y me dice cuántos intentos quedan",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-02.3": {
     "id": "CA-02.3",
@@ -78,7 +78,7 @@
     "archivo": "e2e/hu02-entrar.spec.ts",
     "observado": "Comprobado: Tras 5 fallos seguidos se bloquea con un contador visible del tiempo restante",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-02.4": {
     "id": "CA-02.4",
@@ -87,7 +87,7 @@
     "archivo": "e2e/hu02-entrar.spec.ts",
     "observado": "Comprobado: Sin actividad la sesión se cierra y vuelve a pedir el PIN",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-03.1": {
     "id": "CA-03.1",
@@ -96,7 +96,7 @@
     "archivo": "e2e/hu03-recuperar.spec.ts",
     "observado": "Comprobado: Con el código correcto y un PIN nuevo entro y mis casos anteriores siguen ahí",
     "observacion": "Hay 2 pruebas con este id; cuenta como Cumple solo si todas pasan.",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-03.2": {
     "id": "CA-03.2",
@@ -105,7 +105,7 @@
     "archivo": "e2e/hu03-recuperar.spec.ts",
     "observado": "Comprobado: Con un código incorrecto se rechaza y el PIN no cambia",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-04.1": {
     "id": "CA-04.1",
@@ -114,7 +114,7 @@
     "archivo": "e2e/hu04-accesibilidad.spec.ts",
     "observado": "getComputedStyle del texto base: Normal 18 px, Grande: 22 px, Muy grande: 26 px. Tras recargar y entrar con el PIN sigue en 26 px.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-04.2": {
     "id": "CA-04.2",
@@ -123,7 +123,7 @@
     "archivo": "e2e/hu04-accesibilidad.spec.ts",
     "observado": "speechSynthesis.speak recibió idioma \"es-CO\" y 562 caracteres que empiezan por \"Hola, Rosa Elena Prueba. Si te para un a\". El botón pasó a \"Detener\" y volvió a \"Escuchar\" al detener y al terminar.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-04.3": {
     "id": "CA-04.3",
@@ -132,7 +132,7 @@
     "archivo": "e2e/axe.spec.ts",
     "observado": "axe (wcag2a, wcag2aa) en 16 pantallas: 0 critical, 0 serious, 0 moderate, 0 minor. Reporte en docs/evaluacion/axe-reporte.md.",
     "observacion": "",
-    "fecha": "2026-12-13T14:13:09.970Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-05.1": {
     "id": "CA-05.1",
@@ -141,7 +141,7 @@
     "archivo": "e2e/hu05-asistente-voz.spec.ts",
     "observado": "Comprobado: Al terminar de hablar muestra lo que entendió con Enviar y Corregir",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-05.2": {
     "id": "CA-05.2",
@@ -150,7 +150,7 @@
     "archivo": "e2e/hu05-asistente-voz.spec.ts",
     "observado": "Comprobado: Sin reconocimiento de voz o con el permiso negado se puede escribir y se explica por qué",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-05.3": {
     "id": "CA-05.3",
@@ -159,7 +159,7 @@
     "archivo": "e2e/hu05-asistente-voz.spec.ts",
     "observado": "Comprobado: La respuesta verificada se lee en voz alta y se puede repetir",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-06.1": {
     "id": "CA-06.1",
@@ -168,7 +168,7 @@
     "archivo": "e2e/hu06-respuestas.spec.ts",
     "observado": "Comprobado: La respuesta muestra norma, artículo y enlace, y al tocar la cita el texto literal y la fecha",
     "observacion": "El enlace al texto oficial aparece al tocar la cita. Solo responde preguntas parecidas a las 49 verificadas: con otras palabras suele abstenerse (ver docs/evaluacion/asistente.md).",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-06.2": {
     "id": "CA-06.2",
@@ -177,7 +177,7 @@
     "archivo": "e2e/hu06-respuestas.spec.ts",
     "observado": "Comprobado: Sin sustento verificado se abstiene y sugiere dónde consultar",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-06.3": {
     "id": "CA-06.3",
@@ -186,7 +186,7 @@
     "archivo": "e2e/hu06-respuestas.spec.ts",
     "observado": "Comprobado: Una pregunta que no es de tránsito se declina explicando los temas cubiertos",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-06.4": {
     "id": "CA-06.4",
@@ -195,7 +195,7 @@
     "archivo": "e2e/hu06-respuestas.spec.ts",
     "observado": "Comprobado: Toda respuesta trae el aviso legal",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-06.5": {
     "id": "CA-06.5",
@@ -204,7 +204,7 @@
     "archivo": "e2e/hu06-respuestas.spec.ts",
     "observado": "Comprobado: Sin internet avisa que el asistente necesita internet y ofrece lo que sí funciona",
     "observacion": "Vale con la app ya abierta antes de perder la conexión: no hay service worker, así que recargar sin internet no abre la app.",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-07.1": {
     "id": "CA-07.1",
@@ -213,7 +213,7 @@
     "archivo": "e2e/hu07-me-pararon.spec.ts",
     "observado": "1 toque desde el inicio. Indicador \"Grabando\" con tiempo 00:02 (MediaRecorder activo).",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-07.2": {
     "id": "CA-07.2",
@@ -222,7 +222,7 @@
     "archivo": "e2e/hu07-me-pararon.spec.ts",
     "observado": "Con permiso: 4.60970, -74.08170 y fecha 13 de diciembre de 2026. Sin permiso: el caso se crea igual con \"Sin ubicación\".",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-07.3": {
     "id": "CA-07.3",
@@ -231,7 +231,7 @@
     "archivo": "e2e/hu07-me-pararon.spec.ts",
     "observado": "Se muestran 4 derechos verificados: L1801-2016-art21, L769-2002-art135, L769-2002-art125, L769-2002-art136. Junto al derecho a grabar aparece la advertencia de la base: \"el artículo habla de 'procedimiento policivo' y 'autoridad de Policía'; si cubre a agentes de tránsito civiles de un organismo municipal no lo dice el texto.\"",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-07.4": {
     "id": "CA-07.4",
@@ -240,16 +240,16 @@
     "archivo": "e2e/hu07-me-pararon.spec.ts",
     "observado": "Caso en Mis casos con audio audio/webm;codecs=opus de 29285 bytes, descifrado y cargado en el reproductor.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-08.1": {
     "id": "CA-08.1",
     "estado": "cumple",
     "prueba": "CA-08.1 una foto queda con fecha y hora y se ve su miniatura",
     "archivo": "e2e/hu08-evidencias.spec.ts",
-    "observado": "Foto con fecha \"domingo 13 de diciembre de 2026, 9:07 a. m.\" y miniatura de 64 x 64.",
+    "observado": "Foto con fecha \"domingo 13 de diciembre de 2026, 10:01 a. m.\" y miniatura de 64 x 64.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-08.2": {
     "id": "CA-08.2",
@@ -258,7 +258,7 @@
     "archivo": "e2e/hu08-evidencias.spec.ts",
     "observado": "Nota dictada (reconocimiento simulado, es-CO) y nota escrita, ambas con fecha y hora.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-08.3": {
     "id": "CA-08.3",
@@ -267,7 +267,7 @@
     "archivo": "e2e/hu08-evidencias.spec.ts",
     "observado": "IndexedDB: 1 caso y 2 contenidos, solo id, iv y datos cifrados. No aparece el texto de la nota ni la firma PNG o webm.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-09.1": {
     "id": "CA-09.1",
@@ -276,7 +276,7 @@
     "archivo": "e2e/hu09-comparendo.spec.ts",
     "observado": "Comprobado: La foto legible llena número, fecha, placa y código",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-09.2": {
     "id": "CA-09.2",
@@ -285,7 +285,7 @@
     "archivo": "e2e/hu09-comparendo.spec.ts",
     "observado": "Comprobado: El dato con baja confianza se resalta y no se guarda sin confirmarlo",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-09.3": {
     "id": "CA-09.3",
@@ -294,7 +294,7 @@
     "archivo": "e2e/hu09-comparendo.spec.ts",
     "observado": "Comprobado: Un código que no está en el catálogo se rechaza",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-09.4": {
     "id": "CA-09.4",
@@ -303,7 +303,7 @@
     "archivo": "e2e/hu09-comparendo.spec.ts",
     "observado": "Comprobado: \"Escribir los datos\" registra el comparendo a mano",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-10.1": {
     "id": "CA-10.1",
@@ -312,7 +312,7 @@
     "archivo": "e2e/hu10-infraccion.spec.ts",
     "observado": "Comprobado: El detalle explica la infracción en palabras sencillas, con su artículo y el texto literal desplegable",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-10.2": {
     "id": "CA-10.2",
@@ -321,7 +321,7 @@
     "archivo": "e2e/hu10-infraccion.spec.ts",
     "observado": "Comprobado: El valor aparece con su unidad, su vigencia y su fuente",
     "observacion": "No aparece un valor en pesos con su año: ninguna infracción tiene valor_referencia verificado y la UVB 2026 está en verificado:false. La app muestra la sanción en SMDLV, la fuente con su fecha de consulta y remite a SIMIT.",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-11.1": {
     "id": "CA-11.1",
@@ -330,7 +330,7 @@
     "archivo": "e2e/hu11-plazos.spec.ts",
     "observado": "Comprobado: Comparendo en vía del viernes 13 nov 2026: fecha límite lunes 23 nov 2026",
     "observacion": "La prueba fija el reloj en el 13 nov 2026. La app no acepta fechas futuras, así que a mano solo se reproduce desde ese día.",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-11.2": {
     "id": "CA-11.2",
@@ -339,7 +339,7 @@
     "archivo": "e2e/hu11-plazos.spec.ts",
     "observado": "Comprobado: Fotodetección notificada el viernes 13 nov 2026: fecha límite martes 1 dic 2026",
     "observacion": "La prueba fija el reloj en el 13 nov 2026. La app no acepta fechas futuras, así que a mano solo se reproduce desde ese día.",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-11.3": {
     "id": "CA-11.3",
@@ -348,7 +348,7 @@
     "archivo": "e2e/hu11-plazos.spec.ts",
     "observado": "Comprobado: En fotodetección se pregunta la fecha de la notificación y el cálculo dice qué fecha usó",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-11.4": {
     "id": "CA-11.4",
@@ -357,7 +357,7 @@
     "archivo": "e2e/hu11-plazos.spec.ts",
     "observado": "Comprobado: El caso muestra los días hábiles restantes o que el plazo venció",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-12.1": {
     "id": "CA-12.1",
@@ -366,7 +366,7 @@
     "archivo": "e2e/hu12-recordatorios.spec.ts",
     "observado": "Comprobado: Con 2 días hábiles o menos el inicio muestra una alerta que lleva al caso",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-12.2": {
     "id": "CA-12.2",
@@ -375,7 +375,7 @@
     "archivo": "e2e/hu12-recordatorios.spec.ts",
     "observado": "Comprobado: El día límite la alerta dice \"Hoy vence tu plazo para …\"",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-13.1": {
     "id": "CA-13.1",
@@ -384,7 +384,7 @@
     "archivo": "e2e/hu13-solicitud.spec.ts",
     "observado": "Vista previa generada con el PDF real (texto del documento; este Chromium no tiene visor de PDF): número 99000000001301, cédula, organismo, art. 131 (descripción), fecha límite 23 nov 2026, hechos, art. 136 y 2 pruebas con huella SHA-256.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-13.2": {
     "id": "CA-13.2",
@@ -393,16 +393,16 @@
     "archivo": "e2e/hu13-solicitud.spec.ts",
     "observado": "Sin cédula: no hay vista previa, la alerta dice \"Falta tu número de cédula.\" y \"Ir a: Tu cédula\" deja el foco en el campo.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-13.3": {
     "id": "CA-13.3",
     "estado": "cumple",
     "prueba": "CA-13.3 \"Descargar PDF\" baja solicitud-audiencia-<numero>.pdf con el número, la cédula, el artículo y las evidencias",
     "archivo": "e2e/hu13-solicitud.spec.ts",
-    "observado": "Archivo solicitud-audiencia-99000000001301.pdf de 4154 bytes y 2 página(s). El texto leído con pdf-parse trae el número, la cédula, el art. 136 y las 2 pruebas con la huella SHA-256 que coincide con la foto y la nota.",
+    "observado": "Archivo solicitud-audiencia-99000000001301.pdf de 4153 bytes y 2 página(s). El texto leído con pdf-parse trae el número, la cédula, el art. 136 y las 2 pruebas con la huella SHA-256 que coincide con la foto y la nota.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-14.1": {
     "id": "CA-14.1",
@@ -411,16 +411,16 @@
     "archivo": "e2e/hu14-mis-casos.spec.ts",
     "observado": "Orden en pantalla: vence hoy, 4 días hábiles restantes y vencido; cada fila con estado \"Abierto\" y su plazo.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-14.2": {
     "id": "CA-14.2",
     "estado": "cumple",
     "prueba": "CA-14.2 Exportar descarga un ZIP con caso.json, las evidencias con su fecha y LEEME.txt, tras avisar que no va cifrado",
     "archivo": "e2e/hu14-exportar-borrar.spec.ts",
-    "observado": "Descargó vozvial-caso-99000000001402-2026-12-13.zip con LEEME.txt, caso.json, evidencias/01-audio-2026-12-13-09-07-52.webm, evidencias/02-foto-2026-12-13-09-07-54.png, evidencias/03-nota-2026-12-13-09-07-55.txt, solicitud-audiencia.pdf. caso.json legible con 3 evidencias; foto idéntica a la original, audio webm y nota en texto, cada entrada con la fecha de su evidencia. Incluye solicitud-audiencia.pdf (empieza por %PDF-) con el número del comparendo, la cédula y el art. 136 de la Ley 769 de 2002.",
+    "observado": "Descargó vozvial-caso-99000000001402-2026-12-13.zip con LEEME.txt, caso.json, evidencias/01-audio-2026-12-13-10-02-41.webm, evidencias/02-foto-2026-12-13-10-02-43.png, evidencias/03-nota-2026-12-13-10-02-43.txt, solicitud-audiencia.pdf. caso.json legible con 3 evidencias; foto idéntica a la original, audio webm y nota en texto, cada entrada con la fecha de su evidencia. Incluye solicitud-audiencia.pdf (empieza por %PDF-) con el número del comparendo, la cédula y el art. 136 de la Ley 769 de 2002.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-14.3": {
     "id": "CA-14.3",
@@ -429,7 +429,7 @@
     "archivo": "e2e/hu14-exportar-borrar.spec.ts",
     "observado": "Tras confirmar, el caso desaparece de Mis casos; en IndexedDB no quedan el caso ni el contenido de sus 2 evidencias (solo la marca de borrado con id y fecha). En el servidor el caso queda como marca { borrado: true } sin iv ni datos, para que los otros dispositivos también lo borren, y sus evidencias responden 404. Al volver a entrar no reaparece.",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "CA-14.4": {
     "id": "CA-14.4",
@@ -438,7 +438,7 @@
     "archivo": "e2e/hu14-borrar-todo.spec.ts",
     "observado": "Comprobado: Al borrar todo con el PIN la app vuelve a la bienvenida y no quedan datos ni en el navegador ni en el servidor",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   },
   "RNF-01": {
     "id": "RNF-01",
@@ -447,6 +447,6 @@
     "archivo": "e2e/rnf01-privacidad.spec.ts",
     "observado": "Comprobado: La peticion solo lleva el texto de la pregunta",
     "observacion": "",
-    "fecha": "2026-12-13T14:09:22.790Z"
+    "fecha": "2026-12-13T15:03:15.215Z"
   }
 }

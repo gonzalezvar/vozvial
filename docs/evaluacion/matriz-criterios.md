@@ -9,8 +9,8 @@ Archivo generado por el reporter `e2e/reporter-matriz.ts` al correr Playwright, 
 
 ## Resumen
 
-- Fecha de generación: 13 de diciembre de 2026, 9:13 a. m.
-- Última ejecución registrada: 13 de diciembre de 2026, 9:13 a. m.
+- Fecha de generación: 13 de diciembre de 2026, 10:03 a. m.
+- Última ejecución registrada: 13 de diciembre de 2026, 10:03 a. m.
 - Total de criterios: 50
 - Cumple: 49
 - Cumple parcialmente: 1
@@ -83,7 +83,7 @@ Archivo generado por el reporter `e2e/reporter-matriz.ts` al correr Playwright, 
 
 | Criterio | Resultado esperado | Resultado observado | Cumple / No cumple | Observación | Evidencia |
 |---|---|---|---|---|---|
-| CA-08.1 Foto | Miniatura en la lista de evidencias | Foto con fecha "domingo 13 de diciembre de 2026, 9:07 a. m." y miniatura de 64 x 64. | Cumple | (prueba: e2e/hu08-evidencias.spec.ts, 2026-12-13) | [CA-08.1.png](../../evidencias/CA-08.1.png) |
+| CA-08.1 Foto | Miniatura en la lista de evidencias | Foto con fecha "domingo 13 de diciembre de 2026, 10:01 a. m." y miniatura de 64 x 64. | Cumple | (prueba: e2e/hu08-evidencias.spec.ts, 2026-12-13) | [CA-08.1.png](../../evidencias/CA-08.1.png) |
 | CA-08.2 Nota por voz o texto | Nota visible con fecha y hora | Nota dictada (reconocimiento simulado, es-CO) y nota escrita, ambas con fecha y hora. | Cumple | (prueba: e2e/hu08-evidencias.spec.ts, 2026-12-13) | [CA-08.2.png](../../evidencias/CA-08.2.png) |
 | CA-08.3 Evidencias cifradas | Solo se ven datos cifrados, sin texto ni imagen legible | IndexedDB: 1 caso y 2 contenidos, solo id, iv y datos cifrados. No aparece el texto de la nota ni la firma PNG o webm. | Cumple | (prueba: e2e/hu08-evidencias.spec.ts, 2026-12-13) | [CA-08.3.png](../../evidencias/CA-08.3.png) |
 
@@ -125,14 +125,14 @@ Archivo generado por el reporter `e2e/reporter-matriz.ts` al correr Playwright, 
 |---|---|---|---|---|---|
 | CA-13.1 Vista previa | PDF con mis datos, los del comparendo, la lista de evidencias y la norma citada | Vista previa generada con el PDF real (texto del documento; este Chromium no tiene visor de PDF): número 99000000001301, cédula, organismo, art. 131 (descripción), fecha límite 23 nov 2026, hechos, art. 136 y 2 pruebas con huella SHA-256. | Cumple | (prueba: e2e/hu13-solicitud.spec.ts, 2026-12-13) | [CA-13.1.png](../../evidencias/CA-13.1.png) |
 | CA-13.2 Datos faltantes | La app dice qué falta (cédula, dirección de notificación, ciudad, organismo de tránsito, hechos o datos del comparendo) y me lleva a completarlo | Sin cédula: no hay vista previa, la alerta dice "Falta tu número de cédula." y "Ir a: Tu cédula" deja el foco en el campo. | Cumple | (prueba: e2e/hu13-solicitud.spec.ts, 2026-12-13) | [CA-13.2.png](../../evidencias/CA-13.2.png) |
-| CA-13.3 Descarga | Archivo `solicitud-audiencia-<numero>.pdf` | Archivo solicitud-audiencia-99000000001301.pdf de 4154 bytes y 2 página(s). El texto leído con pdf-parse trae el número, la cédula, el art. 136 y las 2 pruebas con la huella SHA-256 que coincide con la foto y la nota. | Cumple | (prueba: e2e/hu13-solicitud.spec.ts, 2026-12-13) | [CA-13.3.png](../../evidencias/CA-13.3.png) |
+| CA-13.3 Descarga | Archivo `solicitud-audiencia-<numero>.pdf` | Archivo solicitud-audiencia-99000000001301.pdf de 4153 bytes y 2 página(s). El texto leído con pdf-parse trae el número, la cédula, el art. 136 y las 2 pruebas con la huella SHA-256 que coincide con la foto y la nota. | Cumple | (prueba: e2e/hu13-solicitud.spec.ts, 2026-12-13) | [CA-13.3.png](../../evidencias/CA-13.3.png) |
 
 ## HU-14 · Mis casos
 
 | Criterio | Resultado esperado | Resultado observado | Cumple / No cumple | Observación | Evidencia |
 |---|---|---|---|---|---|
 | CA-14.1 Orden por urgencia | Cada caso con estado y días restantes | Orden en pantalla: vence hoy, 4 días hábiles restantes y vencido; cada fila con estado "Abierto" y su plazo. | Cumple | (prueba: e2e/hu14-mis-casos.spec.ts, 2026-12-13) | [CA-14.1.png](../../evidencias/CA-14.1.png) |
-| CA-14.2 Exportar (refinado 2026-12-13, ver refinamiento) | ZIP `vozvial-caso-<numero>-<fecha>.zip` con `caso.json`, `evidencias/`, `LEEME.txt` y `solicitud-audiencia.pdf` si el caso tiene los datos completos; antes avisa que queda sin cifrar | Descargó vozvial-caso-99000000001402-2026-12-13.zip con LEEME.txt, caso.json, evidencias/01-audio-2026-12-13-09-07-52.webm, evidencias/02-foto-2026-12-13-09-07-54.png, evidencias/03-nota-2026-12-13-09-07-55.txt, solicitud-audiencia.pdf. caso.json legible con 3 evidencias; foto idéntica a la original, audio webm y nota en texto, cada entrada con la fecha de su evidencia. Incluye solicitud-audiencia.pdf (empieza por %PDF-) con el número del comparendo, la cédula y el art. 136 de la Ley 769 de 2002. | Cumple | (prueba: e2e/hu14-exportar-borrar.spec.ts, 2026-12-13) | [CA-14.2.png](../../evidencias/CA-14.2.png) |
+| CA-14.2 Exportar (refinado 2026-12-13, ver refinamiento) | ZIP `vozvial-caso-<numero>-<fecha>.zip` con `caso.json`, `evidencias/`, `LEEME.txt` y `solicitud-audiencia.pdf` si el caso tiene los datos completos; antes avisa que queda sin cifrar | Descargó vozvial-caso-99000000001402-2026-12-13.zip con LEEME.txt, caso.json, evidencias/01-audio-2026-12-13-10-02-41.webm, evidencias/02-foto-2026-12-13-10-02-43.png, evidencias/03-nota-2026-12-13-10-02-43.txt, solicitud-audiencia.pdf. caso.json legible con 3 evidencias; foto idéntica a la original, audio webm y nota en texto, cada entrada con la fecha de su evidencia. Incluye solicitud-audiencia.pdf (empieza por %PDF-) con el número del comparendo, la cédula y el art. 136 de la Ley 769 de 2002. | Cumple | (prueba: e2e/hu14-exportar-borrar.spec.ts, 2026-12-13) | [CA-14.2.png](../../evidencias/CA-14.2.png) |
 | CA-14.3 Borrar caso (refinado 2026-12-13, ver refinamiento) | El caso ya no aparece y sus datos ya no están en IndexedDB ni en el servidor (solo queda una marca de borrado sin datos) | Tras confirmar, el caso desaparece de Mis casos; en IndexedDB no quedan el caso ni el contenido de sus 2 evidencias (solo la marca de borrado con id y fecha). En el servidor el caso queda como marca { borrado: true } sin iv ni datos, para que los otros dispositivos también lo borren, y sus evidencias responden 404. Al volver a entrar no reaparece. | Cumple | (prueba: e2e/hu14-exportar-borrar.spec.ts, 2026-12-13) | [CA-14.3.png](../../evidencias/CA-14.3.png) |
 | CA-14.4 Borrar todo (refinado 2026-11-08, ver refinamiento) | Pantalla de bienvenida; IndexedDB vacío y la cuenta borrada del servidor | Comprobado: Al borrar todo con el PIN la app vuelve a la bienvenida y no quedan datos ni en el navegador ni en el servidor | Cumple | (prueba: e2e/hu14-borrar-todo.spec.ts, 2026-12-13) | [CA-14.4.png](../../evidencias/CA-14.4.png) |
 
