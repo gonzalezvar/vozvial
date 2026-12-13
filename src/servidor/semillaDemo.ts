@@ -15,9 +15,16 @@ import { RepositorioCasosRemotos, RepositorioEvidenciasRemotas } from './bd/Repo
 import type { ConfiguracionDatos } from './configuracion';
 import { CriptoServidor } from './cuentas/CriptoServidor';
 import { ServicioCuentasServidor } from './cuentas/ServicioCuentasServidor';
+import {
+  DIAS_CALENDARIO_VENCIDO,
+  DIAS_DESDE_RECIBO,
+  DIAS_HABILES_POR_VENCER,
+  DIAS_INFRACCION_A_RECIBO,
+  PlanificadorEscenariosDemo,
+  type EscenarioDemo,
+} from './PlanificadorEscenariosDemo';
 
-/** Escenarios de plazo que se siembran (docs/usuarios-demo.md). */
-export type EscenarioDemo = 'via_urgente' | 'via_vencido' | 'fotodeteccion';
+export type { EscenarioDemo } from './PlanificadorEscenariosDemo';
 
 export interface CuentaDemo {
   nombre: string;
@@ -86,33 +93,6 @@ function instanteBogota(fecha: FechaCivil, hora: string): string {
 }
 
 /**
- * Fecha de comparendo en la via para cada escenario, calculada con los parametros verificados
- * y los festivos reales (ServicioPlazos): asi el escenario se cumple el dia que se siembra.
- */
-export function fechasEscenario(plazos: ServicioPlazos, escenario: EscenarioDemo): { fecha: FechaCivil; notificacion?: FechaCivil } {
-  const hoy = plazos.hoy();
-  const prueba = (fecha: FechaCivil, tipo: 'via' | 'fotodeteccion', notificacion?: FechaCivil) =>
-    plazos.estado(
-      Comparendo.crear({ numero: '000000', fecha, codigoInfraccion: 'C02', tipo, fechaNotificacion: notificacion ?? null }),
-    );
-  if (escenario === 'via_urgente') {
-    for (let d = 0; d <= 30; d++) {
-      const fecha = hoy.sumarDias(-d);
-      const estado = prueba(fecha, 'via');
-      if (estado.nivel === 'urgente' && estado.restantes.dias >= 1 && estado.restantes.dias <= 2) return { fecha };
-    }
-    throw new Error('No se encontro una fecha con el plazo por vencer en 1 o 2 dias habiles');
-  }
-  if (escenario === 'via_vencido') {
-    const fecha = hoy.sumarDias(-45);
-    if (prueba(fecha, 'via').nivel !== 'vencido') throw new Error('La fecha del caso vencido no quedo vencida');
-    return { fecha };
-  }
-  // Fotodeteccion: infraccion hace 20 dias, notificacion recibida hace 2.
-  return { fecha: hoy.sumarDias(-20), notificacion: hoy.sumarDias(-2) };
-}
-
-/**
  * Crea las cuentas de demostracion con casos cifrados en el mismo formato que la app
  * (AlmacenCifrado): JSON de Caso cifrado con AES-GCM y la clave de datos de la cuenta.
  * Idempotente: si la cuenta existe, se borra (con sus casos) y se vuelve a crear.
@@ -127,7 +107,7 @@ export async function sembrarDemo(
   const reloj = opciones.reloj ?? (() => new Date());
   const gestor = new GestorClaves(crypto, { iteraciones });
   const derivador = new DerivadorVerificador(crypto);
-  const plazos = ServicioPlazos.crear({ reloj });
+  const planificador = new PlanificadorEscenariosDemo(ServicioPlazos.crear({ reloj }));
   const servicio = new ServicioCuentasServidor(bd, {
     cripto: new CriptoServidor(config.secreto, config.scrypt),
     iteracionesAuth: config.iteracionesAuth,
@@ -179,7 +159,7 @@ export async function sembrarDemo(
 
     let numeroEvidencias = 0;
     for (const [indice, definicion] of demo.casos.entries()) {
-      const { fecha, notificacion } = fechasEscenario(plazos, definicion.escenario);
+      const { fecha, notificacion } = planificador.fechas(definicion.escenario);
       const casoId = crypto.randomUUID();
       const creadoEn = instanteBogota(fecha, '07:40');
       const evidencias: Evidencia[] = [];
@@ -247,10 +227,35 @@ export async function sembrarDemo(
 }
 
 const ESCENARIOS_TEXTO: Record<EscenarioDemo, string> = {
-  via_urgente: 'comparendo en la vía con el plazo por vencer en 1 o 2 días hábiles',
-  via_vencido: 'comparendo en la vía con el plazo vencido',
-  fotodeteccion: 'comparendo por fotodetección (notificación recibida hace 2 días)',
+  via_urgente: `comparendo en la vía al que le quedan ${DIAS_HABILES_POR_VENCER} días hábiles el día de la siembra`,
+  via_vencido: `comparendo en la vía de hace ${DIAS_CALENDARIO_VENCIDO} días, con el plazo vencido`,
+  fotodeteccion: `comparendo por fotodetección recibido hace ${DIAS_DESDE_RECIBO} días (infracción ${DIAS_INFRACCION_A_RECIBO} días antes del recibo)`,
 };
+
+const NOMBRE_ESCENARIO: Record<EscenarioDemo, string> = {
+  via_urgente: 'Por vencer (vía)',
+  via_vencido: 'Vencido (vía)',
+  fotodeteccion: 'Fotodetección',
+};
+
+/** Fecha fija del ejemplo del documento: lunes 14 de diciembre de 2026, 10:00 en Bogotá. */
+const INSTANTE_EJEMPLO = '2026-12-14T15:00:00.000Z';
+
+/** Tabla con las fechas que daría la semilla si se corriera en INSTANTE_EJEMPLO. */
+function tablaEjemplo(): string {
+  const planificador = new PlanificadorEscenariosDemo(ServicioPlazos.crear({ reloj: () => new Date(INSTANTE_EJEMPLO) }));
+  const escenarios: EscenarioDemo[] = ['via_urgente', 'via_vencido', 'fotodeteccion'];
+  const filas = escenarios.map((e) => {
+    const f = planificador.fechas(e);
+    const recibo = f.notificacion ? f.notificacion.formatoLargo() : 'no aplica';
+    return `| ${NOMBRE_ESCENARIO[e]} | ${f.fecha.formatoLargo()} | ${recibo} | ${f.fechaLimite.formatoLargo()} | ${f.mensaje} |`;
+  });
+  return [
+    '| Caso | Fecha del comparendo (o de la infracción) | Fecha de recibo | Fecha límite | Lo que dice la app |',
+    '|---|---|---|---|---|',
+    ...filas,
+  ].join('\n');
+}
 
 /** Contenido de docs/usuarios-demo.md, generado desde CUENTAS_DEMO para que no se desalineen. */
 export function documentoUsuariosDemo(): string {
@@ -276,13 +281,37 @@ ${filas}
 
 ## Qué trae cada cuenta
 
-Las fechas se calculan el día en que se siembra, con los parámetros verificados de \`data/normativa/parametros.json\`
-y los festivos de Colombia. Por eso el caso "por vencer" solo está por vencer los días siguientes a la siembra:
-para refrescarlo hay que volver a correr la semilla.
-
 ${detalle}
 
 Los códigos de infracción existen y están verificados en \`data/infracciones.json\`.
+
+## Qué casos vas a ver
+
+Al entrar con una cuenta, en "Mis casos" y en el aviso de plazos aparecen tres tipos de caso:
+
+- **Por vencer (vía).** Le quedan exactamente ${DIAS_HABILES_POR_VENCER} días hábiles el día en que se sembró. La app lo marca como urgente
+  y lo muestra en el aviso de plazos (CA-12.1).
+- **Vencido (vía).** El comparendo es de hace ${DIAS_CALENDARIO_VENCIDO} días: el plazo de días hábiles ya pasó y la app dice en qué fecha venció.
+- **Fotodetección.** El comparendo se recibió hace ${DIAS_DESDE_RECIBO} días. El plazo se cuenta desde el día siguiente al recibo, no desde
+  la infracción, y la app dice qué fecha usó (CA-11.2 y CA-11.3).
+
+## Las fechas se calculan al sembrar
+
+La semilla no guarda fechas fijas. Cada vez que se corre, toma el día de hoy y elige las fechas de cada caso con
+\`CalculadoraPlazos\` (la misma clase que usa la app), los parámetros verificados de \`data/normativa/parametros.json\`
+y los festivos de Colombia (\`FestivosColombia\`). Así el caso "por vencer" queda con ${DIAS_HABILES_POR_VENCER} días hábiles exactos,
+aunque haya fines de semana o festivos de por medio.
+
+Con cada día hábil que pasa sin volver a sembrar, el caso "por vencer" baja a 1 día, luego a "Hoy vence tu plazo"
+y después queda vencido. Para verlo otra vez con ${DIAS_HABILES_POR_VENCER} días hay que volver a correr la semilla.
+
+Ejemplo: si la semilla se corre el lunes 14 de diciembre de 2026, las fechas quedan así (el plazo de fotodetección salta
+el viernes 25 de diciembre, Navidad):
+
+${tablaEjemplo()}
+
+Esta tabla la genera el mismo código de la semilla, y la prueba \`tests/unit/servidor/PlanificadorEscenariosDemo.test.ts\`
+comprueba estas fechas.
 
 ## Cómo se siembran
 
@@ -290,6 +319,8 @@ Los códigos de infracción existen y están verificados en \`data/infracciones.
 # Contra una base local (PGlite en una carpeta) o un Postgres propio:
 npx tsx scripts/sembrar-demo.ts --url-bd postgres://usuario:clave@localhost:5432/vozvial
 # Sin --url-bd usa DATABASE_URL. Con --pglite <carpeta> usa PGlite en disco.
+# Solo regenerar este documento, sin tocar ninguna base:
+npx tsx scripts/sembrar-demo.ts --solo-doc
 \`\`\`
 
 La semilla es idempotente: si una cuenta ya existe, la borra con sus casos y la vuelve a crear.

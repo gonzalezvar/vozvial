@@ -47,6 +47,8 @@ describe('semilla de demostracion', () => {
     // El catalogo solo carga las infracciones verificadas.
     const catalogo = new CatalogoInfracciones(infracciones as never);
     const niveles: string[] = [];
+    const restantesUrgentes: number[] = [];
+    const recibos: string[] = [];
     let notas = 0;
     let fotodeteccion = 0;
 
@@ -68,8 +70,13 @@ describe('semilla de demostracion', () => {
         const caso = Caso.desdeJSON(JSON.parse(await gestor.descifrarTexto(claveDatos, registro)) as CasoJSON);
         expect(caso.comparendo).not.toBeNull();
         expect(catalogo.existe(caso.comparendo!.codigoInfraccion)).toBe(true);
-        niveles.push(plazos.estado(caso.comparendo!).nivel);
-        if (caso.comparendo!.tipo === 'fotodeteccion') fotodeteccion += 1;
+        const estado = plazos.estado(caso.comparendo!);
+        niveles.push(estado.nivel);
+        if (estado.nivel === 'urgente') restantesUrgentes.push(estado.restantes.dias);
+        if (caso.comparendo!.tipo === 'fotodeteccion') {
+          fotodeteccion += 1;
+          recibos.push(caso.comparendo!.fechaNotificacion!.aISO());
+        }
         notas += caso.evidencias.filter((e) => e.tipo === 'nota').length;
 
         for (const evidencia of caso.evidencias.filter((e) => e.tieneArchivo())) {
@@ -83,12 +90,15 @@ describe('semilla de demostracion', () => {
       }
     }
 
-    // Plazo por vencer en 1 o 2 dias habiles, uno vencido, uno de fotodeteccion y al menos una nota.
+    // Plazo por vencer en 2 dias habiles exactos, uno vencido, uno de fotodeteccion con fecha de recibo y al menos una nota.
     expect(niveles).toContain('urgente');
     expect(niveles).toContain('vencido');
     expect(fotodeteccion).toBeGreaterThan(0);
     expect(notas).toBeGreaterThan(0);
     expect(niveles.filter((n) => n === 'urgente')).toHaveLength(3);
+    expect(restantesUrgentes).toEqual([2, 2, 2]);
+    // El reloj del entorno marca el lunes 9 nov 2026: el recibo fue dos dias antes.
+    expect(recibos).toEqual(['2026-11-07', '2026-11-07']);
   });
 
   it('el documento lista celular, PIN y codigo de cada cuenta con la advertencia', () => {
