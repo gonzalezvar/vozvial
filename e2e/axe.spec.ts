@@ -5,7 +5,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { capturar, crearCuentaYEntrar } from './utilidades';
+import { irAlInicio, registrarManual } from './comparendo-comun';
+import { capturar, CUENTA, crearCuentaYEntrar } from './utilidades';
 
 const CARPETA = path.join(__dirname, '..', 'docs', 'evaluacion');
 const IMPACTOS = ['critical', 'serious', 'moderate', 'minor'] as const;
@@ -56,6 +57,40 @@ async function desdeInicio(page: Page, reportes: ReportePantalla[], acceso: Loca
   reportes.push(await analizar(page, pantalla));
   await page.goBack();
   await esperarPantalla(page, /\/inicio$/, /^Hola,/);
+}
+
+/** Número de prueba del comparendo con el que se revisan el detalle del caso y la solicitud. */
+const NUMERO_AXE = '99000000000413';
+
+/** Hoy en Bogotá como dd/mm/aaaa: la app no acepta fechas de infracción futuras. */
+function hoyEnBogota(): string {
+  return new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
+}
+
+/**
+ * Registra un comparendo a mano y revisa su detalle, el detalle del caso y la solicitud de audiencia
+ * (HU-13), primero con el formulario y después con la vista previa generada. Termina en el inicio.
+ */
+async function analizarCasoYSolicitud(page: Page, reportes: ReportePantalla[]): Promise<void> {
+  await registrarManual(page, { numero: NUMERO_AXE, fecha: hoyEnBogota(), placa: 'AXE413', codigo: 'C02', tipo: 'via' });
+  await esperarPantalla(page, /\/comparendo\/[^/]+$/, 'Tu comparendo');
+  reportes.push(await analizar(page, 'Detalle del comparendo'));
+  await page.getByRole('link', { name: 'Ver el caso completo' }).click();
+  await esperarPantalla(page, /\/casos\/[^/]+$/, `Comparendo ${NUMERO_AXE}`);
+  reportes.push(await analizar(page, 'Detalle del caso'));
+  await page.getByRole('link', { name: 'Generar solicitud de audiencia' }).click();
+  await esperarPantalla(page, /\/solicitud\/[^/]+$/, 'Solicitud de audiencia');
+  reportes.push(await analizar(page, 'Solicitud de audiencia (formulario)'));
+  await page.getByTestId('campo-cedula').fill(CUENTA.cedula);
+  await page.getByTestId('campo-direccion').fill('Carrera de prueba 10 # 20-30');
+  await page.getByTestId('campo-ciudad').fill('Bogotá');
+  await page.getByTestId('campo-organismo').fill('Secretaría Distrital de Movilidad de prueba');
+  await page.getByTestId('campo-hechos').fill('Me detuve un minuto para recoger a mi esposa.');
+  await page.getByTestId('generar-solicitud').click();
+  await expect(page.getByTestId('vista-previa')).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(400);
+  reportes.push(await analizar(page, 'Solicitud de audiencia (vista previa)'));
+  await irAlInicio(page);
 }
 
 function contar(violaciones: Violacion[], impacto: Impacto) {
@@ -130,6 +165,7 @@ test('CA-04.3 sin violaciones serias ni criticas en pantallas principales', asyn
   await desdeInicio(page, reportes, page.getByTestId('ir-ajustes'), 'Ajustes', /\/ajustes$/, 'Ajustes');
   await desdeInicio(page, reportes, page.getByRole('link', { name: /Acerca del prototipo/ }), 'Acerca del prototipo', /\/acerca$/, 'Acerca del prototipo');
   await desdeInicio(page, reportes, page.getByTestId('ir-ayuda'), 'Ayuda', /\/ayuda$/, 'Ayuda');
+  await analizarCasoYSolicitud(page, reportes);
 
   // Me pararon va al final porque al abrirla puede empezar a grabar y crear un caso.
   await page.getByTestId('boton-me-pararon').click();

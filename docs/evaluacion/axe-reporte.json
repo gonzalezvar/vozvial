@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-08T22:01:09.442Z",
+  "fecha": "2026-12-13T14:13:09.848Z",
   "etiquetas": [
     "wcag2a",
     "wcag2aa"
@@ -48,6 +48,26 @@
     {
       "pantalla": "Ayuda",
       "ruta": "/ayuda",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Detalle del comparendo",
+      "ruta": "/comparendo/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Detalle del caso",
+      "ruta": "/casos/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Solicitud de audiencia (formulario)",
+      "ruta": "/solicitud/287e25f0-2eb7-437b-be1d-40cff334a082",
+      "violaciones": []
+    },
+    {
+      "pantalla": "Solicitud de audiencia (vista previa)",
+      "ruta": "/solicitud/287e25f0-2eb7-437b-be1d-40cff334a082",
       "violaciones": []
     },
     {
