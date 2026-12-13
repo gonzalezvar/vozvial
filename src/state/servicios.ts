@@ -4,6 +4,7 @@ import { ClienteCuentas } from '../services/ClienteCuentas';
 import { ClienteSincronizacion } from '../services/ClienteSincronizacion';
 import { RepositorioCasos } from '../services/RepositorioCasos';
 import { ServicioCuenta } from '../services/ServicioCuenta';
+import { ServicioExportacion } from '../services/ServicioExportacion';
 import { SincronizadorCasos } from '../services/SincronizadorCasos';
 import { CONFIG } from './configuracion';
 import { useSesion } from './sesion';
@@ -91,4 +92,12 @@ export function detenerSincronizador(): void {
   sincronizador?.detener();
   sincronizador = null;
   tokenDelSincronizador = null;
+}
+
+/**
+ * Exportacion de un caso a ZIP (CA-14.2). Sin fuente de PDF el ZIP no lleva la solicitud;
+ * cuando exista el servicio que genera el PDF de la solicitud se pasa aqui como fuentePDF.
+ */
+export function crearServicioExportacion(): ServicioExportacion {
+  return new ServicioExportacion({ lector: obtenerRepositorioCasos(), fuentePDF: null });
 }

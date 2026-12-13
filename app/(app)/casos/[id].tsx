@@ -6,6 +6,7 @@ import type { Caso } from '../../../src/core/Caso';
 import { useCasos } from '../../../src/state/casos';
 import { obtenerRepositorioCasos } from '../../../src/state/servicios';
 import { Alerta, Boton, Cargando, EtiquetaEstado, Pantalla, Tarjeta, Texto, useTema } from '../../../src/ui';
+import { AccionExportar } from '../../../src/ui/caso/AccionExportar';
 import { DatoEnLinea } from '../../../src/ui/caso/DatoEnLinea';
 import { fechaHoraCaso, tituloCaso } from '../../../src/ui/caso/formatoCaso';
 import { SeccionComparendo } from '../../../src/ui/caso/SeccionComparendo';
@@ -91,6 +92,7 @@ export default function DetalleCaso() {
             icono="solicitud"
             href={`/solicitud/${caso.id}`}
           />
+          <AccionExportar caso={caso} />
           {confirmarBorrado ? (
             <Alerta titulo="¿Borrar este caso?" tono="peligro" anunciar>
               <Texto>Se borra para siempre, con todas sus evidencias. No se puede deshacer.</Texto>
