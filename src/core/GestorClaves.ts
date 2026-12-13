@@ -26,7 +26,7 @@ export interface OpcionesGestorClaves {
   iteraciones?: number;
 }
 
-const LARGO_IV_BYTES = 12;
+export const LARGO_IV_BYTES = 12;
 const USOS_DATOS: KeyUsage[] = ['encrypt', 'decrypt'];
 
 /**

@@ -5,7 +5,7 @@ import { Comparendo } from '../core/Comparendo';
 import { DerivadorVerificador } from '../core/DerivadorVerificador';
 import { Evidencia } from '../core/Evidencia';
 import { FechaCivil } from '../core/FechaCivil';
-import { GestorClaves } from '../core/GestorClaves';
+import { GestorClaves, LARGO_IV_BYTES } from '../core/GestorClaves';
 import { ITERACIONES_PBKDF2_POR_DEFECTO } from '../core/DerivadorPBKDF2';
 import { ValidadorRegistro } from '../core/ValidadorRegistro';
 import { ServicioPlazos } from '../services/ServicioPlazos';
@@ -207,8 +207,8 @@ export async function sembrarDemo(
       await casosRepo.guardar(cuenta.id, { id: casoId, iv: cifrado.iv, datos: cifrado.datos, actualizadoEn });
 
       if (foto) {
-        // Mismo formato que AlmacenCifrado.guardarContenidoEvidencia: AES-GCM sobre los bytes, iv de 12 bytes.
-        const iv = crypto.getRandomValues(new Uint8Array(12));
+        // Mismo formato que AlmacenCifrado.guardarContenidoEvidencia: AES-GCM sobre los bytes, iv de LARGO_IV_BYTES.
+        const iv = crypto.getRandomValues(new Uint8Array(LARGO_IV_BYTES));
         const datos = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, claveDatos, foto.bytes));
         await evidenciasRepo.guardar(cuenta.id, {
           id: foto.evidencia.id,
