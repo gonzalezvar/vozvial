@@ -1,0 +1,311 @@
+%% Diagrama de clases de VozVial: dominio (src/core), servicios (src/services) y el proveedor del servidor.
+%% Fuente del PNG docs/img/diagrama-clases.png. Regenerar con:
+%% npx -y @mermaid-js/mermaid-cli -i docs/img/diagrama-clases.mmd -o docs/img/diagrama-clases.png --size 2400 -b white
+%% Convenciones: + publico, - private, # protected, $ estatico. Las flechas punteadas con la etiqueta
+%% "estructural" son interfaces que la clase cumple por su forma, sin la palabra implements.
+classDiagram
+  direction TB
+
+  namespace Caso_y_evidencias {
+    class Caso {
+      +id: string
+      +estado: EstadoCaso
+      +evidencias: Evidencia[]
+      +comparendo: Comparendo | null
+      -constructor(datos)
+      +crear(datos)$ Caso
+      +agregarEvidencia(evidencia) Caso
+      +conComparendo(comparendo) Caso
+      +terminarRegistro() Caso
+      -con(cambios) Caso
+    }
+    class Evidencia {
+      +id: string
+      +tipo: TipoEvidencia
+      +creadaEn: string
+      -constructor(datos)
+      +crear(datos)$ Evidencia
+      +tieneArchivo() boolean
+    }
+    class Comparendo {
+      +numero: string
+      +fecha: FechaCivil
+      +codigoInfraccion: string
+      +tipo: TipoComparendo
+      -constructor(datos)
+      +crear(datos)$ Comparendo
+      +fechaBasePlazo() FechaCivil
+    }
+  }
+
+  namespace Plazos {
+    class CalendarioFestivos {
+      <<interface>>
+      +sustento: string[]
+      +esFestivo(fecha) boolean
+      +festivo(fecha) Festivo | null
+      +enRevision(fecha) FestivoEnRevision | null
+    }
+    class FestivosColombia {
+      +reglaNueveDeJulio: ReglaNueveDeJulio
+      -cache: Map
+      +domingoDePascua(anio)$ FechaCivil
+      +esFestivo(fecha) boolean
+    }
+    class ParametrosPlazos {
+      -porTipo: Record
+      -constructor(porTipo)
+      +desdeJSON(json)$ ParametrosPlazos
+      +obtener(tipo) ParametroPlazo
+    }
+    class CalculadoraPlazos {
+      -festivos: CalendarioFestivos
+      -parametros: ParametrosPlazos
+      +esDiaHabil(fecha) boolean
+      +calcular(solicitud) ResultadoPlazo
+    }
+    class ServicioPlazos {
+      -calculadora: CalculadoraPlazos
+      -reloj: Reloj
+      +crear(opciones)$ ServicioPlazos
+      +calcular(comparendo) ResultadoPlazo
+      +estado(comparendo) EstadoPlazo
+    }
+    class ErrorParametroPlazo {
+      +idParametro: string
+    }
+    class ErrorParametroNoVerificado
+  }
+
+  class Error {
+    <<TypeScript>>
+    +message: string
+    +name: string
+  }
+
+  namespace Asistente {
+    class ProveedorRespuesta {
+      <<interface>>
+      +modo: ModoAsistente
+      +responder(pregunta) Promise~RespuestaAsistente~
+    }
+    class AsistenteNormativo {
+      -proveedor: ProveedorRespuesta
+      -detector: DetectorTema | null
+      -base: BaseNormativa | null
+      +responder(pregunta) Promise~RespuestaAsistente~
+      -citasValidas(citas) boolean
+    }
+    class ProveedorVerificado {
+      +umbral: number
+      -indice: MiniSearch
+      +candidatos(pregunta) CandidatoVerificado[]
+      +responder(pregunta) Promise~RespuestaAsistente~
+    }
+    class ProveedorLLM {
+      -url: string
+      -indice: MiniSearch
+      +recuperar(pregunta) FragmentoNormativo[]
+      +responder(pregunta) Promise~RespuestaAsistente~
+    }
+    class ProveedorClaude {
+      -cliente: ClienteMensajesClaude
+      -respaldo: ProveedorRespuesta
+      +responder(pregunta) Promise~RespuestaAsistente~
+      -responderConRespaldo(pregunta, motivo)
+    }
+    class BaseNormativa {
+      -porIdMapa: ReadonlyMap
+      +porId(id) EntradaNormativa | null
+      +cita(id) Cita | null
+    }
+  }
+
+  namespace Voz {
+    class ProveedorVoz {
+      <<interface>>
+      +disponible() Promise~DisponibilidadVoz~
+      +escuchar(opciones) Promise~string~
+      +detener() void
+    }
+    class ProveedorVozWeb {
+      -activo: ReconocedorWeb | null
+      +disponible() Promise~DisponibilidadVoz~
+      +escuchar(opciones) Promise~string~
+      +detener() void
+    }
+    class ProveedorTexto {
+      -motivo: string
+      +disponible() Promise~DisponibilidadVoz~
+      +escuchar() Promise~string~
+      +detener() void
+    }
+  }
+
+  namespace Cuenta_y_cifrado {
+    class ServicioCuenta {
+      -gestor: GestorClaves
+      -credenciales: ServicioCredenciales
+      -remoto: PuertoCuentasRemotas | null
+      +crearCuenta(datos) Promise~CuentaCreada~
+      -controlDe(cuenta) ControlIntentos
+    }
+    class GestorClaves {
+      -derivador: DerivadorPBKDF2
+      +iteraciones: number
+      +envolver(claveDatos, secreto) Promise~ClaveEnvuelta~
+      +desenvolver(envuelta, secreto) Promise~CryptoKey~
+      +cifrar(clave, contenido) Promise~DatosCifrados~
+      +descifrar(clave, cifrado) Promise~Uint8Array~
+    }
+    class ServicioCredenciales {
+      -derivador: DerivadorPBKDF2
+      +crearCredencial(pin) Promise~Credencial~
+      +verificar(pin, credencial) Promise~boolean~
+    }
+    class ControlIntentos {
+      +maxIntentos: number
+      -fallos: number
+      -bloqueadoHasta: number | null
+      +registrarFallo() EstadoIntentos
+      +registrarExito() EstadoIntentos
+      +estado() EstadoIntentos
+    }
+  }
+
+  namespace Clientes_API {
+    class ClienteApiBase {
+      <<abstract>>
+      #baseUrl: string
+      -tiempoMaximoMs: number
+      -fetchFn: Fetch
+      #peticion(p) Promise~Response~
+      #peticionJson(p) Promise~T~
+      #nuloSiNoExiste(operacion) Promise~T | null~
+    }
+    class ClienteCuentas {
+      -derivador: DerivadorVerificador
+      +registrarConSecretos(datos) Promise~SesionRemota~
+      +entrarConPin(celular, pin) Promise~CuentaRemota~
+    }
+    class ClienteSincronizacion {
+      -obtenerToken: funcion del token
+      +listarCasos(desde) Promise
+      +subirCaso(caso) Promise
+      +borrarCaso(id, actualizadoEn) Promise
+    }
+    class PuertoSincronizacion {
+      <<interface>>
+      +listarCasos(desde) Promise
+      +subirCaso(caso) Promise
+      +borrarCaso(id, actualizadoEn) Promise
+    }
+    class SincronizadorCasos {
+      -gestor: GestorClaves
+      -remoto: PuertoSincronizacion
+      +estado: EstadoSincronizacion
+    }
+  }
+
+  namespace Solicitud_y_exportacion {
+    class RepositorioCasos {
+      -almacen: AlmacenCifrado
+      +crear(datos) Promise~Caso~
+      +guardar(caso) Promise~void~
+      +leerContenido(evidenciaId) Promise~Uint8Array~
+    }
+    class GeneradorSolicitud {
+      +faltantes(datos) Faltante[]
+      +armarContenido(caso, opciones) ContenidoSolicitud
+      -validar(caso) DatosCompletos
+    }
+    class FundamentoSolicitud {
+      -base: BaseNormativa
+      +armar(tipo) FundamentoNormativo
+    }
+    class HuellaDigital {
+      -subtle: SubtleCrypto
+      +deBytes(bytes) Promise~string~
+    }
+    class ServicioSolicitud {
+      -generador: GeneradorSolicitud
+      -huellas: HuellaDigital
+      -fundamento: FundamentoSolicitud
+      -pdf: ServicioPDFSolicitud
+      +crear(opciones)$ ServicioSolicitud
+      +faltantes(caso) Faltante[]
+      +generar(caso) Promise~SolicitudGenerada~
+      +generarPDF(caso) Promise~Uint8Array | null~
+    }
+    class ServicioPDFSolicitud {
+      +generar(contenido) Promise~Uint8Array~
+      +nombreArchivo(numeroComparendo)$ string
+    }
+    class FuentePDFSolicitud {
+      <<interface>>
+      +generarPDF(caso) Promise~Uint8Array | null~
+    }
+    class LectorContenidoEvidencia {
+      <<interface>>
+      +leerContenido(evidenciaId) Promise~Uint8Array~
+    }
+    class ServicioExportacion {
+      -lector: LectorContenidoEvidencia
+      -fuentePDF: FuentePDFSolicitud | null
+      -reloj: funcion de fecha
+      +exportar(caso) Promise~ArchivoExportado~
+      +nombreArchivo(caso, fecha)$ string
+    }
+  }
+
+  %% Herencia (extends)
+  Error <|-- ErrorParametroPlazo
+  ErrorParametroPlazo <|-- ErrorParametroNoVerificado
+  ClienteApiBase <|-- ClienteCuentas
+  ClienteApiBase <|-- ClienteSincronizacion
+
+  %% Implementacion de interfaces (implements)
+  CalendarioFestivos <|.. FestivosColombia
+  ProveedorRespuesta <|.. ProveedorVerificado
+  ProveedorRespuesta <|.. ProveedorLLM
+  ProveedorRespuesta <|.. ProveedorClaude
+  ProveedorVoz <|.. ProveedorVozWeb
+  ProveedorVoz <|.. ProveedorTexto
+
+  %% Interfaces que se cumplen por la forma (tipado estructural)
+  PuertoSincronizacion <|.. ClienteSincronizacion : estructural
+  FuentePDFSolicitud <|.. ServicioSolicitud : estructural
+  LectorContenidoEvidencia <|.. RepositorioCasos : estructural
+
+  %% Composicion: la parte se crea dentro del todo y vive con el
+  Caso *-- "0..*" Evidencia
+  Caso *-- "0..1" Comparendo
+  ServicioSolicitud *-- GeneradorSolicitud
+  ServicioSolicitud *-- HuellaDigital
+  ServicioSolicitud *-- FundamentoSolicitud
+  ServicioCuenta *-- GestorClaves
+  ServicioCuenta *-- ServicioCredenciales
+
+  %% Agregacion: la parte se inyecta por el constructor
+  CalculadoraPlazos o-- CalendarioFestivos
+  CalculadoraPlazos o-- ParametrosPlazos
+  ServicioPlazos o-- CalculadoraPlazos
+  AsistenteNormativo o-- ProveedorRespuesta
+  AsistenteNormativo o-- BaseNormativa
+  ProveedorClaude o-- ProveedorRespuesta : respaldo
+  ServicioSolicitud o-- ServicioPDFSolicitud
+  ServicioSolicitud o-- ServicioPlazos : plazos
+  ServicioExportacion o-- FuentePDFSolicitud
+  ServicioExportacion o-- LectorContenidoEvidencia
+  SincronizadorCasos o-- PuertoSincronizacion
+  SincronizadorCasos o-- GestorClaves
+
+  %% Dependencias de uso
+  ServicioCuenta ..> ControlIntentos : crea por cuenta
+  ServicioPlazos ..> Comparendo
+  GeneradorSolicitud ..> Caso
+  ServicioExportacion ..> Caso
+  FundamentoSolicitud --> BaseNormativa
+  ProveedorVerificado --> BaseNormativa
+  RepositorioCasos ..> Caso
+  ParametrosPlazos ..> ErrorParametroNoVerificado : lanza
