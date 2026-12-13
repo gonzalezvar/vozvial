@@ -21,6 +21,7 @@ export type ModoAsistente = 'verificado' | 'llm' | 'claude';
  */
 export type MotivoRespaldo = 'tiempo_agotado' | 'limite' | 'servidor' | 'red' | 'configuracion' | 'salida_invalida';
 
+/** Lo que el asistente devuelve a la pantalla: texto, citas verificadas, modo y aviso legal. */
 export interface RespuestaAsistente {
   tipo: TipoRespuesta;
   texto: string;

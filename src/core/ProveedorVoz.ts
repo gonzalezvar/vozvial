@@ -10,6 +10,7 @@ export interface DisponibilidadVoz {
   motivo?: string;
 }
 
+/** Cómo escuchar una pregunta por voz. */
 export interface OpcionesEscucha {
   /** Idioma BCP 47. Por defecto "es-CO". */
   idioma?: string;
@@ -19,6 +20,7 @@ export interface OpcionesEscucha {
   alParcial?: (texto: string) => void;
 }
 
+/** Reconocimiento de voz sin depender de la plataforma; la versión web está en src/services. */
 export interface ProveedorVoz {
   disponible(): Promise<DisponibilidadVoz>;
   /** Resuelve con el texto reconocido; rechaza si se niega el micrófono o no se entiende nada. */

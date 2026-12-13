@@ -9,12 +9,14 @@ export interface SancionInfraccion {
   unidad: string;
 }
 
+/** Valor de la multa en pesos para una vigencia, con la fuente de donde se tomó. */
 export interface ValorReferenciaInfraccion {
   pesos: number;
   vigencia: number;
   fuente: string;
 }
 
+/** Infracción tal como está en data/infracciones.json (claves en snake_case). */
 export interface InfraccionJSON {
   codigo: string;
   literal: string;
@@ -29,6 +31,7 @@ export interface InfraccionJSON {
   notas: string;
 }
 
+/** Contenido de data/infracciones.json: artículo de origen, fecha de consulta e infracciones. */
 export interface CatalogoInfraccionesJSON {
   articulo_id: string;
   fecha_consulta: string;
@@ -61,6 +64,7 @@ export const MENSAJE_CODIGO_FORMATO = 'Revisa el código. Es una letra y dos nú
 // letra de sufijo (el texto vigente tiene numerales como C.12A).
 const PATRON_CODIGO = /^([A-H])([0-9O]{1,2})([A-Z])?$/;
 
+/** Busca infracciones verificadas por código ("C02"). Las no verificadas no se cargan. */
 export class CatalogoInfracciones {
   private readonly porCodigo: ReadonlyMap<string, Infraccion>;
 

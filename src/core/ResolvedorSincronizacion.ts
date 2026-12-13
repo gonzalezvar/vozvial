@@ -6,6 +6,7 @@ export interface MarcaRegistro {
   borrado: boolean;
 }
 
+/** Qué subir, qué bajar y qué borrar del dispositivo para quedar igual que el servidor. */
 export interface PlanSincronizacion {
   /** Registros locales mas nuevos que los del servidor (o que el servidor no tiene): se suben. */
   subir: MarcaRegistro[];

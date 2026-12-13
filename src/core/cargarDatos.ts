@@ -39,6 +39,7 @@ export function obtenerBaseNormativa(): BaseNormativa {
   return baseCompartida;
 }
 
+/** Cómo armar el asistente: el modo LLM solo se activa si el entorno trae su configuración. */
 export interface OpcionesAsistente {
   /** Variables de entorno; el modo LLM solo se activa si traen LLM_BASE_URL y LLM_MODELO. */
   env?: Record<string, string | undefined>;

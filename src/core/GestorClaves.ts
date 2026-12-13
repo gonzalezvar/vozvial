@@ -15,11 +15,13 @@ export interface ClaveEnvuelta {
   datos: string;
 }
 
+/** Resultado de AES-GCM en base64: el IV y el texto cifrado con su etiqueta. */
 export interface DatosCifrados {
   iv: string;
   datos: string;
 }
 
+/** Iteraciones de PBKDF2 para derivar la clave de envoltura (las pruebas usan menos). */
 export interface OpcionesGestorClaves {
   iteraciones?: number;
 }

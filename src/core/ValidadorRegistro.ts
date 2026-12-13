@@ -9,6 +9,7 @@ export type ReglaRegistro =
   | 'pin_digitos_iguales'
   | 'pin_confirmacion';
 
+/** Lo que la persona escribe en el formulario de registro. */
 export interface DatosRegistro {
   nombre: string;
   celular: string;
@@ -17,12 +18,14 @@ export interface DatosRegistro {
   autorizaDatos: boolean;
 }
 
+/** Un error del registro: el campo, la regla que no cumple y el mensaje para mostrar. */
 export interface ErrorRegistro {
   campo: CampoRegistro;
   regla: ReglaRegistro;
   mensaje: string;
 }
 
+/** Si el registro es válido y, si no, todos sus errores. */
 export interface ResultadoValidacionRegistro {
   valido: boolean;
   errores: ErrorRegistro[];

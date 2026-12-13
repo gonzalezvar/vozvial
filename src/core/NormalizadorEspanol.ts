@@ -220,6 +220,7 @@ export function terminosAfines(a: string, b: string): boolean {
   return Math.min(a.length, b.length) >= 7 && distanciaUno(a, b);
 }
 
+/** Prepara texto en español para buscar: minúsculas, sin tildes, sin palabras vacías y con sinónimos. */
 export class NormalizadorEspanol {
   /** Minúsculas, sin tildes ni diéresis, espacios simples. */
   static sinTildes(texto: string): string {

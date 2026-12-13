@@ -50,6 +50,7 @@ const NUMEROS_EN_PALABRAS: Readonly<Record<string, number>> = {
   cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100,
 };
 
+/** Revisa el texto que redacta Claude: descarta cifras que no estén en los artículos citados, promesas, enlaces y teléfonos. */
 export class ValidadorRedaccion {
   validar(texto: string, citadas: readonly EntradaNormativa[]): ResultadoRedaccion {
     const normal = ValidadorRedaccion.normalizar(texto);

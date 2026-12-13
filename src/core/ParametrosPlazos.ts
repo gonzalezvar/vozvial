@@ -29,6 +29,7 @@ export interface ParametrosJSON {
   unidad_multa?: unknown;
 }
 
+/** Plazo legal verificado: días hábiles, desde cuándo se cuentan y la norma que lo sustenta. */
 export interface ParametroPlazo {
   id: string;
   tipo: TipoPlazo;
@@ -38,6 +39,7 @@ export interface ParametroPlazo {
   sustento: string[];
 }
 
+/** Parámetro de plazo ausente o mal formado en data/normativa/parametros.json. */
 export class ErrorParametroPlazo extends Error {
   readonly idParametro: string;
 
@@ -67,6 +69,7 @@ function esPuntoPartida(valor: unknown): valor is PuntoPartida {
   return typeof valor === 'string' && (PUNTOS_PARTIDA as readonly string[]).includes(valor);
 }
 
+/** Plazos verificados por tipo. Sin parámetro verificado no hay cálculo de plazo. */
 export class ParametrosPlazos {
   private readonly porTipo: Readonly<Record<TipoPlazo, ParametroPlazo>>;
 

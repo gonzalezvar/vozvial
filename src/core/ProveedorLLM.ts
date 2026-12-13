@@ -16,6 +16,7 @@ export type FuncionFetch = (
   init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal },
 ) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
 
+/** Conexión al modelo opcional compatible con OpenAI (solo si existe LLM_BASE_URL). */
 export interface ConfigLLM {
   /** Endpoint compatible con OpenAI, por ejemplo https://xxxx.proxy.runpod.net (con o sin /v1). */
   baseUrl: string;
@@ -26,6 +27,7 @@ export interface ConfigLLM {
   maxFragmentos?: number;
 }
 
+/** Trozo de un artículo verificado que se manda como contexto; el modelo solo puede citar estos ids. */
 export interface FragmentoNormativo {
   /** Id del fragmento: "<idEntrada>#<n>". */
   id: string;

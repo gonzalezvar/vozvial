@@ -4,6 +4,7 @@ export const TIPOS_EVIDENCIA: readonly TipoEvidencia[] = ['audio', 'foto', 'nota
 
 export type CampoEvidencia = 'id' | 'tipo' | 'creadaEn' | 'mime' | 'nombre' | 'tamano' | 'texto' | 'duracionMs';
 
+/** Dato inválido de una evidencia; "campo" dice cuál falló. */
 export class ErrorEvidencia extends Error {
   constructor(
     readonly campo: CampoEvidencia,
@@ -15,6 +16,7 @@ export class ErrorEvidencia extends Error {
   }
 }
 
+/** Datos para crear una evidencia (audio, foto o nota) con Evidencia.crear. */
 export interface DatosEvidencia {
   id: string;
   tipo: TipoEvidencia;
@@ -31,6 +33,7 @@ export interface DatosEvidencia {
   duracionMs?: number | null;
 }
 
+/** Forma serializable de la evidencia, sin el contenido del archivo (ese va cifrado aparte). */
 export interface EvidenciaJSON {
   id: string;
   tipo: TipoEvidencia;

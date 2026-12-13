@@ -13,12 +13,14 @@ export interface Credencial {
   iteraciones: number;
 }
 
+/** Iteraciones de PBKDF2 para el hash del PIN (las pruebas usan menos). */
 export interface OpcionesCredenciales {
   iteraciones?: number;
 }
 
 const BITS_HASH = 256;
 
+/** Guarda el PIN solo como hash PBKDF2 con sal y lo verifica en tiempo constante. */
 export class ServicioCredenciales {
   private readonly derivador: DerivadorPBKDF2;
   readonly iteraciones: number;

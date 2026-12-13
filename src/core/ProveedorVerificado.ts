@@ -16,6 +16,7 @@ import {
   type RespuestaAsistente,
 } from './ProveedorRespuesta';
 
+/** Pregunta de data/preguntas-verificadas.json con su respuesta sencilla y sus citas. */
 export interface PreguntaVerificadaJSON {
   id: string;
   pregunta: string;
@@ -25,6 +26,7 @@ export interface PreguntaVerificadaJSON {
   temas: string[];
 }
 
+/** Contenido de data/preguntas-verificadas.json. */
 export interface PreguntasVerificadasJSON {
   preguntas: PreguntaVerificadaJSON[];
 }
@@ -81,6 +83,7 @@ export const UMBRAL_PREDETERMINADO = 0.85;
  */
 export const MARGEN_PREDETERMINADO = 0;
 
+/** Ajustes del modo verificado; la calibración los usa para comparar alternativas. */
 export interface OpcionesProveedorVerificado {
   /** Puntaje mínimo (0 a 1) para responder. Por defecto UMBRAL_PREDETERMINADO. */
   umbral?: number;
@@ -100,6 +103,7 @@ export interface FiltroCandidatos {
   excluirPreguntas?: ReadonlySet<string>;
 }
 
+/** Pregunta verificada que podría responder la del usuario, con su puntaje. */
 export interface CandidatoVerificado {
   preguntaId: string;
   /** Puntaje normalizado entre 0 y 1. */
@@ -108,6 +112,7 @@ export interface CandidatoVerificado {
   puntajeBusqueda: number;
 }
 
+/** Si el modo verificado responde o se abstiene, y por qué (puntaje y margen). */
 export interface DecisionVerificada {
   /** Mejor candidato, o null si ninguno comparte palabras con la pregunta. */
   mejor: CandidatoVerificado | null;

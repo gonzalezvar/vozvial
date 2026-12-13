@@ -78,6 +78,7 @@ function dosDigitos(n: number): string {
   return n.toString().padStart(2, '0');
 }
 
+/** Fecha del calendario civil, inmutable y sin huso horario (ver la explicación al inicio del archivo). */
 export class FechaCivil {
   readonly anio: number;
   /** 1 = enero, ..., 12 = diciembre. */

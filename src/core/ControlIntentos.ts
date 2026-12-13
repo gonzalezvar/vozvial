@@ -1,3 +1,4 @@
+/** Ajustes del control de intentos del PIN; las pruebas acortan el bloqueo y fijan el reloj. */
 export interface OpcionesControlIntentos {
   maxIntentos?: number;
   /** Duracion del bloqueo. CA-02.3 pide 5 minutos; en pruebas se acorta. */
@@ -5,12 +6,14 @@ export interface OpcionesControlIntentos {
   reloj?: () => Date;
 }
 
+/** Si la cuenta está bloqueada, cuántos intentos quedan y cuánto falta para desbloquear. */
 export interface EstadoIntentos {
   bloqueado: boolean;
   intentosRestantes: number;
   msRestantes: number;
 }
 
+/** Lo que se guarda del control de intentos entre sesiones. */
 export interface IntentosSerializados {
   fallos: number;
   /** Instante (ms epoch) en que termina el bloqueo, o null si no hay bloqueo. */

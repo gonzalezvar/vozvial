@@ -12,6 +12,7 @@ export interface PalabraOCR {
   confianza: number;
 }
 
+/** Un campo leído por el OCR con su confianza y si el conductor debe revisarlo. */
 export interface CampoExtraido {
   /** Valor normalizado: número sin espacios, fecha AAAA-MM-DD, placa ABC123, código C02, tipo. */
   valor: string | null;
@@ -21,10 +22,12 @@ export interface CampoExtraido {
   dudoso: boolean;
 }
 
+/** Campos que el parser pudo leer del comparendo. */
 export interface ResultadoParser {
   campos: Record<CampoOCR, CampoExtraido>;
 }
 
+/** Ajustes del parser de comparendos. */
 export interface OpcionesParser {
   /** Por debajo de esta confianza el campo queda dudoso. 70 por defecto. */
   umbralDuda?: number;

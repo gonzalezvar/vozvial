@@ -1,6 +1,7 @@
 import { Comparendo, type ComparendoJSON } from './Comparendo';
 import { Evidencia, type EvidenciaJSON } from './Evidencia';
 
+/** Coordenadas del procedimiento. Solo se guardan cifradas dentro del caso. */
 export interface Ubicacion {
   lat: number;
   lon: number;
@@ -42,6 +43,7 @@ const CAMPOS_CONDUCTOR = ['nombre', 'cedula', 'celular', 'direccion', 'correo', 
 
 export type CampoCaso = 'id' | 'creadoEn' | 'ubicacion' | 'motivoSinUbicacion' | 'evidencias' | 'estado';
 
+/** Dato inválido al crear o cambiar un caso; "campo" dice cuál falló. */
 export class ErrorCaso extends Error {
   constructor(
     readonly campo: CampoCaso,
@@ -53,6 +55,7 @@ export class ErrorCaso extends Error {
   }
 }
 
+/** Datos para crear un caso con Caso.crear (se validan antes de construirlo). */
 export interface DatosCaso {
   id: string;
   /** Instante ISO 8601 con zona. */
@@ -66,6 +69,7 @@ export interface DatosCaso {
   estado?: EstadoCaso;
 }
 
+/** Forma serializable del caso: lo que se cifra en el celular y se sincroniza. */
 export interface CasoJSON {
   id: string;
   creadoEn: string;

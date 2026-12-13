@@ -30,6 +30,7 @@ export const MENSAJE_FUERA_DE_TEMA =
   'Esa pregunta no parece ser de tránsito. Puedo ayudarte con comparendos, fotomultas, plazos para presentarte, ' +
   'la audiencia para impugnar, la inmovilización del vehículo, tu derecho a grabar el procedimiento y tus datos personales.';
 
+/** Si la pregunta es de los temas que cubre la app y qué palabras lo indican. */
 export interface ResultadoTema {
   enTema: boolean;
   /** Términos de la pregunta que pertenecen al vocabulario del tema. */

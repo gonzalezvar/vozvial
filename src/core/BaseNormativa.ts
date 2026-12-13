@@ -21,11 +21,13 @@ export interface EntradaNormativaJSON {
   notas: string;
 }
 
+/** Un archivo de data/normativa: la norma y sus artículos tal como se copiaron de la fuente oficial. */
 export interface ArchivoNormativaJSON {
   norma: string;
   entradas: EntradaNormativaJSON[];
 }
 
+/** Artículo verificado listo para citar: texto literal, fuente y fecha de consulta. */
 export interface EntradaNormativa {
   readonly id: string;
   readonly norma: string;
@@ -61,6 +63,7 @@ export function extraerAdvertencia(notas: string | undefined): string | undefine
   return m?.[1]?.trim() || undefined;
 }
 
+/** Base de artículos verificados. Descarta lo no verificado o sin fuente: lo que no está aquí no se cita. */
 export class BaseNormativa {
   private readonly porIdMapa: ReadonlyMap<string, EntradaNormativa>;
   private readonly descartadas: readonly string[];

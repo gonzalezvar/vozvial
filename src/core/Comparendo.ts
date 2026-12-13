@@ -24,6 +24,7 @@ const CAMPOS_COMPARENDO: readonly CampoComparendo[] = [
   'organismo',
 ];
 
+/** Dato inválido del comparendo; "campo" dice cuál marcar en el formulario. */
 export class ErrorComparendo extends Error {
   constructor(
     readonly campo: CampoComparendo | 'camposConfirmados',
@@ -35,6 +36,7 @@ export class ErrorComparendo extends Error {
   }
 }
 
+/** Datos que escribe o confirma el conductor; Comparendo.crear los normaliza y valida. */
 export interface DatosComparendo {
   numero: string;
   fecha: FechaCivil;
@@ -49,6 +51,7 @@ export interface DatosComparendo {
   camposConfirmados?: readonly CampoComparendo[];
 }
 
+/** Forma serializable del comparendo (fechas en AAAA-MM-DD). */
 export interface ComparendoJSON {
   numero: string;
   fecha: string;
