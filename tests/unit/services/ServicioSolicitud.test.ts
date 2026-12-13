@@ -5,6 +5,7 @@ import { Comparendo } from '../../../src/core/Comparendo';
 import { Evidencia } from '../../../src/core/Evidencia';
 import { FechaCivil } from '../../../src/core/FechaCivil';
 import { ErrorSolicitudIncompleta } from '../../../src/core/GeneradorSolicitud';
+import { ErrorHuella } from '../../../src/core/HuellaDigital';
 import { ServicioSolicitud } from '../../../src/services/ServicioSolicitud';
 import { compactar, leerTextoPDF } from './leerTextoPDF';
 
@@ -106,5 +107,18 @@ describe('ServicioSolicitud', () => {
     const bytes = await servicio().generarPDF(caso());
     expect(bytes).toBeInstanceOf(Uint8Array);
     expect(bytes!.length).toBeGreaterThan(0);
+  });
+
+  it('lanza ErrorHuella si el navegador no trae WebCrypto', () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true });
+    try {
+      const crear = () => ServicioSolicitud.crear({ leerEvidencia: async () => BYTES_FOTO });
+      expect(crear).toThrow(ErrorHuella);
+      expect(crear).toThrow(/navegador actualizado/);
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'crypto', original);
+      else delete (globalThis as { crypto?: Crypto }).crypto;
+    }
   });
 });

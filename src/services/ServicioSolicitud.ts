@@ -15,7 +15,7 @@ import {
   type InfraccionParaCitar,
   type PlazoParaSolicitud,
 } from '../core/GeneradorSolicitud';
-import { HuellaDigital } from '../core/HuellaDigital';
+import { ErrorHuella, HuellaDigital } from '../core/HuellaDigital';
 import { ErrorParametroPlazo } from '../core/ParametrosPlazos';
 import { ServicioPDFSolicitud } from './ServicioPDFSolicitud';
 import type { FuentePDFSolicitud } from './ServicioExportacion';
@@ -61,10 +61,13 @@ export class ServicioSolicitud implements FuentePDFSolicitud {
     this.reloj = deps.reloj ?? (() => new Date());
   }
 
-  /** Servicio con la base normativa, el catálogo y los plazos verificados de data/. */
+  /**
+   * Servicio con la base normativa, el catálogo y los plazos verificados de data/.
+   * Lanza ErrorHuella si el navegador no trae WebCrypto (sin él no hay huellas SHA-256).
+   */
   static crear(opciones: { leerEvidencia: LectorEvidencia; subtle?: SubtleCrypto; reloj?: Reloj }): ServicioSolicitud {
     const subtle = opciones.subtle ?? globalThis.crypto?.subtle;
-    if (!subtle) throw new Error('Este navegador no permite calcular huellas. Abre VozVial en un navegador actualizado.');
+    if (!subtle) throw new ErrorHuella('Este navegador no permite calcular huellas. Abre VozVial en un navegador actualizado.');
     return new ServicioSolicitud({
       leerEvidencia: opciones.leerEvidencia,
       subtle,
