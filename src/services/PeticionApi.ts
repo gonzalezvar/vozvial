@@ -72,8 +72,12 @@ export interface PeticionApiDatos {
   cabeceras?: Record<string, string>;
 }
 
-/** fetch al API con tiempo maximo, sin cookies ni referer, y errores traducidos a ErrorApiDatos. */
-export class ClienteApiBase {
+/**
+ * Base abstracta de los clientes del API (cuentas y sincronizacion): fetch con tiempo maximo,
+ * sin cookies ni referer, y errores traducidos a ErrorApiDatos. No se instancia sola; cada
+ * subclase expone solo las operaciones de su recurso.
+ */
+export abstract class ClienteApiBase {
   protected readonly baseUrl: string;
   private readonly tiempoMaximoMs: number;
   private readonly fetchFn: Fetch;
