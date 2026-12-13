@@ -1,0 +1,29 @@
+# Cobertura de npx jest --coverage (2026-12-13)
+# Comando: npx jest --coverage --coverageReporters=text-summary --coverageReporters=json-summary --coverageReporters=text
+# Sin collectCoverageFrom: solo cuentan los archivos que alguna prueba unitaria carga (las pantallas de app/ no entran).
+
+Test Suites: 59 passed, 59 total
+Tests:       643 passed, 643 total
+
+=============================== Coverage summary ===============================
+Statements   : 89.66% ( 3663/4085 )
+Branches     : 78.36% ( 1938/2473 )
+Functions    : 91.86% ( 903/983 )
+Lines        : 92.32% ( 3285/3558 )
+================================================================================
+
+--------------------------------|---------|----------|---------|---------|------------------------------------------------------------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                            
+--------------------------------|---------|----------|---------|---------|------------------------------------------------------------------------------
+All files                       |   89.66 |    78.36 |   91.86 |   92.32 |                                                                              
+ api                            |     100 |    96.87 |     100 |     100 |                                                                              
+ src/core                       |   97.28 |    87.97 |   98.99 |   99.25 |                                                                              
+ src/services                   |   79.53 |    60.94 |   82.33 |   82.67 |                                                                              
+ src/servidor                   |   90.39 |    80.36 |   92.64 |    93.8 |                                                                              
+ src/servidor/bd                |   70.96 |    65.51 |   83.92 |   73.39 |                                                                              
+ src/servidor/cuentas           |   92.72 |    78.57 |   96.55 |   98.95 |                                                                              
+ src/ui                         |   90.32 |    66.66 |      75 |      92 |                                                                              
+ src/ui/guia                    |    87.5 |    78.94 |   95.23 |   89.74 |                                                                              
+ src/ui/solicitud               |     100 |      100 |     100 |     100 |                                                                              
+ tests/unit/services            |   90.62 |    73.91 |      92 |   95.18 |                                                                              
+ tests/unit/servidor/bd         |   90.47 |       75 |     100 |   88.23 |                                                                              

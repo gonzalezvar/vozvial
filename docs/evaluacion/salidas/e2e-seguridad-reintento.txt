@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 [pixel7] › e2e/seguridad-cabeceras.spec.ts:38:1 › seguridad: la app y el API envían las cabeceras de seguridad (36ms)
+  ✓  2 [pixel7] › e2e/seguridad-cabeceras.spec.ts:52:1 › seguridad: con la CSP carga la app y funcionan wasm, workers de blob y el iframe del PDF (5.3s)
+  ✓  3 [pixel7] › e2e/seguridad-cabeceras.spec.ts:109:1 › seguridad: la Permissions-Policy deja micrófono, grabación y ubicación al propio origen (568ms)
+  ✓  4 [pixel7] › e2e/seguridad-cabeceras.spec.ts:146:1 › seguridad: otro sitio no puede incrustar VozVial en un iframe (frame-ancestors) (67ms)
+
+  4 passed (13.2s)
+
+[reporter-matriz] 0 criterio(s) actualizados. Matriz: docs/evaluacion/matriz-criterios.md

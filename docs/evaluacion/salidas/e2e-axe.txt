@@ -1,0 +1,8 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 [pixel7] › e2e/axe.spec.ts:145:1 › CA-04.3 sin violaciones serias ni criticas en pantallas principales (17.8s)
+
+  1 passed (24.5s)
+
+[reporter-matriz] 1 criterio(s) actualizados. Matriz: docs/evaluacion/matriz-criterios.md

@@ -1,0 +1,42 @@
+# Cobertura de src/core (npx jest --coverage, 2026-12-13)
+--------------------------------|---------|----------|---------|---------|------------------------------------------------------------------------------
+File                            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                            
+--------------------------------|---------|----------|---------|---------|------------------------------------------------------------------------------
+ src/core                       |   97.28 |    87.97 |   98.99 |   99.25 |                                                                              
+  AsistenteNormativo.ts         |     100 |      100 |     100 |     100 |                                                                              
+  BaseNormativa.ts              |     100 |    85.18 |     100 |     100 | 89-104                                                                       
+  CalculadoraPlazos.ts          |     100 |      100 |     100 |     100 |                                                                              
+  Caso.ts                       |   98.78 |    93.05 |     100 |     100 | 137,158,226,298,300                                                          
+  CatalogoInfracciones.ts       |     100 |    92.85 |     100 |     100 | 85,106                                                                       
+  CodificacionBase64.ts         |     100 |     87.5 |     100 |     100 | 16,39-40,44                                                                  
+  CodigoRecuperacion.ts         |     100 |       90 |     100 |     100 | 45                                                                           
+  Comparendo.ts                 |   98.46 |    89.13 |     100 |   98.41 | 117                                                                          
+  ControlIntentos.ts            |   97.87 |    95.12 |   88.88 |     100 | 90,104                                                                       
+  DerechosClave.ts              |     100 |      100 |     100 |     100 |                                                                              
+  DerivadorPBKDF2.ts            |     100 |       80 |     100 |     100 | 36                                                                           
+  DerivadorVerificador.ts       |   96.15 |    86.66 |     100 |     100 | 44,74                                                                        
+  DetectorTema.ts               |     100 |      100 |     100 |     100 |                                                                              
+  ErrorClave.ts                 |     100 |      100 |     100 |     100 |                                                                              
+  Evidencia.ts                  |   97.87 |    93.61 |     100 |   97.67 | 112                                                                          
+  FechaCivil.ts                 |    94.2 |    93.02 |      92 |   94.11 | 100,103,127,198                                                              
+  FestivosColombia.ts           |   98.79 |    93.93 |     100 |     100 | 213-214                                                                      
+  FundamentoSolicitud.ts        |     100 |      100 |     100 |     100 |                                                                              
+  GeneradorSolicitud.ts         |   99.17 |    83.72 |     100 |   99.08 | 437                                                                          
+  GestorClaves.ts               |   93.33 |       84 |     100 |   93.33 | 146,149,178                                                                  
+  HuellaDigital.ts              |     100 |      100 |     100 |     100 |                                                                              
+  IndiceVerificado.ts           |   98.63 |    73.91 |     100 |     100 | 91,98-123                                                                    
+  NormalizadorEspanol.ts        |     100 |      100 |     100 |     100 |                                                                              
+  OpcionesPagoMulta.ts          |    97.5 |       95 |     100 |     100 | 151-152                                                                      
+  ParametrosPlazos.ts           |     100 |      100 |     100 |     100 |                                                                              
+  ParserComparendo.ts           |   91.05 |    71.68 |   96.42 |   99.36 | 269                                                                          
+  PrioridadCasos.ts             |     100 |    94.44 |     100 |     100 | 48                                                                           
+  ProveedorLLM.ts               |      96 |    81.33 |     100 |     100 | 99-108,123-129,137-148,163-192,214-229,269-270                               
+  ProveedorRespuesta.ts         |     100 |      100 |     100 |     100 |                                                                              
+  ProveedorVerificado.ts        |   96.26 |       90 |     100 |     100 | 199,205,218-219,248-249,259,299,343                                          
+  ProveedorVoz.ts               |       0 |        0 |       0 |       0 |                                                                              
+  ResolvedorSincronizacion.ts   |     100 |       85 |     100 |     100 | 42,58                                                                        
+  ServicioCredenciales.ts       |    92.3 |    86.95 |     100 |     100 | 62-73,90                                                                     
+  ValidadorRedaccion.ts         |     100 |      100 |     100 |     100 |                                                                              
+  ValidadorRegistro.ts          |   97.87 |    82.69 |     100 |     100 | 74-76,78,86,100,115,132,143                                                  
+  cargarDatos.ts                |     100 |       70 |     100 |     100 | 52-54,59                                                                     
+  index.ts                      |       0 |        0 |       0 |       0 |                                                                              

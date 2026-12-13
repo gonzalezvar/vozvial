@@ -1,0 +1,15 @@
+
+> vozvial@1.0.0 eval:asistente
+> tsx scripts/eval-asistente.ts
+
+Umbral 0.85, margen 0; mínimo de la calibración: umbral 0.85, margen 0
+Citas pertinentes: 0/40 (0.0 %)
+Falsas abstenciones: 39/40; con cita no pertinente: 0; marcadas fuera de tema: 1
+Abstenciones correctas: 10/10
+Fuera de tema correctos: 10/10
+Respuestas con cita: 0/0
+p50 3.98 ms, p95 6.40 ms
+Informe escrito en docs/evaluacion/asistente.md
+
+# Nota (2026-12-13): mismas cifras de precision que docs/evaluacion/asistente.md (2026-11-08).
+# Ese informe no se reemplaza porque guarda la medicion de RNF-02 contra Railway, que esta corrida local no repite.

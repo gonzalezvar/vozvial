@@ -1,0 +1,74 @@
+
+> vozvial@1.0.0 eval:asistente
+> tsx scripts/eval-asistente.ts --claude
+
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGAK6yVoDoJ7DdLTm6. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGBNMUNHHHrLNRwkTV. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGC52XXgHj4prDyFAw. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGCiy5Z6wiRYow1WJ5. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGDP9d3kPtX5UccJvA. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGE3MAH95q2scTndXB. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGEhXX5kPnTodE5nz6. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGFJFBxoumE4C3CDTa. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGFyBZhz4ywUqcGzQq. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGGdcVDDA4kuvvhZnN. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGHJ3ikccSMcTEFPVF. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGHvWBXdm7V7hCcG5G. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGJbvoShX5wSZmCNSc. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGKEszX6nQtAsugbqK. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGKt5UyMCc1MEULNJk. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGLXXS3WWJx9bYKzoq. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGM9DsjnzzUDfkPfqT. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGMofWLtBczDmBpP3j. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGNUqVv4AqT2bFjntN. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGP8HLjaQKe6qTDKjo. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGPnUQnn4tid6gW6B2. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGQQS9no1zYRsVX923. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGR38hs1UJ4XE1uwk8. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGRiZcKu3zpKFKAvX2. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGSKHHW1b1KpU18d6t. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGSxE6hNDn2ep7FUHX. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGTZSSEG8cPY1ymbMW. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGUEcWXFzKMG7CV3y1. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGUt4pSeuNchVsUut3. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGVZFGwxsNonnf4WCe. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGWDRheVyvhtk4iEnr. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGWu6hcKiPVqUdCLzj. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGXaXnmrTn1D3JTpbB. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGYCjkgYcCBcfmdtrB. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGYuAGieRmEtLXhBSc. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGZbaZ3d5B18s9RePc. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGaEX4J2adsAqtJgJt. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGasE3xJKftFJaMy6N. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGbVSLLrdSdT9dzW7K. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGc9dBXgYoebCThQBt. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGcmKnk93yALGvAhBg. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGdT1EiCsAJEYdTn6b. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGe7SLWZhmcERCRsby. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGepMUV1BfHkd17AEk. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGfUYphqPPJcNZZqjo. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGg7FHpogFdR1HyKvg. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGgnBDUhyZk6cQ3y6J. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGhTrkV5nMb46RfFFj. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGi83PQDzjVqM7pRBh. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGikjjuNjDCfSGRjME. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGjQSP3ao2wiyH3vXq. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGk3dSsLChRenqJH81. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGkhpSSoSbLwDdrMCA. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGmL2YF1mx9BnRtvGD. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGmyDtjFzXUWGjB2dC. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGndeu5etCK8GMYXEg. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGoGqpaf3547za58zV. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGovYLZGprrUmkxfnp. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGpZFSDpAfJXx1G7Qv. Se usa el modo verificado.
+[asistente] Claude no disponible: configuracion (HTTP 401) request-id req_011ChysGqHu62NrVZF672pCe. Se usa el modo verificado.
+Citas pertinentes: 0/40 (0.0 %)
+Falsas abstenciones: 39/40; con cita no pertinente: 0; marcadas fuera de tema: 1
+Abstenciones correctas: 10/10
+Fuera de tema correctos: 10/10
+Respaldos al modo verificado: 60/60
+p50 153 ms, p95 168 ms
+Informe escrito en docs/evaluacion/asistente-claude.md
+
+# Nota (2026-12-13): la llave de ANTHROPIC_API_KEY del .env local responde HTTP 401 (no autorizada).
+# Las 60 preguntas cayeron al modo verificado. Se conserva docs/evaluacion/asistente-claude.md del 2026-11-08.
