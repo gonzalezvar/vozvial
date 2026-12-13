@@ -26,6 +26,16 @@ export interface OpcionesCliente {
 // Expo reemplaza EXPO_PUBLIC_* en el build solo si se escribe el nombre completo.
 const URL_API_PREDETERMINADA = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
+/** Tiempo maximo para que el asistente responda antes de ofrecer reintentar. */
+const TIEMPO_MAXIMO_ASISTENTE_MS = 15_000;
+/** Rango HTTP 4xx: el problema esta en la pregunta enviada, no en el servidor. */
+const PRIMER_ESTADO_ERROR_PETICION = 400;
+const PRIMER_ESTADO_ERROR_SERVIDOR = 500;
+
+function esErrorDeLaPeticion(estado: number): boolean {
+  return estado >= PRIMER_ESTADO_ERROR_PETICION && estado < PRIMER_ESTADO_ERROR_SERVIDOR;
+}
+
 /**
  * Cliente del endpoint del asistente. Privacidad (RNF-01): el cuerpo es solo
  * { pregunta }; no se envía nombre, celular, ubicación, audio ni cookies.
@@ -38,7 +48,7 @@ export class ClienteAsistente {
 
   constructor(opciones: OpcionesCliente = {}) {
     this.url = `${(opciones.baseUrl ?? URL_API_PREDETERMINADA).replace(/\/+$/, '')}/api/asistente`;
-    this.tiempoMaximoMs = opciones.tiempoMaximoMs ?? 15_000;
+    this.tiempoMaximoMs = opciones.tiempoMaximoMs ?? TIEMPO_MAXIMO_ASISTENTE_MS;
     this.fetch = opciones.fetch ?? ((url, init) => globalThis.fetch(url, init));
     this.enLinea = opciones.enLinea ?? (() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
   }
@@ -82,7 +92,7 @@ export class ClienteAsistente {
     }
     if (!respuesta.ok) {
       const mensaje = (datos as { mensaje?: unknown } | null)?.mensaje;
-      if (respuesta.status >= 400 && respuesta.status < 500) {
+      if (esErrorDeLaPeticion(respuesta.status)) {
         throw new ErrorAsistente('peticion', typeof mensaje === 'string' ? mensaje : 'Revisa tu pregunta e intenta de nuevo.');
       }
       throw new ErrorAsistente('servidor', 'No pudimos responder. Intenta de nuevo en un momento.');

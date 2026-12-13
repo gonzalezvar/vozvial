@@ -1,3 +1,6 @@
+/** Valores posibles de un byte aleatorio (0 a 255). */
+const VALORES_POR_BYTE = 256;
+
 /**
  * Codigo de recuperacion de HU-03. Alfabeto de 31 simbolos sin los que se confunden
  * al leer o dictar (0/O, 1/I/L). 12 simbolos dan unos 59 bits de azar.
@@ -9,7 +12,7 @@ export class CodigoRecuperacion {
   static generar(crypto: Crypto): string {
     const alfabeto = CodigoRecuperacion.ALFABETO;
     // Rechazo de muestras para que todos los simbolos tengan la misma probabilidad.
-    const limite = 256 - (256 % alfabeto.length);
+    const limite = VALORES_POR_BYTE - (VALORES_POR_BYTE % alfabeto.length);
     let codigo = '';
     while (codigo.length < CodigoRecuperacion.LONGITUD) {
       const bytes = crypto.getRandomValues(new Uint8Array(CodigoRecuperacion.LONGITUD * 2));

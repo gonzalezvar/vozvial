@@ -4,6 +4,9 @@ export interface ResultadoLimite {
   msRestantes: number;
 }
 
+/** Ventana fija de un minuto: los limites se configuran como peticiones por minuto. */
+const VENTANA_PREDETERMINADA_MS = 60_000;
+
 /**
  * Limite simple de peticiones por clave (por ejemplo "sesiones|<ip>") con ventana fija, en memoria.
  * Sirve para una sola instancia, que es lo que corre en Railway; con varias instancias haria falta
@@ -15,7 +18,7 @@ export class LimitadorPeticiones {
 
   constructor(
     private readonly maximo: number,
-    private readonly ventanaMs = 60_000,
+    private readonly ventanaMs = VENTANA_PREDETERMINADA_MS,
     private readonly reloj: () => number = () => Date.now(),
   ) {}
 

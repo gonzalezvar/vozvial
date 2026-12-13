@@ -79,6 +79,9 @@ export interface CasoJSON {
 
 const ESTADOS: readonly EstadoCaso[] = ['registrando', 'abierto', 'solicitud_generada', 'cerrado'];
 const MOTIVOS: readonly MotivoSinUbicacion[] = ['denegada', 'no_disponible'];
+/** Rango valido de coordenadas geograficas en grados (WGS84). */
+const LATITUD_MAXIMA_GRADOS = 90;
+const LONGITUD_MAXIMA_GRADOS = 180;
 
 /**
  * Caso que agrupa lo ocurrido en un procedimiento: ubicación, evidencias,
@@ -163,10 +166,8 @@ export class Caso {
       Number.isFinite(u.lat) &&
       Number.isFinite(u.lon) &&
       Number.isFinite(u.precision) &&
-      u.lat >= -90 &&
-      u.lat <= 90 &&
-      u.lon >= -180 &&
-      u.lon <= 180 &&
+      Math.abs(u.lat) <= LATITUD_MAXIMA_GRADOS &&
+      Math.abs(u.lon) <= LONGITUD_MAXIMA_GRADOS &&
       u.precision >= 0;
     if (!valida) throw new ErrorCaso('ubicacion', 'La ubicación no es válida.');
   }

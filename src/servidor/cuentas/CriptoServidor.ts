@@ -1,5 +1,7 @@
 import { createHash, createHmac, randomBytes, scrypt as scryptCallback, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 
+import { LARGO_SAL_BYTES } from '../../core/DerivadorPBKDF2';
+
 function scrypt(secreto: Buffer, sal: Buffer, largo: number, opciones: ScryptOptions): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     scryptCallback(secreto, sal, largo, opciones, (error, clave) => (error ? reject(error) : resolve(clave)));
@@ -17,6 +19,10 @@ export const SCRYPT_PREDETERMINADO: ParametrosScrypt = { N: 2 ** 15, r: 8, p: 1 
 const LARGO_HASH = 32;
 const LARGO_SAL_SERVIDOR = 16;
 const LARGO_TOKEN = 32;
+/** Largo minimo del secreto del servidor (SECRETO_SERVIDOR), en caracteres. */
+export const LARGO_MINIMO_SECRETO = 16;
+/** Bytes por unidad de N*r que se permiten a scrypt: necesita 128, se reserva el doble. */
+const FACTOR_MEMORIA_SCRYPT = 256;
 
 /**
  * Criptografia del lado del servidor. El cliente ya manda un verificador PBKDF2 (nunca el PIN);
@@ -30,7 +36,9 @@ export class CriptoServidor {
     secreto: string,
     private readonly scryptParams: ParametrosScrypt = SCRYPT_PREDETERMINADO,
   ) {
-    if (secreto.length < 16) throw new RangeError('El secreto del servidor debe tener al menos 16 caracteres');
+    if (secreto.length < LARGO_MINIMO_SECRETO) {
+      throw new RangeError(`El secreto del servidor debe tener al menos ${LARGO_MINIMO_SECRETO} caracteres`);
+    }
     this.secreto = Buffer.from(secreto, 'utf8');
   }
 
@@ -65,7 +73,7 @@ export class CriptoServidor {
    * secreto del servidor. Asi GET /api/cuentas/parametros no revela quien tiene cuenta.
    */
   salFalsa(celular: string): string {
-    return createHmac('sha256', this.secreto).update(`sal_auth|${celular}`).digest().subarray(0, 16).toString('base64');
+    return createHmac('sha256', this.secreto).update(`sal_auth|${celular}`).digest().subarray(0, LARGO_SAL_BYTES).toString('base64');
   }
 
   /** Clave interna para contar intentos de celulares inexistentes sin guardar el numero en claro. */
@@ -83,12 +91,11 @@ export class CriptoServidor {
 
   private hashear(verificador: string, sal: Buffer, parametros: ParametrosScrypt): Promise<Buffer> {
     const { N: costo, r: bloque, p: paralelismo } = parametros;
-    // maxmem holgado: scrypt necesita 128 * N * r bytes.
     return scrypt(Buffer.from(verificador, 'utf8'), sal, LARGO_HASH, {
       N: costo,
       r: bloque,
       p: paralelismo,
-      maxmem: 256 * costo * bloque,
+      maxmem: FACTOR_MEMORIA_SCRYPT * costo * bloque,
     });
   }
 }

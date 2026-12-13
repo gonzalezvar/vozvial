@@ -18,6 +18,12 @@ export const CABECERAS_EVIDENCIA = {
   actualizadoEn: 'x-vozvial-actualizado',
 } as const;
 
+/** Si un bloqueo no trae su duracion, Retry-After pide esperar un minuto. */
+const ESPERA_SIN_DATO_MS = 60_000;
+const MS_POR_SEGUNDO = 1000;
+/** El perfil cifrado solo lleva nombre y celular: 4 KB sobran. */
+const MAX_BYTES_PERFIL_CIFRADO = 4096;
+
 const MENSAJES: Record<string, string> = {
   datos_invalidos: 'Los datos enviados no son válidos.',
   json_invalido: 'Los datos enviados no son válidos.',
@@ -58,8 +64,8 @@ function responder(res: ServerResponse, estado: number, cuerpo: unknown): void {
 
 function responderError(res: ServerResponse, error: ErrorHttp): void {
   if (error.codigo === 'limite_peticiones' || error.codigo === 'bloqueada') {
-    const ms = Number(error.extra.msRestantes ?? 60_000);
-    res.setHeader('Retry-After', String(Math.max(1, Math.ceil(ms / 1000))));
+    const ms = Number(error.extra.msRestantes ?? ESPERA_SIN_DATO_MS);
+    res.setHeader('Retry-After', String(Math.max(1, Math.ceil(ms / MS_POR_SEGUNDO))));
   }
   responder(res, error.estado, { error: error.codigo, mensaje: MENSAJES[error.codigo] ?? MENSAJES.error_interno, ...error.extra });
 }
@@ -254,7 +260,7 @@ export class ApiDatos {
       verificadorCodigo: v.verificador(c.verificadorCodigo, 'verificadorCodigo'),
       claveEnvueltaPin: v.claveEnvuelta(c.claveEnvueltaPin, 'claveEnvueltaPin'),
       claveEnvueltaCodigo: v.claveEnvuelta(c.claveEnvueltaCodigo, 'claveEnvueltaCodigo'),
-      perfilCifrado: v.datosCifrados(c.perfilCifrado, 'perfilCifrado', 4096),
+      perfilCifrado: v.datosCifrados(c.perfilCifrado, 'perfilCifrado', MAX_BYTES_PERFIL_CIFRADO),
     });
     if (!resultado.ok) throw new ErrorHttp(409, 'ya_existe');
     responder(res, 201, resultado.sesion);

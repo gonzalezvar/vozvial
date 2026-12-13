@@ -48,6 +48,9 @@ export interface OpcionesApi {
 // Expo reemplaza EXPO_PUBLIC_* en el build solo si se escribe el nombre completo.
 const URL_API_PREDETERMINADA = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
+/** Tiempo maximo de una peticion al API de cuentas y datos (subir una evidencia incluida). */
+const TIEMPO_MAXIMO_API_MS = 20_000;
+
 const CAUSAS_CONOCIDAS = new Set<CausaErrorApi>([
   'credenciales_invalidas',
   'codigo_invalido',
@@ -85,7 +88,7 @@ export abstract class ClienteApiBase {
 
   constructor(opciones: OpcionesApi = {}) {
     this.baseUrl = (opciones.baseUrl ?? URL_API_PREDETERMINADA).replace(/\/+$/, '');
-    this.tiempoMaximoMs = opciones.tiempoMaximoMs ?? 20_000;
+    this.tiempoMaximoMs = opciones.tiempoMaximoMs ?? TIEMPO_MAXIMO_API_MS;
     this.fetchFn = opciones.fetch ?? ((url, init) => globalThis.fetch(url, init));
     this.enLinea = opciones.enLinea ?? (() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
   }

@@ -5,6 +5,11 @@ import type { SincronizadorCasos } from './SincronizadorCasos';
 
 export type DatosNuevoCaso = Omit<DatosCaso, 'id' | 'creadoEn'> & { id?: string; creadoEn?: string };
 
+/** 128 bits de azar, lo mismo que un UUID v4, cuando el navegador no trae randomUUID. */
+const BYTES_ID_ALEATORIO = 16;
+const BASE_HEXADECIMAL = 16;
+const DIGITOS_HEX_POR_BYTE = 2;
+
 export class ErrorSinSesion extends Error {
   constructor() {
     super('No hay sesión abierta. Entra con tu PIN.');
@@ -92,8 +97,8 @@ export class RepositorioCasos {
   /** Identificador aleatorio sin datos del usuario. */
   nuevoId(): string {
     if (typeof this.crypto.randomUUID === 'function') return this.crypto.randomUUID();
-    const b = this.crypto.getRandomValues(new Uint8Array(16));
-    return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+    const b = this.crypto.getRandomValues(new Uint8Array(BYTES_ID_ALEATORIO));
+    return Array.from(b, (x) => x.toString(BASE_HEXADECIMAL).padStart(DIGITOS_HEX_POR_BYTE, '0')).join('');
   }
 
   private subir(id: string): void {

@@ -113,6 +113,9 @@ const CAUSAS_SIN_SERVIDOR = new Set<CausaErrorApi>([
   'limite_peticiones',
 ]);
 
+/** Si el servidor bloquea sin decir por cuanto tiempo, se pide esperar un minuto. */
+const ESPERA_BLOQUEO_SIN_DATO_MS = 60_000;
+
 const MENSAJE_SIN_CONEXION = 'Necesitas internet para esto. Revisa tu conexión e intenta de nuevo.';
 
 function causaDe(error: unknown): CausaErrorApi | null {
@@ -531,7 +534,7 @@ export class ServicioCuenta {
         return { ok: false, motivo: 'credenciales', intentosRestantes: n, mensaje: `El celular o el PIN no son correctos.${resto}` };
       }
       if (error.causa === 'bloqueada' || error.causa === 'limite_peticiones') {
-        return { ok: false, motivo: 'bloqueada', msRestantes: error.msRestantes ?? 60_000, mensaje: error.message };
+        return { ok: false, motivo: 'bloqueada', msRestantes: error.msRestantes ?? ESPERA_BLOQUEO_SIN_DATO_MS, mensaje: error.message };
       }
       if (error.causa === 'sin_conexion' || error.causa === 'tiempo_agotado') {
         return { ok: false, motivo: 'sin_conexion', mensaje: MENSAJE_SIN_CONEXION };

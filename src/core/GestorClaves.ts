@@ -1,5 +1,6 @@
 import { CodificacionBase64 } from './CodificacionBase64';
 import {
+  BITS_CLAVE_AES,
   DerivadorPBKDF2,
   ITERACIONES_PBKDF2_POR_DEFECTO,
   LARGO_SAL_BYTES,
@@ -49,7 +50,7 @@ export class GestorClaves {
   }
 
   generarClaveDatos(): Promise<CryptoKey> {
-    return this.crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, USOS_DATOS);
+    return this.crypto.subtle.generateKey({ name: 'AES-GCM', length: BITS_CLAVE_AES }, true, USOS_DATOS);
   }
 
   /** Si no se pasa sal se genera una nueva de 16 bytes. */
@@ -97,7 +98,7 @@ export class GestorClaves {
         datos,
         claveEnvoltura,
         { name: 'AES-GCM', iv },
-        { name: 'AES-GCM', length: 256 },
+        { name: 'AES-GCM', length: BITS_CLAVE_AES },
         true,
         USOS_DATOS,
       );

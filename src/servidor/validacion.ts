@@ -1,4 +1,5 @@
 import { CodificacionBase64 } from '../core/CodificacionBase64';
+import { LARGO_SAL_BYTES } from '../core/DerivadorPBKDF2';
 import type { ClaveEnvuelta, DatosCifrados } from '../core/GestorClaves';
 import { ValidadorRegistro } from '../core/ValidadorRegistro';
 
@@ -12,6 +13,12 @@ export class ErrorValidacion extends Error {
 }
 
 const MAX_ITERACIONES = 10_000_000;
+/** Verificador PBKDF2-SHA256 del cliente: 256 bits. */
+const LARGO_VERIFICADOR_BYTES = 32;
+/** IV de AES-GCM recomendado por NIST SP 800-38D. */
+const LARGO_IV_BYTES = 12;
+/** Clave AES-256 envuelta con AES-GCM: 32 bytes mas 16 de etiqueta, con holgura. */
+const MAXIMO_CLAVE_ENVUELTA_BYTES = 128;
 
 function bytesBase64(valor: unknown, campo: string, largo?: { exacto?: number; maximo?: number }): string {
   if (typeof valor !== 'string' || valor.length === 0) throw new ErrorValidacion(campo);
@@ -41,11 +48,11 @@ export function celular(valor: unknown): string {
 
 /** Verificador PBKDF2 del cliente: 32 bytes en base64. */
 export function verificador(valor: unknown, campo: string): string {
-  return bytesBase64(valor, campo, { exacto: 32 });
+  return bytesBase64(valor, campo, { exacto: LARGO_VERIFICADOR_BYTES });
 }
 
 export function salAuth(valor: unknown): string {
-  return bytesBase64(valor, 'salAuth', { exacto: 16 });
+  return bytesBase64(valor, 'salAuth', { exacto: LARGO_SAL_BYTES });
 }
 
 export function iteraciones(valor: unknown, minimo: number): number {
@@ -61,21 +68,20 @@ export function claveEnvuelta(valor: unknown, campo: string): ClaveEnvuelta {
     throw new ErrorValidacion(campo);
   }
   return {
-    iv: bytesBase64(v.iv, campo, { exacto: 12 }),
-    sal: bytesBase64(v.sal, campo, { exacto: 16 }),
+    iv: bytesBase64(v.iv, campo, { exacto: LARGO_IV_BYTES }),
+    sal: bytesBase64(v.sal, campo, { exacto: LARGO_SAL_BYTES }),
     iteraciones: v.iteraciones,
-    // Clave AES-256 envuelta con AES-GCM: 32 bytes mas 16 de etiqueta.
-    datos: bytesBase64(v.datos, campo, { maximo: 128 }),
+    datos: bytesBase64(v.datos, campo, { maximo: MAXIMO_CLAVE_ENVUELTA_BYTES }),
   };
 }
 
 export function datosCifrados(valor: unknown, campo: string, maximoBytes: number): DatosCifrados {
   const v = objeto(valor, campo);
-  return { iv: bytesBase64(v.iv, campo, { exacto: 12 }), datos: bytesBase64(v.datos, campo, { maximo: maximoBytes }) };
+  return { iv: bytesBase64(v.iv, campo, { exacto: LARGO_IV_BYTES }), datos: bytesBase64(v.datos, campo, { maximo: maximoBytes }) };
 }
 
 export function ivBase64(valor: unknown, campo = 'iv'): string {
-  return bytesBase64(valor, campo, { exacto: 12 });
+  return bytesBase64(valor, campo, { exacto: LARGO_IV_BYTES });
 }
 
 /** Ids que genera la app: UUID o 32 hexadecimales. Se acepta un alfabeto corto y seguro. */

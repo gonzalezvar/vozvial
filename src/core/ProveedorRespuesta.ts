@@ -56,6 +56,10 @@ export function crearAbstencion(modo: ModoAsistente, puntaje: number): Respuesta
   };
 }
 
+/** Los puntajes se muestran y se comparan con tres decimales. */
+const FACTOR_TRES_DECIMALES = 1000;
+
+/** Limita el puntaje al rango 0 a 1 y lo redondea a tres decimales. */
 export function redondear(valor: number): number {
-  return Math.round(Math.max(0, Math.min(1, valor)) * 1000) / 1000;
+  return Math.round(Math.max(0, Math.min(1, valor)) * FACTOR_TRES_DECIMALES) / FACTOR_TRES_DECIMALES;
 }

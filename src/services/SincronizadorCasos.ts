@@ -62,7 +62,9 @@ export interface OpcionesSincronizador {
 
 /** Fecha de los casos guardados antes de que existiera la sincronizacion: pierden contra cualquier version remota. */
 const MARCA_ANTIGUA = '1970-01-01T00:00:00.000Z';
-const REINTENTOS_MS = [5_000, 15_000, 60_000] as const;
+/** Espera mas larga entre reintentos; despues de ella se sigue intentando cada minuto. */
+const REINTENTO_MAXIMO_MS = 60_000;
+const REINTENTOS_MS = [5_000, 15_000, REINTENTO_MAXIMO_MS] as const;
 
 /** Errores que se resuelven solos con un reintento. */
 const CAUSAS_TRANSITORIAS = new Set<CausaErrorApi>([
@@ -409,7 +411,7 @@ export class SincronizadorCasos {
 
   private programarReintento(): void {
     this.cancelarReintento?.();
-    const espera = this.reintentosMs[Math.min(this.intentoFallido, this.reintentosMs.length - 1)] ?? 60_000;
+    const espera = this.reintentosMs[Math.min(this.intentoFallido, this.reintentosMs.length - 1)] ?? REINTENTO_MAXIMO_MS;
     this.intentoFallido++;
     this.cancelarReintento = this.programar(() => {
       this.cancelarReintento = null;

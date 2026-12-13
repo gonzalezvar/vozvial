@@ -7,6 +7,10 @@ export const MOTIVO_GRABACION_NO_DISPONIBLE =
 export const MOTIVO_GRABACION_SIN_PERMISO =
   'No diste permiso para usar el micrófono. El caso se guarda igual, sin audio. Puedes agregar fotos y notas.';
 export const MOTIVO_GRABACION_SIN_MICROFONO = 'No encontramos un micrófono. El caso se guarda igual, sin audio.';
+
+/** Trozos de un segundo: si algo falla al final, lo ya grabado esta en memoria. */
+const DURACION_TROZO_MS = 1000;
+
 export const MOTIVO_GRABACION_NATIVA =
   'En la app del celular la grabación todavía no está disponible. Usa VozVial en el navegador para grabar.';
 
@@ -116,8 +120,7 @@ export class GrabadorAudio {
     };
     this.stream = stream;
     this.grabador = grabador;
-    // Trozos de un segundo: si algo falla al final, lo ya grabado esta en memoria.
-    grabador.start(1000);
+    grabador.start(DURACION_TROZO_MS);
     this.inicio = Date.now();
     this.mime = grabador.mimeType || mime || 'audio/webm';
   }

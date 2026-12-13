@@ -3,6 +3,12 @@ export const ITERACIONES_PBKDF2_POR_DEFECTO = 600_000;
 
 export const LARGO_SAL_BYTES = 16;
 
+/** Claves AES-256: lo que derivan PBKDF2 y GestorClaves para cifrar casos y evidencias. */
+export const BITS_CLAVE_AES = 256;
+
+/** Largo de un bloque de salida de HMAC-SHA256: derivar mas no agrega seguridad. */
+const BITS_SALIDA_SHA256 = 256;
+
 /**
  * Deriva bits o claves a partir de un secreto de texto con PBKDF2-HMAC-SHA256.
  * Lo comparten ServicioCredenciales (hash del PIN) y GestorClaves (clave de envoltura).
@@ -27,7 +33,7 @@ export class DerivadorPBKDF2 {
     secreto: string,
     sal: Uint8Array<ArrayBuffer>,
     iteraciones: number,
-    bits = 256,
+    bits = BITS_SALIDA_SHA256,
   ): Promise<Uint8Array<ArrayBuffer>> {
     const material = await this.importarSecreto(secreto);
     const resultado = await this.crypto.subtle.deriveBits(
@@ -48,7 +54,7 @@ export class DerivadorPBKDF2 {
     return this.crypto.subtle.deriveKey(
       { name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: iteraciones },
       material,
-      { name: 'AES-GCM', length: 256 },
+      { name: 'AES-GCM', length: BITS_CLAVE_AES },
       false,
       usos,
     );

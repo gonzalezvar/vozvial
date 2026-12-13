@@ -9,6 +9,10 @@ export type ResultadoUbicacion = { ubicacion: Ubicacion; motivo: null } | { ubic
 export const ESPERA_UBICACION_MS = 10_000;
 
 const CODIGO_PERMISO_DENEGADO = 1;
+/** Margen sobre la espera del GPS antes de que la reserva responda "Sin ubicación". */
+const MARGEN_RESERVA_MS = 1000;
+/** Se acepta una posicion que el navegador ya tenga si no es de hace mas de un minuto. */
+const ANTIGUEDAD_MAXIMA_POSICION_MS = 60_000;
 
 /**
  * Ubicacion actual una sola vez. Nunca lanza: si se niega el permiso devuelve motivo 'denegada';
@@ -33,7 +37,7 @@ export class ServicioUbicacion {
         resolver(r);
       };
       // Reserva por si el navegador nunca responde (por ejemplo, el aviso de permiso queda abierto).
-      const reserva = setTimeout(() => responder({ ubicacion: null, motivo: 'no_disponible' }), this.esperaMs + 1000);
+      const reserva = setTimeout(() => responder({ ubicacion: null, motivo: 'no_disponible' }), this.esperaMs + MARGEN_RESERVA_MS);
       try {
         geo.getCurrentPosition(
           (pos) =>
@@ -43,7 +47,7 @@ export class ServicioUbicacion {
             }),
           (error) =>
             responder({ ubicacion: null, motivo: error.code === CODIGO_PERMISO_DENEGADO ? 'denegada' : 'no_disponible' }),
-          { enableHighAccuracy: true, timeout: this.esperaMs, maximumAge: 60_000 },
+          { enableHighAccuracy: true, timeout: this.esperaMs, maximumAge: ANTIGUEDAD_MAXIMA_POSICION_MS },
         );
       } catch {
         responder({ ubicacion: null, motivo: 'no_disponible' });

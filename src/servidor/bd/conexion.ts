@@ -1,6 +1,11 @@
 import { PGlite, type Transaction } from '@electric-sql/pglite';
 import { Pool, type PoolClient } from 'pg';
 
+/** El servidor corre en una sola instancia: pocas conexiones bastan. */
+const MAX_CONEXIONES_POOL = 5;
+/** Una conexion sin uso se cierra a los 30 segundos. */
+const INACTIVIDAD_CONEXION_MS = 30_000;
+
 /** Lo que necesitan los repositorios: consultas con parametros ($1, $2...). */
 export interface Consultor {
   consultar<T = Record<string, unknown>>(sql: string, parametros?: unknown[]): Promise<T[]>;
@@ -104,7 +109,7 @@ class BaseDatosPglite implements BaseDatos {
 /** Elige pg si hay URL y PGlite si no. PGlite solo carga su WASM al crear la instancia. */
 export async function conectar(opciones: OpcionesConexion = {}): Promise<BaseDatos> {
   if (opciones.url) {
-    const pool = new Pool({ connectionString: opciones.url, max: 5, idleTimeoutMillis: 30_000 });
+    const pool = new Pool({ connectionString: opciones.url, max: MAX_CONEXIONES_POOL, idleTimeoutMillis: INACTIVIDAD_CONEXION_MS });
     // Sin este manejador, un corte de la conexion inactiva tumbaria el proceso.
     pool.on('error', () => undefined);
     return new BaseDatosPg(pool);

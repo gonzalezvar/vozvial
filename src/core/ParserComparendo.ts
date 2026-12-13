@@ -45,6 +45,15 @@ interface Tramo {
   confianza: number;
 }
 
+/** Las confianzas van de 0 a 100, como las entrega tesseract.js. */
+const CONFIANZA_MAXIMA = 100;
+/** Por debajo de esta confianza el campo se marca "Revisa este dato". */
+const UMBRAL_DUDA_PREDETERMINADO = 70;
+/** Caracteres antes de una fecha donde se busca su etiqueta ("fecha de notificación"). */
+const VENTANA_ETIQUETA_FECHA = 40;
+/** Caracteres antes de "electrónico" donde se busca "correo". */
+const VENTANA_ETIQUETA_CORREO = 10;
+
 // Confianza del patrón según cómo se encontró el valor.
 const BASE_ETIQUETADO = 100;
 const BASE_ETIQUETA_DEBIL = 85;
@@ -83,8 +92,8 @@ export class ParserComparendo {
   readonly umbralDuda: number;
 
   constructor(opciones: OpcionesParser = {}) {
-    const umbral = opciones.umbralDuda ?? 70;
-    if (!Number.isFinite(umbral) || umbral < 0 || umbral > 100) {
+    const umbral = opciones.umbralDuda ?? UMBRAL_DUDA_PREDETERMINADO;
+    if (!Number.isFinite(umbral) || umbral < 0 || umbral > CONFIANZA_MAXIMA) {
       throw new RangeError('El umbral de duda debe estar entre 0 y 100.');
     }
     this.umbralDuda = umbral;
@@ -98,7 +107,7 @@ export class ParserComparendo {
     const promedio = promedioConfianza(palabras ?? []);
 
     const confianzaOCR = (c: Candidato): number => {
-      if (!palabras || palabras.length === 0) return 100;
+      if (!palabras || palabras.length === 0) return CONFIANZA_MAXIMA;
       const solapados = tramos.filter((t) => t.ini < c.fin && t.fin > c.ini);
       if (solapados.length === 0) return promedio;
       return Math.min(...solapados.map((t) => t.confianza));
@@ -147,7 +156,7 @@ export class ParserComparendo {
 
 function limitar(n: number): number {
   if (!Number.isFinite(n)) return 0;
-  return Math.max(0, Math.min(100, n));
+  return Math.max(0, Math.min(CONFIANZA_MAXIMA, n));
 }
 
 /** Minúsculas y sin tildes, carácter por carácter, para conservar las posiciones. */
@@ -162,7 +171,7 @@ function plegar(texto: string): string {
 
 function promedioConfianza(palabras: readonly PalabraOCR[]): number {
   const validas = palabras.filter((p) => Number.isFinite(p.confianza));
-  if (validas.length === 0) return 100;
+  if (validas.length === 0) return CONFIANZA_MAXIMA;
   return limitar(validas.reduce((s, p) => s + p.confianza, 0) / validas.length);
 }
 
@@ -277,7 +286,7 @@ function buscarFecha(plano: string): Candidato | null {
 
   // Se descarta la fecha de notificación: la que se pide aquí es la de la infracción.
   const clasificadas = encontradas.map((f) => {
-    const contexto = plano.slice(Math.max(0, f.ini - 40), f.ini);
+    const contexto = plano.slice(Math.max(0, f.ini - VENTANA_ETIQUETA_FECHA), f.ini);
     const ultimaFecha = contexto.lastIndexOf('fecha');
     const segmento =
       ultimaFecha >= 0 ? contexto.slice(ultimaFecha) : contexto.slice(contexto.lastIndexOf('\n') + 1);
@@ -356,7 +365,7 @@ function buscarCodigo(original: string, plano: string): Candidato | null {
 function buscarTipo(plano: string): Candidato | null {
   for (const m of todas(/foto\s?-?\s?deteccion|electronic[ao]/g, plano)) {
     // "correo electrónico" es un dato de contacto, no el tipo de comparendo.
-    if (/correo\s*$/.test(plano.slice(Math.max(0, m.index - 10), m.index))) continue;
+    if (/correo\s*$/.test(plano.slice(Math.max(0, m.index - VENTANA_ETIQUETA_CORREO), m.index))) continue;
     return { valor: 'fotodeteccion', ini: m.index, fin: m.index + m[0].length, base: BASE_ETIQUETADO };
   }
   return null;
